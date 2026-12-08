@@ -65,527 +65,1341 @@
 </script>
 </head>
 <body>
-   
-<div class="section_0">
-    <div class="container">
-        <h2>Panel de Asistencia y Doble Turno</h2>
-        
-        <!-- Reloj Digital en Tiempo Real -->
-        <div class="clock-container">
-            <div class="clock-time" id="live-clock">00:00:00 AM</div>
-            <div class="clock-date" id="live-date">Cargando fecha...</div>
-        </div>
-        
-        <div class="form-group">
-            <label for="pin">Ingrese su Código PIN</label>
-            <input type="password" id="pin" class="pin-input" maxlength="6" placeholder="******" inputmode="numeric">
-        </div>
+   <div class="aviso-superior">
+  <strong>⚠️ Aviso Importante:</strong> Registra tu asistencia únicamente desde la caseta y con foto en vivo. Los registros quedan guardados con hora oficial del servidor.<br><br>
+   <strong>📢 Consignas de Turno:</strong><br>
+    • Revisa que el celular de caseta tenga batería.<br>
+    • Entrega novedades al relevo antes de marcar tu salida.<br>
+    • Las F = Falta     R = Retardo     D = Descanso     P = Permiso     V = Vacaciones     I = Incapacidad se hace manualmente por el supervisor.
+</div>
+<div class="panel">
+  <h3 style="margin-top:0;">Registro de Asistencia en Caseta</h3>
+  <div id="reloj" style="color:#555; font-size:13px; margin-bottom:8px;"></div>
 
-        <div class="btn-grid">
-            <button class="btn btn-entry" onclick="fichar('entrada_regular')">
-                <span>Entrada</span>
-                <small style="font-size: 11px; font-weight: normal;">Turno Normal</small>
-            </button>
-            <button class="btn btn-exit" onclick="fichar('salida_regular')">
-                <span>Salida</span>
-                <small style="font-size: 11px; font-weight: normal;">Turno Normal</small>
-            </button>
-            <button class="btn btn-double-entry" onclick="fichar('entrada_doble')">
-                <span>Entrada Doble</span>
-                <small style="font-size: 11px; font-weight: normal;">Turno Extra</small>
-            </button>
-            <button class="btn btn-double-exit" onclick="fichar('salida_doble')">
-                <span>Salida Doble</span>
-                <small style="font-size: 11px; font-weight: normal;">Turno Extra</small>
-            </button>
-        </div>
+   <label>Nombre del Guardia:</label>
+  <input type="text" id="buscadorGuardia" placeholder="🔍 Buscar guardia por nombre o apellido..." oninput="filtrarGuardias()">
+  <select id="guardia" onchange="alCambiarGuardia()">
+    <option value="">Cargando guardias...</option>
+  </select>
 
-        <div class="history-section">
-            <div class="history-header">
-                <h3>Historial Control de Turnos</h3>
-                <div class="action-group">
-                                      <button class="btn-action btn-privacy" id="btn-toggle-view" onclick="alternarVistaHistorial()">Mostrar Historial 👁️</button>
-                    <button class="btn-action btn-download" onclick="exportarExcelCSV()">Descargar Excel (CSV)</button>
-                    <button class="btn-action btn-clear" onclick="limpiarHistorial()">Borrar Todo</button>
-                </div>
-            </div>
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th rowspan="2">Fecha</th>
-                            <th rowspan="2">PIN</th>
-                            <th rowspan="2">Empleado</th>
-                            <th colspan="2" style="background-color: transparent; color: #16a34a; border-bottom: 2px solid #bbf7d0;">Turno Regular</th>
-                            <th colspan="2" style="background-color: transparent; color: #2563eb; border-bottom: 2px solid #bfdbfe;">Doble Turno</th>
-                        </tr>
-                        <tr>
-                            <th style="background-color: transparent;">Entrada</th>
-                            <th style="background-color: transparent;">Salida</th>
-                            <th style="background-color: transparent;">Entrada</th>
-                            <th style="background-color: transparent;">Salida</th>
-                        </tr>
-                    </thead>
-                    <tbody id="log-table-body">
-                        <!-- Generación dinámica -->
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
+
+
+  <label>PIN Personal (4 dígitos):</label>
+  <input type="password" id="pinGuardia" maxlength="4" inputmode="numeric" placeholder="Escribe tu PIN para registrar o ver tu historial" oninput="verificarPinEnVivo()">
+
+  <label>Turno:</label>
+  <select id="turno">
+    <option value="Matutino">Matutino (07:00 - 19:00)</option>
+    <option value="Nocturno">Nocturno (19:00 - 07:00)</option>
+    <option value="12x12">12x12 Horas</option>
+    <option value="24x24">24x24 Horas</option>
+  </select>
+
+
+  <label>Tipo de Registro:</label>
+  <select id="tipo">
+    <option value="Entrada">🟢 Entrada (Turno Normal)</option>
+    <option value="Salida">🔴 Salida (Turno Normal)</option>
+    <option value="Entrada Extra">🔵 Entrada Extra</option>
+    <option value="Salida Extra">🟣 Salida Extra</option>
+  </select>
+
+  <label>Foto en vivo (Selfie en caseta):</label>
+<input type="file" id="foto" accept="image/*" capture="user" onchange="mostrarVistaPrevia(this)" style="display: none;">
+<label for="foto" id="btnCamara" class="btn-camara">📸 Tomar Foto en Vivo</label>
+<img id="vistaPrevia" alt="Vista previa de evidencia">
+
+  <button id="btnRegistrar" onclick="registrarMovimiento()">Guardar Registro</button>
+</div>
+
+<div id="detalle"></div>
+
+<div class="tabla-contenedor">
+  <div class="barra-admin">
+    <h4 id="tituloMes" style="margin:0; margin-right:auto;"></h4>
+    <button type="button" id="btnAdmin" onclick="abrirPanelAdmin()" style="background-color: #6f42c1; color: white; padding: 10px 15px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">⚙️ Administrador</button>
+
+
+    <button id="btnSupervisor" class="btn-secundario" onclick="alternarSupervisor()">🔐 Acceso Supervisor</button>
+    <button id="btnExcel" class="btn-excel" onclick="exportarExcel()"style="display: none;">📥 Descargar Excel (.xls)</button>
   </div>
 
-    <style>
-        * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  <div id="mensajeBloqueo" class="aviso-pin">
+    🔒 Ingresa tu <strong>PIN Personal</strong> arriba para consultar tu bitácora del mes.
+  </div>
+
+  <div id="contenedorTabla" style="display:none;">
+    <p style="font-size:12px; color:#555; margin-top:0;">
+      <strong>A</strong> = Turno Normal | <strong>TE</strong> = Turno Extra | <strong>A+TE</strong> = Turno Normal + Extra el mismo día. <em>Toca una celda para ver fotos y horas.</em>
+    </p>
+
+    <table id="tablaMensual">
+      <thead>
+        <tr id="encabezadoDias">
+          <th class="nombre">NOMBRE DEL GUARDIA</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpoTabla"></tbody>
+    </table>
+  </div>
+</div>
+<!-- PANEL EXTRA DE ADMINISTRADOR (OCULTO POR DEFECTO) -->
+<div id="panelAdminExtra" style="display: none; border: 2px solid #6f42c1; background: #f8f5ff; padding: 18px; border-radius: 8px; margin: 15px 0;">
+    <h4 style="margin-top: 0; color: #4a235a;">⚙️ Administración de Guardias (Supabase)</h4>
+    
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+        <input type="hidden" id="adminEditId" value="">
+        <input type="text" id="adminNombre" placeholder="Nombre completo del guardia" style="padding: 8px; flex: 2; min-width: 200px; border: 1px solid #ccc; border-radius: 5px;">
+        <input type="text" id="adminPin" placeholder="PIN (4 dígitos)" maxlength="4" style="padding: 8px; flex: 1; min-width: 110px; border: 1px solid #ccc; border-radius: 5px;">
+        <button type="button" onclick="adminGuardarGuardia()" style="background: #28a745; color: white; border: none; padding: 8px 15px; border-radius: 5px; font-weight: bold; cursor: pointer;">Guardar</button>
+        <button type="button" id="btnAdminCancelar" onclick="adminCancelarEdicion()" style="display: none; background: #6c757d; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer;">Cancelar</button>
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; background: white; font-size: 14px;">
+        <thead>
+            <tr style="background: #e9ecef; text-align: left;">
+                <th style="padding: 8px; border: 1px solid #dee2e6;">Nombre del Guardia</th>
+                <th style="padding: 8px; border: 1px solid #dee2e6;">PIN</th>
+                <th style="padding: 8px; border: 1px solid #dee2e6;">Acciones</th>
+            </tr>
+        </thead>
+      <input type="text" id="buscadorAdminGuardia" oninput="filtrarTablaAdmin()" placeholder="🔍 Buscar nombre del guardia..." style="width: 100%; padding: 8px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;">
+
+        <tbody id="tablaAdminExtra">
+            <!-- Se llena automáticamente desde Supabase -->
+        </tbody>
+    </table>
+</div>
+
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-        :root {
-            --primary: #2563eb;
-            --success: #16a34a;
-            --danger: #dc2626;
-            --warning: #ea580c;
-            --background: black;
-            --card: black;
-            --text: #1e293b;
-            --border: #e2e8f0;
-        }
+  body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222;zoom:75%; }
+    .aviso-superior {
+    background: #fff3cd;
+    color: #856404;
+    border-left: 5px solid #ffc107;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    max-width: 480px;
+    font-size: 13px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  }
 
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background-color: var(--background);
-            color: var(--text);
-           zoom:75%;
-          margin: 0;
-          padding: 0;
-        }
-
-      .section_0{
-         margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-      }
-        .container {
-            max-width: 900px;
-            width: 100%;
-            background: var(--card);
-            padding: 0;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            box-sizing: border-box;
-        }
-
-        h2 { 
-            text-align: center; 
-            margin-top: 0; 
-            color:white;
-            margin-bottom: 5px;
-        }
-
-        /* --- Estilo del Reloj Digital --- */
-        .clock-container {
-            text-align: center;
-            margin-bottom: 25px;
-            background: #0f172a;
-            color: #38bdf8;
-            padding: 12px;
-            border-radius: 8px;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
-        }
-        .clock-time {
-            font-family: monospace;
-            font-size: 32px;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
-        .clock-date {
-            font-size: 14px;
-            color: #94a3b8;
-            margin-top: 2px;
-            text-transform: capitalize;
-        }
-
-        .form-group { 
-            margin-bottom: 20px; 
-        }
-
-        label { 
-            display: block; 
-            margin-bottom: 8px; 
-            font-weight: 600; 
-            text-align: center; 
-        }
-        
-        .pin-input {
-            width: 100%;
-            max-width: 300px;
-            display: block;
-            margin: 0 auto;
-            padding: 14px;
-            border: 2px solid #cbd5e1;
-            border-radius: 8px;
-            box-sizing: border-box;
-            font-size: 28px;
-            text-align: center;
-            letter-spacing: 6px;
-            font-weight: bold;
-        }
-
-        .pin-input:focus { 
-            border-color: var(--primary); 
-            outline: none; 
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
-        }
-
-        .btn-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        .btn {
-            padding: 14px;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            color: white;
-            cursor: pointer;
-            transition: opacity 0.2s ease, transform 0.1s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-        }
-
-        .btn:active { transform: scale(0.98); }
-        .btn-entry { background-color: var(--success); }
-        .btn-exit { background-color: var(--danger); }
-        .btn-double-entry { background-color: var(--primary); }
-        .btn-double-exit { background-color: var(--warning); }
-        .btn:hover { opacity: 0.9; }
-
-        .history-section {
-            margin-top: 32px;
-            border-top: 2px solid var(--border);
-            padding-top: 20px;
-        }
-
-        .history-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .history-header h3 {
-            margin: 0;
-            color: #334155;
-            font-size: 18px;
-        }
-
-        .action-group {
-            display: flex;
-            gap: 8px;
-        }
-
-        .btn-action {
-            background: none;
-            border: 1px solid #cbd5e1;
-            padding: 6px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 600;
-            transition: all 0.2s ease;
-        }
- .btn-privacy {
-            border-color: #64748b;
-            color: white;
-            background-color: green;
-        }
-        .btn-privacy:hover { background-color: #e2e8f0; }
-        .btn-download {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-        .btn-download:hover { background-color: #eff6ff; }
-
-        .btn-clear {
-            border-color: var(--danger);
-            color: var(--danger);
-        }
-        .btn-clear:hover { background-color: #fef2f2; }
-
-        .table-container {
-            overflow-x: auto;
-            max-height: 400px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: center;
-            font-size: 13px;
-        }
-
-        th, td {
-            padding: 10px 6px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        th {
-            background-color: transparent;
-            color: #475569;
-            font-weight: 600;
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
-
-        .employee-text {
-            font-weight: 600;
-            color: #334155;
-            text-align: left;
-            padding-left: 10px;
-        }
-
-        .time-text {
-            font-weight: 500;
-            font-family: monospace;
-            font-size: 14px;
-        }
-        
-        .empty-dash { color: #94a3b8; }
-        .empty-message { text-align: center; color: #64748b; padding: 20px; font-style: italic; }
-    </style>
+  .panel { background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin-bottom: 20px; max-width: 480px; }
+  label { display: block; margin-top: 10px; font-weight: bold; font-size: 14px; }
+  select, input, button { width: 100%; padding: 10px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; box-sizing: border-box; font-size: 14px; }
+  button { background: #1a73e8; color: white; font-weight: bold; border: none; cursor: pointer; margin-top: 15px; }
+  button:disabled { background: #9aa0a6; cursor: not-allowed; }
+  .barra-admin { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+  .btn-secundario { width: auto; margin-top: 0; padding: 8px 14px; font-size: 13px; background: #343a40; }
+  .btn-excel { width: auto; margin-top: 0; padding: 8px 14px; font-size: 13px; background: #198754; display: none; }
+  .btn-camara {
+  display: inline-block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  background-color: #0d6efd;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.btn-camara.listo {
+  background-color: #198754; /* Cambia a verde cuando ya tomó la foto */
+}
+#vistaPrevia {
+  display: none;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin: 10px auto;
+  border-radius: 8px;
+  border: 2px solid #198754;
+  object-fit: cover;
+}
+  .tabla-contenedor { overflow-x: auto; background: #fff; padding: 12px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; text-align: center; }
+  th, td { border: 1px solid #999; padding: 5px; min-width: 30px; }
+  th { background: #e8eaed; }
+  .nombre { text-align: left; min-width: 160px; font-weight: bold; }
+  .en-turno { background: #fff3cd; color: #856404; font-weight: bold; cursor: pointer; }
+  .completo { background: #d4edda; color: #155724; font-weight: bold; cursor: pointer; }
+  .turno-extra { background: #cce5ff; color: #004085; font-weight: bold; cursor: pointer; }
+  .doble-turno { background: #e2d9f3; color: #3d1c7a; font-weight: bold; cursor: pointer; }
+  #detalle { margin-bottom: 15px; padding: 12px; background: #fff; border-left: 4px solid #1a73e8; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); display: none; max-width: 760px; }
+  .evidencia-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 10px; }
+  .evidencia-item { background: #f8f9fa; padding: 8px; border-radius: 5px; border: 1px solid #ddd; font-size: 12px; }
+  .evidencia-item.extra { background: #f0f7ff; border-color: #b8daff; }
+  .evidencia-item img { width: 100%; max-width: 170px; border-radius: 4px; margin-top: 6px; display: block; }
+  .aviso-pin { background: #f8f9fa; border: 1px dashed #ccc; padding: 15px; text-align: center; color: #555; font-size: 13px; border-radius: 6px; }
+</style>
 <script src="src/components/Header/header-alt.js" defer></script>
 <script src="src/components/Footer/footer-alt.js" defer></script>
-    <script>
-    // --- CONFIGURACIÓN ADMINISTRATIVA Y EMPLEADOS ---
-    const CLAVE_EXCEL = "admin123";   // Contraseña para exportar el reporte
-    const CLAVE_BORRAR = "super789";  // Contraseña para vaciar el historial
+  
+<script>
+  const SUPABASE_URL = "https://" + "rimmjcwgfqebpuaymfjd.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_suFX2GE74X9Ahj1q9kXzHw__B_tGyCi";
 
-    // Diccionario para vincular cada número de PIN con el nombre de un empleado
-    const BASE_EMPLEADOS = {
-        "1234": "Carlos Mendoza",
-        "5678": "Ana Gómez",
-        "9012": "Luis Martínez",
-        "4321": "Sofía Rodriguez"
-    };
+  // CONFIGURA AQUÍ LOS PINS DE CADA GUARDIA Y DEL SUPERVISOR
+  const PIN_SUPERVISOR = "0180";
+   let PINS_GUARDIAS = {};
 
-    // Iniciar reloj e historial automáticamente al cargar el documento
-    document.addEventListener('DOMContentLoaded', () => {
-        mostrarHistorial();
-        actualizarReloj();
-        setInterval(actualizarReloj, 1000);
+
+  let clienteDB = null;
+  let modoSupervisor = false;
+  let guardiasVisibles = [];
+  let mapaRegistros = {};
+
+  async function obtenerDB() {
+    if (!clienteDB) {
+      const urlLibreria = "https://" + "esm.sh/@supabase/supabase-js@2";
+      const modulo = await import(urlLibreria);
+      clienteDB = modulo.createClient(SUPABASE_URL, SUPABASE_KEY);
+    }
+    return clienteDB;
+  }
+
+  // Guardar respaldo de los 100+ guardias al cargar la página
+  let LISTA_TOTAL_GUARDIAS = [];
+
+  function obtenerListaCompletaGuardias() {
+    return LISTA_TOTAL_GUARDIAS;
+  }
+
+  // Filtrar el <select> en tiempo real mientras escriben en el buscador
+  function filtrarGuardias() {
+    const texto = document.getElementById("buscadorGuardia").value
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, ""); // Ignora acentos al buscar
+
+    const select = document.getElementById("guardia");
+    select.innerHTML = "";
+
+    const coincidencias = LISTA_TOTAL_GUARDIAS.filter(nombre =>
+      nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(texto)
+    );
+
+    if (coincidencias.length === 0) {
+      select.innerHTML = `<option value="">-- Sin coincidencias --</option>`;
+    } else {
+      coincidencias.forEach(nombre => {
+        const opcion = document.createElement("option");
+        opcion.value = nombre;
+        opcion.textContent = nombre;
+        select.appendChild(opcion);
+      });
+    }
+
+    // Actualiza la tabla/PIN con el primer resultado encontrado
+    alCambiarGuardia();
+  }
+
+
+  setInterval(() => {
+    document.getElementById("reloj").innerText = "Hora local: " + new Date().toLocaleString("es-MX");
+  }, 1000);
+
+  const hoy = new Date();
+  const meses = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+  document.getElementById("tituloMes").innerText = `Bitácora Mensual - ${meses[hoy.getMonth()]} ${hoy.getFullYear()}`;
+
+  const trHead = document.getElementById("encabezadoDias");
+  for (let d = 1; d <= 31; d++) trHead.innerHTML += `<th>${d}</th>`;
+  trHead.innerHTML += `<th>DÍAS</th><th>TE</th><th>TOTAL</th>`;
+
+  // Verifica si el guardia seleccionado tiene su PIN correcto ingresado
+  function pinGuardiaEsValido() {
+    const guardia = document.getElementById("guardia").value;
+    const pinIngresado = document.getElementById("pinGuardia").value.trim();
+    return PINS_GUARDIAS[guardia] && PINS_GUARDIAS[guardia] === pinIngresado;
+  }
+
+  // Al cambiar de nombre en el select, limpia el PIN y oculta la tabla por seguridad
+  function alCambiarGuardia() {
+    if (!modoSupervisor) {
+      document.getElementById("pinGuardia").value = "";
+    }
+    verificarPinEnVivo();
+  }
+
+  // Muestra u oculta la tabla automáticamente al escribir los 4 dígitos correctos
+  function verificarPinEnVivo() {
+    const bloqueTabla = document.getElementById("contenedorTabla");
+    const aviso = document.getElementById("mensajeBloqueo");
+    document.getElementById("detalle").style.display = "none";
+
+    if (modoSupervisor || pinGuardiaEsValido()) {
+      aviso.style.display = "none";
+      bloqueTabla.style.display = "block";
+      cargarAsistenciasDelMes();
+    } else {
+      bloqueTabla.style.display = "none";
+      aviso.style.display = "block";
+    }
+  }
+
+  function alternarSupervisor() {
+    if (modoSupervisor) {
+      modoSupervisor = false;
+      document.getElementById("btnSupervisor").innerText = "🔐 Acceso Supervisor";
+      document.getElementById("btnSupervisor").style.background = "#343a40";
+      document.getElementById("btnExcel").style.display = "none";
+      verificarPinEnVivo();
+      return;
+    }
+
+    const pinIngresado = prompt("Ingresa el PIN de Supervisor (4 dígitos):");
+    if (pinIngresado === null) return;
+
+    if (pinIngresado === PIN_SUPERVISOR) {
+      modoSupervisor = true;
+      document.getElementById("btnSupervisor").innerText = "🔓 Salir Modo Supervisor";
+      document.getElementById("btnSupervisor").style.background = "#dc3545";
+      document.getElementById("btnExcel").style.display = "inline-block";
+      verificarPinEnVivo();
+    } else {
+      alert("PIN de supervisor incorrecto.");
+    }
+  }
+
+  function dibujarTablaVacia() {
+    const tbody = document.getElementById("cuerpoTabla");
+    tbody.innerHTML = "";
+    document.getElementById("detalle").style.display = "none";
+
+    guardiasVisibles = modoSupervisor
+      ? obtenerListaCompletaGuardias()
+      : [document.getElementById("guardia").value];
+
+    guardiasVisibles.forEach((nombre, idx) => {
+      let fila = `<tr><td class="nombre">${nombre}</td>`;
+      for (let d = 1; d <= 31; d++) {
+        fila += `<td id="celda-${idx}-${d}" onclick="verEvidencia(${idx}, ${d})"></td>`;
+      }
+      fila += `<td id="dias-${idx}">0</td><td id="te-${idx}">0</td><td id="total-${idx}">0</td></tr>`;
+      tbody.innerHTML += fila;
+    });
+  }
+
+  function comprimirImagen(archivo, anchoMax = 600, calidad = 0.6) {
+    return new Promise((resolve) => {
+      const lector = new FileReader();
+      lector.readAsDataURL(archivo);
+      lector.onload = (event) => {
+        const img = new Image();
+        img.src = event.target.result;
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const escala = anchoMax / img.width;
+          canvas.width = img.width > anchoMax ? anchoMax : img.width;
+          canvas.height = img.width > anchoMax ? img.height * escala : img.height;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob((blob) => resolve(blob), "image/jpeg", calidad);
+        };
+      };
+    });
+  }
+
+  function mostrarVistaPrevia(input) {
+    const preview = document.getElementById("vistaPrevia");
+    const btnCamara = document.getElementById("btnCamara");
+
+    if (input.files && input.files[0]) {
+      const lector = new FileReader();
+      lector.onload = (e) => {
+        preview.src = e.target.result;
+        preview.style.display = "block";
+        btnCamara.innerText = "✅ Foto Capturada (Tocar para repetir)";
+        btnCamara.classList.add("listo");
+      };
+      lector.readAsDataURL(input.files[0]);
+    } else {
+      preview.src = "";
+      preview.style.display = "none";
+      btnCamara.innerText = "📸 Tomar Foto en Vivo";
+      btnCamara.classList.remove("listo");
+    }
+  }
+
+  async function registrarMovimiento() {
+    const guardia = document.getElementById("guardia").value;
+    const turno = document.getElementById("turno").value;
+    const tipo = document.getElementById("tipo").value;
+    const inputFoto = document.getElementById("foto");
+    const btn = document.getElementById("btnRegistrar");
+
+    if (!pinGuardiaEsValido() && !modoSupervisor) {
+      alert("PIN incorrecto para " + guardia + ". Verifica tu clave personal de 4 dígitos.");
+      return;
+    }
+
+    if (!inputFoto.files || !inputFoto.files[0]) {
+      alert("Debes tomar una foto en vivo para registrar: " + tipo);
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = "Comprimiendo y enviando...";
+
+    try {
+      const db = await obtenerDB();
+      const fotoComprimida = await comprimirImagen(inputFoto.files[0]);
+      const nombreLimpio = guardia.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]/g, "_");
+      const tipoArchivo = tipo.replace(/\s+/g, "_");
+      const nombreArchivo = `${Date.now()}_${tipoArchivo}_${nombreLimpio}.jpg`;
+
+      const { error: errorStorage } = await db.storage
+        .from("evidencias")
+        .upload(nombreArchivo, fotoComprimida, { contentType: "image/jpeg" });
+
+      if (errorStorage) throw errorStorage;
+
+      const { data: urlData } = db.storage.from("evidencias").getPublicUrl(nombreArchivo);
+
+      const esExtra = tipo.includes("Extra");
+      const { error: errorDB } = await db.from("asistencias").insert([{
+        guardia: guardia,
+        turno: turno,
+        tipo: tipo,
+        estatus: esExtra ? "TE" : "A",
+        foto_url: urlData.publicUrl
+      }]);
+
+      if (errorDB) throw errorDB;
+
+      alert(`${tipo} registrada correctamente.`);
+      inputFoto.value = "";
+      mostrarVistaPrevia(inputFoto);
+      verificarPinEnVivo();
+    } catch (err) {
+      alert("Error al guardar: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "Guardar Registro";
+    }
+  }
+  async function cargarAsistenciasDelMes() {
+    dibujarTablaVacia();
+    mapaRegistros = {};
+
+    try {
+      const db = await obtenerDB();
+      const anioActual = hoy.getFullYear();
+      const mesActual = hoy.getMonth();
+
+      const inicioMes = new Date(anioActual, mesActual, 1, 0, 0, 0).toISOString();
+      const finMes = new Date(anioActual, mesActual + 1, 3, 23, 59, 59).toISOString();
+
+      let consulta = db
+        .from("asistencias")
+        .select("*")
+        .gte("created_at", inicioMes)
+        .lte("created_at", finMes)
+        .order("created_at", { ascending: true });
+
+      if (!modoSupervisor) {
+        consulta = consulta.eq("guardia", document.getElementById("guardia").value);
+      }
+
+      const { data, error } = await consulta;
+      if (error || !data) return;
+
+      const ultimaEntradaPorGuardia = {};
+      const codigosManuales = ["F", "R", "D", "V", "P", "I"];
+
+      data.forEach((reg) => {
+        const idx = guardiasVisibles.indexOf(reg.guardia);
+        if (idx === -1) return;
+
+        const fechaServidor = new Date(reg.created_at);
+        const esMismoMes = fechaServidor.getMonth() === mesActual && fechaServidor.getFullYear() === anioActual;
+        const esManual = codigosManuales.includes(reg.estatus);
+        const esSalida = reg.tipo === "Salida" || reg.tipo === "Salida Extra";
+
+        let dia = null;
+
+        if (esManual) {
+          if (esMismoMes) dia = fechaServidor.getDate();
+        } else if (!esSalida) {
+          if (esMismoMes) {
+            dia = fechaServidor.getDate();
+            ultimaEntradaPorGuardia[reg.guardia] = dia;
+          }
+        } else {
+          if (ultimaEntradaPorGuardia[reg.guardia] !== undefined) {
+            dia = ultimaEntradaPorGuardia[reg.guardia];
+          } else if (esMismoMes) {
+            dia = fechaServidor.getDate();
+          }
+        }
+
+        if (!dia) return;
+
+        const clave = `${idx}-${dia}`;
+
+        if (!mapaRegistros[clave]) {
+          mapaRegistros[clave] = {
+            guardia: reg.guardia,
+            turno: reg.turno,
+            entrada: null,
+            salida: null,
+            entradaExtra: null,
+            salidaExtra: null,
+            estatusManual: null,
+            idManual: null
+          };
+        }
+
+        if (esManual) {
+          mapaRegistros[clave].estatusManual = reg.estatus;
+          mapaRegistros[clave].idManual = reg.id;
+          return;
+        }
+
+        const detalleMov = {
+          hora: fechaServidor.toLocaleTimeString("es-MX", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+          fecha: fechaServidor.toLocaleDateString("es-MX", { timeZone: "America/Mexico_City", day: "2-digit", month: "2-digit", year: "numeric" }),
+          foto: reg.foto_url
+        };
+
+        if (reg.tipo === "Entrada Extra" || (reg.estatus === "TE" && reg.tipo === "Entrada")) {
+          mapaRegistros[clave].entradaExtra = detalleMov;
+        } else if (reg.tipo === "Salida Extra" || (reg.estatus === "TE" && reg.tipo === "Salida")) {
+          mapaRegistros[clave].salidaExtra = detalleMov;
+        } else if (reg.tipo === "Salida") {
+          mapaRegistros[clave].salida = detalleMov;
+        } else {
+          mapaRegistros[clave].entrada = detalleMov;
+        }
+      });
+
+      const estilosManual = {
+        F: { bg: "#f8d7da", color: "#842029" },
+        R: { bg: "#fff3cd", color: "#664d03" },
+        D: { bg: "#cff4fc", color: "#055160" },
+        V: { bg: "#d1e7dd", color: "#0f5132" },
+        P: { bg: "#e2d9f3", color: "#432874" },
+        I: { bg: "#f8d7da", color: "#58151c" }
+      };
+
+      guardiasVisibles.forEach((_, idx) => {
+        let diasNormales = 0;
+        let turnosExtra = 0;
+
+        for (let d = 1; d <= 31; d++) {
+          const info = mapaRegistros[`${idx}-${d}`];
+          const celda = document.getElementById(`celda-${idx}-${d}`);
+          if (!info || !celda) continue;
+
+          // Si tiene una marca manual del supervisor (F, R, D, V, P, I)
+          if (info.estatusManual) {
+            celda.innerText = info.estatusManual;
+            celda.style.backgroundColor = estilosManual[info.estatusManual].bg;
+            celda.style.color = estilosManual[info.estatusManual].color;
+            celda.style.fontWeight = "bold";
+            if (info.estatusManual === "R") diasNormales++; // El retardo suma día trabajado
+            continue;
+          }
+
+          const tieneNormal = info.entrada || info.salida;
+          const tieneExtra = info.entradaExtra || info.salidaExtra;
+
+          if (tieneNormal && tieneExtra) {
+            celda.innerText = "A+TE";
+            celda.className = "doble-turno";
+            diasNormales++;
+            turnosExtra++;
+          } else if (tieneExtra) {
+            celda.innerText = "TE";
+            celda.className = "turno-extra";
+            turnosExtra++;
+          } else if (info.entrada && info.salida) {
+            celda.innerText = "A";
+            celda.className = "completo";
+            diasNormales++;
+          } else if (info.entrada) {
+            celda.innerText = "E";
+            celda.className = "en-turno";
+            diasNormales++;
+          } else if (info.salida) {
+            celda.innerText = "S";
+            celda.className = "en-turno";
+          }
+        }
+
+        document.getElementById(`dias-${idx}`).innerText = diasNormales;
+        document.getElementById(`te-${idx}`).innerText = turnosExtra;
+        document.getElementById(`total-${idx}`).innerText = diasNormales + turnosExtra;
+      });
+    } catch (err) {
+      console.error("Error cargando datos:", err);
+    }
+  } // <--- AQUÍ TERMINA cargarAsistenciasDelMes() (solo UNA llave)
+
+    function verEvidencia(idx, dia) {
+    const panel = document.getElementById("detalle");
+    if (!panel) return;
+
+    const info = mapaRegistros[`${idx}-${dia}`];
+    const nombreGuardia = guardiasVisibles[idx];
+
+    // Si es guardia normal y la celda está vacía, oculta el panel
+    if (!info && !modoSupervisor) {
+      panel.style.display = "none";
+      return;
+    }
+
+    const bloque = (titulo, dato, esExtra = false) => `
+      <div class="evidencia-item ${esExtra ? "extra" : ""}">
+        <strong>${titulo}:</strong><br>
+        ${dato ? `
+          ${dato.hora || "--:--"} (${dato.fecha || "Sin fecha"})
+          ${dato.foto ? `<img src="${dato.foto}" alt="${titulo}">` : "<br><small>Sin foto</small>"}
+        ` : `<em>Sin registro</em>`}
+      </div>
+    `;
+
+    let htmlContenido = `<strong>${nombreGuardia}</strong> — Turno base: ${info?.turno || "No asignado"} (Día ${dia})`;
+
+    if (info && (info.entrada || info.salida || info.entradaExtra || info.salidaExtra)) {
+      htmlContenido += `
+        <div class="evidencia-grid">
+          ${bloque("🟢 Entrada Normal", info.entrada)}
+          ${bloque("🔴 Salida Normal", info.salida)}
+          ${bloque("🔵 Entrada Extra", info.entradaExtra, true)}
+          ${bloque("🟣 Salida Extra", info.salidaExtra, true)}
+        </div>
+      `;
+    } else if (!modoSupervisor) {
+      htmlContenido += `<p><em>Estatus asignado: ${info.estatusManual}</em></p>`;
+    }
+
+    // Panel exclusivo de botones para el Supervisor
+    if (modoSupervisor) {
+      htmlContenido += `
+        <div style="margin-top:15px; padding-top:12px; border-top:2px dashed #ccc;">
+          <strong>🛠️ Control de Supervisor (Asignar estatus del día ${dia}):</strong><br><br>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" onclick="asignarIncidencia(${idx}, ${dia}, 'F')" style="background:#dc3545; color:#fff; border:none; padding:8px 12px; border-radius:5px; cursor:pointer; font-weight:bold;">F - Falta</button>
+            <button type="button" onclick="asignarIncidencia(${idx}, ${dia}, 'R')" style="background:#fd7e14; color:#fff; border:none; padding:8px 12px; border-radius:5px; cursor:pointer; font-weight:bold;">R - Retardo</button>
+            <button type="button" onclick="asignarIncidencia(${idx}, ${dia}, 'D')" style="background:#0dcaf0; color:#000; border:none; padding:8px 12px; border-radius:5px; cursor:pointer; font-weight:bold;">D - Descanso</button>
+            <button type="button" onclick="asignarIncidencia(${idx}, ${dia}, 'V')" style="background:#198754; color:#fff; border:none; padding:8px 12px; border-radius:5px; cursor:pointer; font-weight:bold;">V - Vacaciones</button>
+            <button type="button" onclick="asignarIncidencia(${idx}, ${dia}, 'P')" style="background:#6f42c1; color:#fff; border:none; padding:8px 12px; border-radius:5px; cursor:pointer; font-weight:bold;">P - Permiso</button>
+            <button type="button" onclick="asignarIncidencia(${idx}, ${dia}, 'I')" style="background:#6c757d; color:#fff; border:none; padding:8px 12px; border-radius:5px; cursor:pointer; font-weight:bold;">I - Incapacidad</button>
+            ${info?.idManual ? `<button type="button" onclick="borrarIncidencia('${info.idManual}')" style="background:#212529; color:#fff; border:none; padding:8px 12px; border-radius:5px; cursor:pointer; font-weight:bold;">🗑️ Borrar marca (${info.estatusManual})</button>` : ""}
+
+          </div>
+        </div>
+      `;
+    }
+
+    panel.style.display = "block";
+    panel.innerHTML = htmlContenido;
+  }
+
+  async function asignarIncidencia(idx, dia, letra) {
+    const guardia = guardiasVisibles[idx];
+    const info = mapaRegistros[`${idx}-${dia}`];
+    const fechaDia = new Date(hoy.getFullYear(), hoy.getMonth(), dia, 12, 0, 0).toISOString();
+
+    try {
+      const db = await obtenerDB();
+
+      if (info?.idManual) {
+        const { error } = await db
+          .from("asistencias")
+          .update({ estatus: letra, tipo: `Incidencia (${letra})` })
+          .eq("id", info.idManual);
+        if (error) throw error;
+      } else {
+        const { error } = await db
+          .from("asistencias")
+          .insert([{
+            guardia: guardia,
+            turno: info?.turno || "Asignado",
+            tipo: `Incidencia (${letra})`,
+            estatus: letra,
+            foto_url: "",
+            created_at: fechaDia
+          }]);
+        if (error) throw error;
+      }
+
+      await cargarAsistenciasDelMes();
+      verEvidencia(idx, dia);
+    } catch (err) {
+      alert("Error al guardar incidencia: " + err.message);
+    }
+  }
+
+  async function borrarIncidencia(idRegistro) {
+    try {
+      const db = await obtenerDB();
+      const { error } = await db
+        .from("asistencias")
+        .delete()
+        .eq("id", idRegistro);
+      if (error) throw error;
+
+      document.getElementById("detalle").style.display = "none";
+      await cargarAsistenciasDelMes();
+    } catch (err) {
+      alert("Error al borrar incidencia: " + err.message);
+    }
+  }
+
+
+       async function exportarExcel() {
+    const tabla = document.getElementById("tablaMensual");
+    const mesActual = meses[hoy.getMonth()];
+    const anioActual = hoy.getFullYear();
+
+    let turnosPorGuardia = {};
+    try {
+      const db = await obtenerDB();
+      const { data } = await db
+        .from("asistencias")
+        .select("guardia, turno")
+        .order("created_at", { ascending: false });
+
+      if (data) {
+        data.forEach(reg => {
+          const nombreLimpio = reg.guardia.trim();
+          if (!turnosPorGuardia[nombreLimpio]) {
+            turnosPorGuardia[nombreLimpio] = reg.turno;
+          }
+        });
+      }
+    } catch (e) {
+      console.error("No se pudieron cargar los turnos:", e);
+    }
+
+    const totalFilas = tabla.rows.length - 1;
+    const filasMinimas = Math.max(totalFilas, 12);
+    let filasHTML = "";
+
+    for (let i = 1; i <= filasMinimas; i++) {
+      let nombre = "";
+      let turnoGuardia = "";
+      let celdasDias = "";
+      let contA = 0, contF = 0, contR = 0, contTE = 0;
+
+      if (i <= totalFilas) {
+        const tr = tabla.rows[i];
+        nombre = tr.cells[0]?.innerText.trim() || "";
+        turnoGuardia = turnosPorGuardia[nombre] || "";
+
+        for (let d = 1; d <= 31; d++) {
+          const val = tr.cells[d]?.innerText.trim() || "";
+          celdasDias += `<td style="border:1px solid #000; text-align:center; width:26px;">${val}</td>`;
+
+          if (val === "A") contA++;
+          else if (val === "A+TE") { contA++; contTE++; }
+          else if (val === "TE") contTE++;
+          else if (val === "F") contF++;
+          else if (val === "R") contR++;
+        }
+      } else {
+        for (let d = 1; d <= 31; d++) {
+          celdasDias += `<td style="border:1px solid #000; text-align:center; width:26px;"></td>`;
+        }
+      }
+
+      const strA = i <= totalFilas ? contA : "";
+      const strF = i <= totalFilas ? contF : "";
+      const strR = i <= totalFilas ? contR : "";
+      const strTE = i <= totalFilas ? contTE : "";
+      const strTotal = i <= totalFilas ? (contA + contTE) : "";
+
+      filasHTML += `
+        <tr style="height:24px;">
+          <td style="border:1px solid #000; text-align:center;">${i}</td>
+          <td style="border:1px solid #000; padding-left:5px; font-weight:bold;">${nombre}</td>
+          <td style="border:1px solid #000; text-align:center;">${turnoGuardia}</td>
+          ${celdasDias}
+          <td style="border:1px solid #000; text-align:center; font-weight:bold;">${strA}</td>
+          <td style="border:1px solid #000; text-align:center; font-weight:bold;">${strF}</td>
+          <td style="border:1px solid #000; text-align:center; font-weight:bold;">${strR}</td>
+          <td style="border:1px solid #000; text-align:center; font-weight:bold;">${strTE}</td>
+          <td style="border:1px solid #000; text-align:center; font-weight:bold; background:#f2f2f2;">${strTotal}</td>
+        </tr>
+      `;
+    }
+    let thDias = "";
+    for (let d = 1; d <= 31; d++) {
+      thDias += `<th style="border:1px solid #000; background:#d9e1f2; width:26px; text-align:center;">${d}</th>`;
+    }
+
+    const plantillaExcel = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://w3.org">
+      <head>
+        <meta charset="UTF-8">
+        <!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Bitacora</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->
+      <\/head>
+      <body style="font-family: Calibri, Arial, sans-serif; font-size: 11pt;">
+        <table style="border-collapse: collapse;">
+          <tr style="height:25px;">
+            <td colspan="14" style="font-weight:bold;">Residencial: ________________________________________</td>
+            <td colspan="12" style="font-weight:bold;">Empresa de Seguridad: _____________________________</td>
+            <td colspan="13" style="font-weight:bold;">Caseta / Punto de Servicio: _____________________________</td>
+          </tr>
+          <tr style="height:25px;">
+            <td colspan="16" style="font-weight:bold;">Día, Mes / Año: ____ / ${mesActual} / ${anioActual}</td>
+            <td colspan="23" style="font-weight:bold;">Quincena: &nbsp;&nbsp; ☐ 1ª (1-15) &nbsp;&nbsp;&nbsp;&nbsp; ☐ 2ª (16-fin) &nbsp;&nbsp;&nbsp;&nbsp; ☐ Mes completo</td>
+          </tr>
+          <tr><td colspan="39" style="height:10px;"></td></tr>
+          <tr style="height:28px;">
+            <th style="border:1px solid #000; background:#d9e1f2; width:35px;">N°</th>
+            <th style="border:1px solid #000; background:#d9e1f2; width:230px;">NOMBRE DEL GUARDIA</th>
+            <th style="border:1px solid #000; background:#d9e1f2; width:85px;">TURNO</th>
+            ${thDias}
+            <th style="border:1px solid #000; background:#d9e1f2; width:35px;">A</th>
+            <th style="border:1px solid #000; background:#d9e1f2; width:35px;">F</th>
+            <th style="border:1px solid #000; background:#d9e1f2; width:35px;">R</th>
+            <th style="border:1px solid #000; background:#d9e1f2; width:35px;">TE</th>
+            <th style="border:1px solid #000; background:#d9e1f2; width:55px;">TOTAL</th>
+          </tr>
+          ${filasHTML}
+          <tr><td colspan="39" style="height:10px;"></td></tr>
+          <tr>
+            <td colspan="39" style="font-size:10pt; font-weight:bold;">Leyenda: &nbsp;&nbsp; A = Asistió &nbsp;&nbsp;&nbsp; F = Falta &nbsp;&nbsp;&nbsp; R = Retardo &nbsp;&nbsp;&nbsp; D = Descanso &nbsp;&nbsp;&nbsp; P = Permiso &nbsp;&nbsp;&nbsp; V = Vacaciones &nbsp;&nbsp;&nbsp; I = Incapacidad &nbsp;&nbsp;&nbsp; TE = Turno Extra / Cobertura</td>
+          </tr>
+          <tr>
+            <td colspan="39" style="padding-top:8px; font-weight:bold;">Observaciones / Justificaciones:</td>
+          </tr>
+          <tr><td colspan="39" style="border-bottom:1px solid #999; height:22px;"></td></tr>
+          <tr><td colspan="39" style="border-bottom:1px solid #999; height:22px;"></td></tr>
+          <tr><td colspan="39" style="height:25px;"></td></tr>
+          <tr>
+            <td colspan="20" style="font-weight:bold;">Supervisor / Responsable: _________________________________________</td>
+            <td colspan="19" style="font-weight:bold;">Firma: _________________________________________</td>
+          </tr>
+          <tr><td colspan="39" style="height:15px;"></td></tr>
+          <tr>
+            <td colspan="20" style="font-weight:bold;">Vo. Bo. Administración: ___________________________________________</td>
+            <td colspan="19" style="font-weight:bold;">Fecha de cierre de lista: ____ / ____ / 20____</td>
+          </tr>
+        </table>
+      <\/body>
+      <\/html>
+    `;
+
+    const blob = new Blob(["\ufeff", plantillaExcel], { type: "application/vnd.ms-excel;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const enlace = document.createElement("a");
+    enlace.href = url;
+    enlace.download = `Bitacora_${mesActual}_${anioActual}.xls`;
+    document.body.appendChild(enlace);
+    enlace.click();
+    document.body.removeChild(enlace);
+    URL.revokeObjectURL(url);
+  }
+
+
+  verificarPinEnVivo();
+  // =========================================================
+  // MÓDULO EXTRA: BOTÓN ADMINISTRADOR (CONECTADO A obtenerDB())
+  // =========================================================
+  const CLAVE_ADMIN_EXTRA = "admin123"; // <-- Tu contraseña de Administrador
+  const TABLA_GUARDIAS = "guardias";
+
+  async function abrirPanelAdmin() {
+    const panel = document.getElementById('panelAdminExtra');
+    const btnAdmin = document.getElementById('btnAdmin');
+
+    // Si ya está abierto, cierra el panel y restaura el botón original
+    if (panel.style.display === 'block') {
+      panel.style.display = 'none';
+      if (btnAdmin) {
+        btnAdmin.innerText = "⚙️ Administrador";
+        btnAdmin.style.background = "#6f42c1";
+      }
+      adminCancelarEdicion();
+      return;
+    }
+
+    // Si está cerrado, pide contraseña y cambia el botón a "Salir"
+    const pass = prompt("⚙️ Ingrese la contraseña de Administrador:");
+    if (pass === CLAVE_ADMIN_EXTRA) {
+      panel.style.display = 'block';
+      if (btnAdmin) {
+        btnAdmin.innerText = "🔓 Salir Modo Administrador";
+        btnAdmin.style.background = "#dc3545";
+      }
+      await adminCargarGuardias();
+    } else if (pass !== null) {
+      alert("❌ Contraseña incorrecta.");
+    }
+  }
+
+
+  async function adminCargarGuardias() {
+    try {
+      const db = await obtenerDB(); // Usa tu propia conexión a Supabase
+      const { data, error } = await db
+        .from(TABLA_GUARDIAS)
+        .select('*')
+        .order('nombre', { ascending: true });
+
+      if (error) throw error;
+
+      // 1. Llenar la tabla del panel de Administrador
+      const tbody = document.getElementById('tablaAdminExtra');
+      if (tbody) {
+        tbody.innerHTML = "";
+        data.forEach(g => {
+          tbody.innerHTML += `
+            <tr>
+              <td style="padding: 8px; border: 1px solid #dee2e6;">${g.nombre}</td>
+              <td style="padding: 8px; border: 1px solid #dee2e6;"><strong>${g.pin}</strong></td>
+              <td style="padding: 8px; border: 1px solid #dee2e6;">
+                <button type="button" onclick="adminPrepararEdicion(${g.id}, '${g.nombre.replace(/'/g, "\\'")}', '${g.pin}')" style="background:#ffc107; border:none; padding:4px 8px; border-radius:4px; cursor:pointer;">✏️ Editar</button>
+                <button type="button" onclick="adminEliminarGuardia(${g.id})" style="background:#dc3545; color:white; border:none; padding:4px 8px; border-radius:4px; cursor:pointer;">🗑️ Eliminar</button>
+              </td>
+            </tr>
+          `;
+        });
+      }
+
+      // 2. Actualizar tus variables globales en automático
+      LISTA_TOTAL_GUARDIAS = data.map(g => g.nombre);
+      PINS_GUARDIAS = {};
+      data.forEach(g => {
+        PINS_GUARDIAS[g.nombre] = g.pin;
+      });
+
+      // 3. Refrescar el <select id="guardia">, el buscador y la bitácora
+      filtrarGuardias();
+      if (modoSupervisor) {
+        cargarAsistenciasDelMes();
+      }
+
+    } catch (err) {
+      alert("❌ Error al cargar guardias de Supabase: " + err.message);
+    }
+  }
+
+  async function adminGuardarGuardia() {
+    const idEdit = document.getElementById('adminEditId').value;
+    const nombre = document.getElementById('adminNombre').value.trim();
+    const pin = document.getElementById('adminPin').value.trim();
+
+    if (!nombre || pin.length !== 4 || isNaN(pin)) {
+      alert("⚠️ Ingresa un nombre válido y un PIN numérico de 4 dígitos.");
+      return;
+    }
+
+    try {
+      const db = await obtenerDB();
+      if (idEdit) {
+        const { error } = await db
+          .from(TABLA_GUARDIAS)
+          .update({ nombre: nombre, pin: pin })
+          .eq('id', idEdit);
+        if (error) throw error;
+        alert("✅ Guardia actualizado correctamente.");
+      } else {
+        const { error } = await db
+          .from(TABLA_GUARDIAS)
+          .insert([{ nombre: nombre, pin: pin }]);
+        if (error) throw error;
+        alert("✅ Guardia guardado en Supabase.");
+      }
+
+      adminCancelarEdicion();
+      await adminCargarGuardias();
+    } catch (err) {
+      alert("❌ Error de Supabase: " + err.message);
+    }
+  }
+
+  function adminPrepararEdicion(id, nombre, pin) {
+    document.getElementById('adminEditId').value = id;
+    document.getElementById('adminNombre').value = nombre;
+    document.getElementById('adminPin').value = pin;
+    document.getElementById('btnAdminCancelar').style.display = 'inline-block';
+    document.getElementById('adminNombre').focus();
+  }
+
+  function adminCancelarEdicion() {
+    document.getElementById('adminEditId').value = "";
+    document.getElementById('adminNombre').value = "";
+    document.getElementById('adminPin').value = "";
+    document.getElementById('btnAdminCancelar').style.display = 'none';
+  }
+
+  async function adminEliminarGuardia(id) {
+    if (!confirm("¿Seguro que deseas eliminar a este guardia?")) return;
+
+    try {
+      const db = await obtenerDB();
+      const { error } = await db
+        .from(TABLA_GUARDIAS)
+        .delete()
+        .eq('id', id);
+      if (error) throw error;
+
+      await adminCargarGuardias();
+    } catch (err) {
+      alert("❌ Error al eliminar: " + err.message);
+    }
+  }
+  function filtrarTablaAdmin() {
+    const input = document.getElementById("buscadorAdminGuardia");
+    if (!input) return;
+
+    const filtro = input.value
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+
+    const filas = document.querySelectorAll("#tablaAdminExtra tr");
+
+    filas.forEach(fila => {
+      const celdaNombre = fila.cells[0];
+      if (!celdaNombre) return;
+
+      const nombre = celdaNombre.textContent
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+      fila.style.display = nombre.includes(filtro) ? "" : "none";
+    });
+  }
+
+  // Cargar todos los guardias desde Supabase al abrir la página
+  adminCargarGuardias();
+  // =========================================================
+// EXTRA INDEPENDIENTE: BOTÓN "📅 Meses Anteriores ▼"
+// Pega este bloque al final de tu <script> sin borrar nada
+// =========================================================
+(function() {
+  function obtenerTotalDias(anio, mes) {
+    return new Date(anio, mes + 1, 0).getDate();
+  }
+
+  function sincronizarEncabezadoDias(totalDias) {
+    const trHead = document.getElementById("encabezadoDias");
+    if (!trHead) return;
+    const primeraCol = trHead.children[0] ? trHead.children[0].outerHTML : "<th>GUARDIA</th>";
+    let html = primeraCol;
+    for (let d = 1; d <= totalDias; d++) html += `<th>${d}</th>`;
+    html += `<th>DÍAS</th><th>TE</th><th>TOTAL</th>`;
+    trHead.innerHTML = html;
+  }
+
+  async function verYDescargarMes(anio, mes) {
+    const totalDias = obtenerTotalDias(anio, mes);
+    const nombreMes = meses[mes];
+
+    document.getElementById("tituloMes").innerText = `Bitácora Mensual - ${nombreMes} ${anio}`;
+    sincronizarEncabezadoDias(totalDias);
+
+    const tbody = document.getElementById("cuerpoTabla");
+    tbody.innerHTML = "";
+    document.getElementById("detalle").style.display = "none";
+    mapaRegistros = {};
+
+    guardiasVisibles = obtenerListaCompletaGuardias();
+    guardiasVisibles.forEach((nombre, idx) => {
+      let fila = `<tr><td class="nombre">${nombre}</td>`;
+      for (let d = 1; d <= totalDias; d++) {
+        fila += `<td id="celda-${idx}-${d}" onclick="verEvidencia(${idx}, ${d})"></td>`;
+      }
+      fila += `<td id="dias-${idx}">0</td><td id="te-${idx}">0</td><td id="total-${idx}">0</td></tr>`;
+      tbody.innerHTML += fila;
     });
 
-    // --- FUNCIÓN: RELOJ DIGITAL ---
-    function actualizarReloj() {
-        const ahora = new Date();
-        
-        // Formatear Hora (HH:MM:SS)
-        document.getElementById('live-clock').textContent = ahora.toLocaleTimeString([], {
-            hour: '2-digit', 
-            minute: '2-digit', 
-            second: '2-digit'
+    try {
+      const db = await obtenerDB();
+      const inicioMes = new Date(anio, mes, 1, 0, 0, 0).toISOString();
+      const finMes = new Date(anio, mes + 1, 3, 23, 59, 59).toISOString();
+
+      const { data, error } = await db
+        .from("asistencias")
+        .select("*")
+        .gte("created_at", inicioMes)
+        .lte("created_at", finMes)
+        .order("created_at", { ascending: true });
+
+      if (!error && data) {
+        const ultimaEntrada = {};
+        const codigosManuales = ["F", "R", "D", "V", "P", "I"];
+
+        data.forEach((reg) => {
+          const idx = guardiasVisibles.indexOf(reg.guardia);
+          if (idx === -1) return;
+
+          const fechaSrv = new Date(reg.created_at);
+          const mismoMes = fechaSrv.getMonth() === mes && fechaSrv.getFullYear() === anio;
+          const esManual = codigosManuales.includes(reg.estatus);
+          const esSalida = reg.tipo === "Salida" || reg.tipo === "Salida Extra";
+
+          let dia = null;
+          if (esManual && mismoMes) dia = fechaSrv.getDate();
+          else if (!esSalida && mismoMes) { dia = fechaSrv.getDate(); ultimaEntrada[reg.guardia] = dia; }
+          else if (esSalida) dia = ultimaEntrada[reg.guardia] ?? (mismoMes ? fechaSrv.getDate() : null);
+
+          if (!dia) return;
+          const clave = `${idx}-${dia}`;
+          if (!mapaRegistros[clave]) {
+            mapaRegistros[clave] = { guardia: reg.guardia, turno: reg.turno, entrada: null, salida: null, entradaExtra: null, salidaExtra: null, estatusManual: null, idManual: null };
+          }
+          if (esManual) {
+            mapaRegistros[clave].estatusManual = reg.estatus;
+            mapaRegistros[clave].idManual = reg.id;
+            return;
+          }
+
+          const det = {
+            hora: fechaSrv.toLocaleTimeString("es-MX", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+            fecha: fechaSrv.toLocaleDateString("es-MX", { timeZone: "America/Mexico_City", day: "2-digit", month: "2-digit", year: "numeric" }),
+            foto: reg.foto_url
+          };
+
+          if (reg.tipo === "Entrada Extra" || (reg.estatus === "TE" && reg.tipo === "Entrada")) mapaRegistros[clave].entradaExtra = det;
+          else if (reg.tipo === "Salida Extra" || (reg.estatus === "TE" && reg.tipo === "Salida")) mapaRegistros[clave].salidaExtra = det;
+          else if (reg.tipo === "Salida") mapaRegistros[clave].salida = det;
+          else mapaRegistros[clave].entrada = det;
         });
 
-        // Formatear Fecha en texto largo
-        document.getElementById('live-date').textContent = ahora.toLocaleDateString('es-ES', {
-            weekday: 'long', 
-            year: 'numeric', 
-            month: 'long', 
-            day: 'numeric'
+        const estilosManual = {
+          F: { bg: "#f8d7da", color: "#842029" }, R: { bg: "#fff3cd", color: "#664d03" },
+          D: { bg: "#cff4fc", color: "#055160" }, V: { bg: "#d1e7dd", color: "#0f5132" },
+          P: { bg: "#e2d9f3", color: "#432874" }, I: { bg: "#f8d7da", color: "#58151c" }
+        };
+
+        guardiasVisibles.forEach((_, idx) => {
+          let diasNormales = 0, turnosExtra = 0;
+          for (let d = 1; d <= totalDias; d++) {
+            const info = mapaRegistros[`${idx}-${d}`];
+            const celda = document.getElementById(`celda-${idx}-${d}`);
+            if (!info || !celda) continue;
+
+            if (info.estatusManual) {
+              celda.innerText = info.estatusManual;
+              celda.style.backgroundColor = estilosManual[info.estatusManual].bg;
+              celda.style.color = estilosManual[info.estatusManual].color;
+              celda.style.fontWeight = "bold";
+              if (info.estatusManual === "R") diasNormales++;
+              continue;
+            }
+            const tNorm = info.entrada || info.salida;
+            const tExt = info.entradaExtra || info.salidaExtra;
+            if (tNorm && tExt) { celda.innerText = "A+TE"; celda.className = "doble-turno"; diasNormales++; turnosExtra++; }
+            else if (tExt) { celda.innerText = "TE"; celda.className = "turno-extra"; turnosExtra++; }
+            else if (info.entrada && info.salida) { celda.innerText = "A"; celda.className = "completo"; diasNormales++; }
+            else if (info.entrada) { celda.innerText = "E"; celda.className = "en-turno"; diasNormales++; }
+            else if (info.salida) { celda.innerText = "S"; celda.className = "en-turno"; }
+          }
+          document.getElementById(`dias-${idx}`).innerText = diasNormales;
+          document.getElementById(`te-${idx}`).innerText = turnosExtra;
+          document.getElementById(`total-${idx}`).innerText = diasNormales + turnosExtra;
         });
+      }
+
+      // Descarga directamente el Excel del mes seleccionado
+      await generarExcelDirecto(nombreMes, anio, totalDias);
+    } catch (e) {
+      console.error("Error al consultar mes anterior:", e);
     }
+  }
 
-    // Función auxiliar para buscar el nombre asignado a un PIN
-    function obtenerNombreEmpleado(pin) {
-        return BASE_EMPLEADOS[pin] || "Empleado Desconocido";
-    }
-
-    // --- FUNCIÓN PRINCIPAL DE FICHAJE CON FILTROS ANTI-DUPLICADOS ---
-    function fichar(accion) {
-        const pinElement = document.getElementById('pin');
-        const pinValue = pinElement.value.trim();
-
-        // Validar longitud mínima del PIN
-        if (!pinValue || pinValue.length < 4) {
-            alert('Por favor, ingrese un PIN válido (mínimo 4 dígitos).');
-            return;
-        }
-
-        const ahora = new Date();
-        const fechaHoy = ahora.toLocaleDateString();
-        const horaActual = ahora.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit', second:'2-digit'});
-        const nombreEmpleado = obtenerNombreEmpleado(pinValue);
-
-        let historial = JSON.parse(localStorage.getItem('asistencia_v2')) || [];
-        
-        // Buscar si ya existe una fila de hoy para este PIN específico
-        let registroIndex = historial.findIndex(reg => reg.fecha === fechaHoy && reg.pin === pinValue);
-
-        // --- LÓGICA TURNO REGULAR ---
-        if (accion === 'entrada_regular') {
-            // Validación Anti-Duplicado
-            if (registroIndex !== -1 && historial[registroIndex].entReg) {
-                alert(`Error: ${nombreEmpleado} ya registró su ENTRADA regular hoy a las ${historial[registroIndex].entReg}.`);
-                pinElement.value = '';
-                return;
-            }
-
-            if (registroIndex !== -1) {
-                historial[registroIndex].entReg = horaActual;
-            } else {
-                historial.unshift({
-                    fecha: fechaHoy, pin: pinValue, empleado: nombreEmpleado,
-                    entReg: horaActual, salReg: "", entDob: "", salDob: ""
-                });
-            }
-        } 
-        else if (accion === 'salida_regular') {
-            // Validación Anti-Duplicado
-            if (registroIndex !== -1 && historial[registroIndex].salReg) {
-                alert(`Error: ${nombreEmpleado} ya registró su SALIDA regular hoy a las ${historial[registroIndex].salReg}.`);
-                pinElement.value = '';
-                return;
-            }
-
-            if (registroIndex !== -1 && historial[registroIndex].entReg) {
-                historial[registroIndex].salReg = horaActual;
-            } else {
-                if (!confirm(`${nombreEmpleado} no tiene marca de entrada hoy. ¿Registrar salida de todos modos?`)) {
-                    pinElement.value = '';
-                    return;
-                }
-                historial.unshift({ fecha: fechaHoy, pin: pinValue, empleado: nombreEmpleado, entReg: "", salReg: horaActual, entDob: "", salDob: "" });
-            }
-        } 
-        // --- LÓGICA DOBLE TURNO ---
-        else if (accion === 'entrada_doble') {
-            // Validación Anti-Duplicado
-            if (registroIndex !== -1 && historial[registroIndex].entDob) {
-                alert(`Error: ${nombreEmpleado} ya registró su ENTRADA DOBLE hoy a las ${historial[registroIndex].entDob}.`);
-                pinElement.value = '';
-                return;
-            }
-
-            if (registroIndex !== -1) {
-                historial[registroIndex].entDob = horaActual;
-            } else {
-                historial.unshift({ fecha: fechaHoy, pin: pinValue, empleado: nombreEmpleado, entReg: "", salReg: "", entDob: horaActual, salDob: "" });
-            }
-        } 
-        else if (accion === 'salida_doble') {
-            // Validación Anti-Duplicado
-            if (registroIndex !== -1 && historial[registroIndex].salDob) {
-                alert(`Error: ${nombreEmpleado} ya registró su SALIDA DOBLE hoy a las ${historial[registroIndex].salDob}.`);
-                pinElement.value = '';
-                return;
-            }
-
-            if (registroIndex !== -1 && historial[registroIndex].entDob) {
-                historial[registroIndex].salDob = horaActual;
-            } else {
-                if (!confirm(`${nombreEmpleado} no tiene marca de entrada doble hoy. ¿Registrar salida doble de todos modos?`)) {
-                    pinElement.value = '';
-                    return;
-                }
-                historial.unshift({ fecha: fechaHoy, pin: pinValue, empleado: nombreEmpleado, entReg: "", salReg: "", entDob: "", salDob: horaActual });
-            }
-        }
-
-        // Guardar la información en el LocalStorage del navegador
-        localStorage.setItem('asistencia_v2', JSON.stringify(historial));
-        
-        // Limpiar la casilla para permitir el siguiente fichaje
-        pinElement.value = '';
-        
-        // Renderizar la actualización en la tabla de inmediato
-        mostrarHistorial();
-    }
-
-    // Función para pintar las filas y columnas en la tabla HTML
-    function mostrarHistorial() {
-        const tbody = document.getElementById('log-table-body');
-        const historial = JSON.parse(localStorage.getItem('asistencia_v2')) || [];
-
-        if (historial.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="7" class="empty-message">No hay turnos registrados en este equipo.</td></tr>`;
-            return;
-        }
-
-        tbody.innerHTML = historial.map(reg => `
-            <tr>
-                <td style="color: #64748b;">${reg.fecha}</td>
-                <td style="font-weight: bold; letter-spacing: 1px; color: #0f172a;">${reg.pin}</td>
-                <td class="employee-text">${reg.empleado}</td>
-                <td class="time-text" style="color: var(--success);">${reg.entReg || '<span class="empty-dash">—</span>'}</td>
-                <td class="time-text" style="color: var(--danger);">${reg.salReg || '<span class="empty-dash">—</span>'}</td>
-                <td class="time-text" style="color: var(--primary);">${reg.entDob || '<span class="empty-dash">—</span>'}</td>
-                <td class="time-text" style="color: var(--warning);">${reg.salDob || '<span class="empty-dash">—</span>'}</td>
-            </tr>
-        `).join('');
-    }
-
-    // Función protegida para exportar un archivo CSV compatible con Excel
-    function exportarExcelCSV() {
-        const password = prompt("Ingrese la contraseña administrativa para descargar el reporte:");
-        
-        if (password === null) return; 
-        if (password !== CLAVE_EXCEL) {
-            alert("Contraseña incorrecta. Acceso denegado.");
-            return;
-        }
-
-        const historial = JSON.parse(localStorage.getItem('asistencia_v2')) || [];
-        if (historial.length === 0) {
-            alert("No existen registros almacenados para exportar.");
-            return;
-        }
-
-        // Incorporación del BOM UTF-8 para compatibilidad total de caracteres en Excel
-        let csvContenido = "\uFEFF"; 
-        csvContenido += "Fecha,PIN,Empleado,Entrada Regular,Salida Regular,Entrada Doble,Salida Doble\n";
-
-        historial.forEach(reg => {
-            csvContenido += `"${reg.fecha}","${reg.pin}","${reg.empleado}","${reg.entReg || ''}","${reg.salReg || ''}","${reg.entDob || ''}","${reg.salDob || ''}"\n`;
+  async function generarExcelDirecto(nombreMes, anio, totalDias) {
+    const tabla = document.getElementById("tablaMensual");
+    let turnosPorGuardia = {};
+    try {
+      const db = await obtenerDB();
+      const { data } = await db.from("asistencias").select("guardia, turno").order("created_at", { ascending: false });
+      if (data) {
+        data.forEach(reg => {
+          const n = reg.guardia.trim();
+          if (!turnosPorGuardia[n]) turnosPorGuardia[n] = reg.turno;
         });
+      }
+    } catch (e) {}
 
-        const blob = new Blob([csvContenido], { type: 'text/csv;charset=utf-8;' });
-        const link = document.createElement("a");
-        const url = URL.createObjectURL(blob);
-        
-        link.setAttribute("href", url);
-        link.setAttribute("download", `Reporte_Asistencia_${new Date().toISOString().split('T')[0]}.csv`);
-        link.style.visibility = 'hidden';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+    const totalFilas = tabla.rows.length - 1;
+    const filasMinimas = Math.max(totalFilas, 12);
+    let filasHTML = "";
+
+    for (let i = 1; i <= filasMinimas; i++) {
+      let nombre = "", turnoGuardia = "", celdasDias = "", contA = 0, contF = 0, contR = 0, contTE = 0;
+      if (i <= totalFilas) {
+        const tr = tabla.rows[i];
+        nombre = tr.cells[0]?.innerText.trim() || "";
+        turnoGuardia = turnosPorGuardia[nombre] || "";
+        for (let d = 1; d <= totalDias; d++) {
+          const val = tr.cells[d]?.innerText.trim() || "";
+          celdasDias += `<td style="border:1px solid #000; text-align:center; width:26px;">${val}</td>`;
+          if (val === "A") contA++;
+          else if (val === "A+TE") { contA++; contTE++; }
+          else if (val === "TE") contTE++;
+          else if (val === "F") contF++;
+          else if (val === "R") contR++;
+        }
+        for (let d = totalDias + 1; d <= 31; d++) {
+          celdasDias += `<td style="border:1px solid #000; text-align:center; width:26px; background:#eee;"></td>`;
+        }
+      } else {
+        for (let d = 1; d <= 31; d++) celdasDias += `<td style="border:1px solid #000; text-align:center; width:26px;"></td>`;
+      }
+
+      filasHTML += `
+        <tr style="height:24px;">
+          <td style="border:1px solid #000; text-align:center;">${i}</td>
+          <td style="border:1px solid #000; padding-left:5px; font-weight:bold;">${nombre}</td>
+          <td style="border:1px solid #000; text-align:center;">${turnoGuardia}</td>
+          ${celdasDias}
+          <td style="border:1px solid #000; text-align:center; font-weight:bold;">${i <= totalFilas ? contA : ""}</td>
+          <td style="border:1px solid #000; text-align:center; font-weight:bold;">${i <= totalFilas ? contF : ""}</td>
+          <td style="border:1px solid #000; text-align:center; font-weight:bold;">${i <= totalFilas ? contR : ""}</td>
+          <td style="border:1px solid #000; text-align:center; font-weight:bold;">${i <= totalFilas ? contTE : ""}</td>
+          <td style="border:1px solid #000; text-align:center; font-weight:bold; background:#f2f2f2;">${i <= totalFilas ? (contA + contTE) : ""}</td>
+        </tr>`;
     }
 
-    // Función protegida para vaciar la base de datos local
-    function limpiarHistorial() {
-        const password = prompt("ADVERTENCIA: Se eliminará permanentemente todo el historial del dispositivo.\nIngrese la contraseña de seguridad:");
-        
-        if (password === null) return; 
-        if (password !== CLAVE_BORRAR) {
-            alert("Contraseña de borrado incorrecta. Acción cancelada.");
-            return;
-        }
+    let thDias = "";
+    for (let d = 1; d <= 31; d++) thDias += `<th style="border:1px solid #000; background:#d9e1f2; width:26px; text-align:center;">${d}</th>`;
 
-        if (confirm('¿Está completamente seguro de vaciar la tabla de marcas locales?')) {
-            localStorage.removeItem('asistencia_v2');
-            mostrarHistorial();
-        }
+    const htmlExcel = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+      <head><meta charset="UTF-8"></head>
+      <body style="font-family:Calibri,Arial,sans-serif; font-size:11pt;">
+        <table style="border-collapse:collapse;">
+          <tr style="height:25px;">
+            <td colspan="14" style="font-weight:bold;">Residencial: ________________________________________</td>
+            <td colspan="12" style="font-weight:bold;">Empresa de Seguridad: _____________________________</td>
+            <td colspan="13" style="font-weight:bold;">Caseta / Punto de Servicio: _____________________________</td>
+                   </tr>
+          <tr style="height:25px;">
+            <td colspan="16" style="font-weight:bold;">Día, Mes / Año: ____ / ${nombreMes} / ${anio}</td>
+            <td colspan="23" style="font-weight:bold;">Quincena: &nbsp;&nbsp; ☐ 1ª (1-15) &nbsp;&nbsp;&nbsp;&nbsp; ☐ 2ª (16-fin) &nbsp;&nbsp;&nbsp;&nbsp; ☐ Mes completo</td>
+          </tr>
+          <tr><td colspan="39" style="height:10px;"></td></tr>
+          <tr style="height:28px;">
+            <th style="border:1px solid #000; background:#d9e1f2; width:35px;">N°</th>
+            <th style="border:1px solid #000; background:#d9e1f2; width:230px;">NOMBRE DEL GUARDIA</th>
+            <th style="border:1px solid #000; background:#d9e1f2; width:85px;">TURNO</th>
+            ${thDias}
+            <th style="border:1px solid #000; background:#d9e1f2; width:35px;">A</th>
+            <th style="border:1px solid #000; background:#d9e1f2; width:35px;">F</th>
+            <th style="border:1px solid #000; background:#d9e1f2; width:35px;">R</th>
+            <th style="border:1px solid #000; background:#d9e1f2; width:35px;">TE</th>
+            <th style="border:1px solid #000; background:#d9e1f2; width:55px;">TOTAL</th>
+          </tr>
+          ${filasHTML}
+          <tr><td colspan="39" style="height:10px;"></td></tr>
+          <tr>
+            <td colspan="39" style="font-size:10pt; font-weight:bold;">Leyenda: &nbsp;&nbsp; A = Asistió &nbsp;&nbsp;&nbsp; F = Falta &nbsp;&nbsp;&nbsp; R = Retardo &nbsp;&nbsp;&nbsp; D = Descanso &nbsp;&nbsp;&nbsp; P = Permiso &nbsp;&nbsp;&nbsp; V = Vacaciones &nbsp;&nbsp;&nbsp; I = Incapacidad &nbsp;&nbsp;&nbsp; TE = Turno Extra / Cobertura</td>
+          </tr>
+          <tr><td colspan="39" style="padding-top:8px; font-weight:bold;">Observaciones / Justificaciones:</td></tr>
+          <tr><td colspan="39" style="border-bottom:1px solid #999; height:22px;"></td></tr>
+          <tr><td colspan="39" style="border-bottom:1px solid #999; height:22px;"></td></tr>
+          <tr><td colspan="39" style="height:25px;"></td></tr>
+          <tr>
+            <td colspan="20" style="font-weight:bold;">Supervisor / Responsable: _________________________________________</td>
+            <td colspan="19" style="font-weight:bold;">Firma: _________________________________________</td>
+          </tr>
+          <tr><td colspan="39" style="height:15px;"></td></tr>
+          <tr>
+            <td colspan="20" style="font-weight:bold;">Vo. Bo. Administración: ___________________________________________</td>
+            <td colspan="19" style="font-weight:bold;">Fecha de cierre de lista: ____ / ____ / 20____</td>
+          </tr>
+        </table>
+      </body>
+      </html>`;
+
+    const blob = new Blob(["\ufeff", htmlExcel], { type: "application/vnd.ms-excel;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Bitacora_${nombreMes}_${anio}.xls`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function crearBotonMesesAnteriores() {
+    const btnExcel = document.getElementById("btnExcel");
+    if (!btnExcel) return;
+
+    let contenedor = document.getElementById("contenedorBtnMesesAnteriores");
+    if (!contenedor) {
+      contenedor = document.createElement("div");
+      contenedor.id = "contenedorBtnMesesAnteriores";
+      contenedor.style.cssText = "display:none; position:relative; margin-left:8px; vertical-align:middle;";
+
+      const btnMenu = document.createElement("button");
+      btnMenu.type = "button";
+      btnMenu.id = "btnMesesAnteriores";
+      btnMenu.innerHTML = "📅 Meses Anteriores ▼";
+      btnMenu.style.cssText = "background:#0d6efd; color:#fff; border:none; padding:10px 14px; border-radius:6px; font-weight:bold; cursor:pointer;";
+
+      const listaDeslizante = document.createElement("div");
+      listaDeslizante.id = "listaDeslizanteMeses";
+      listaDeslizante.style.cssText = "display:none; position:absolute; top:105%; left:0; background:#fff; border:1px solid #ced4da; border-radius:6px; box-shadow:0 4px 12px rgba(0,0,0,0.18); z-index:9999; min-width:220px; max-height:260px; overflow-y:auto;";
+
+      for (let i = 0; i <= 12; i++) {
+        const f = new Date(hoy.getFullYear(), hoy.getMonth() - i, 1);
+        const m = f.getMonth();
+        const a = f.getFullYear();
+
+        const item = document.createElement("button");
+        item.type = "button";
+        item.innerText = i === 0 ? `📥 ${meses[m]} ${a} (Actual)` : `📥 ${meses[m]} ${a}`;
+        item.style.cssText = "display:block; width:100%; text-align:left; padding:10px 14px; border:none; border-bottom:1px solid #f1f3f5; background:#fff; color:#212529; font-weight:bold; cursor:pointer;";
+        item.onmouseover = () => item.style.background = "#e9ecef";
+        item.onmouseout = () => item.style.background = "#fff";
+
+        item.onclick = () => {
+          listaDeslizante.style.display = "none";
+          btnMenu.innerHTML = `📅 ${meses[m]} ${a} ▼`;
+          verYDescargarMes(a, m);
+        };
+
+        listaDeslizante.appendChild(item);
+      }
+
+      btnMenu.onclick = (e) => {
+        e.stopPropagation();
+        listaDeslizante.style.display = listaDeslizante.style.display === "block" ? "none" : "block";
+      };
+
+      document.addEventListener("click", () => {
+        listaDeslizante.style.display = "none";
+      });
+
+      contenedor.appendChild(btnMenu);
+      contenedor.appendChild(listaDeslizante);
+      btnExcel.insertAdjacentElement("afterend", contenedor);
     }
+
+    if (modoSupervisor) {
+      contenedor.style.display = "inline-block";
+    } else {
+      contenedor.style.display = "none";
+      document.getElementById("listaDeslizanteMeses").style.display = "none";
+      document.getElementById("btnMesesAnteriores").innerHTML = "📅 Meses Anteriores ▼";
+      document.getElementById("tituloMes").innerText = `Bitácora Mensual - ${meses[hoy.getMonth()]} ${hoy.getFullYear()}`;
+      sincronizarEncabezadoDias(31);
+    }
+  }
+
+  const btnSupTarget = document.getElementById("btnSupervisor");
+  if (btnSupTarget) {
+    new MutationObserver(crearBotonMesesAnteriores).observe(btnSupTarget, { childList: true, characterData: true, subtree: true });
+  }
+})();
 </script>
