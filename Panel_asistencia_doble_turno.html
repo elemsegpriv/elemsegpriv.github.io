@@ -76,28 +76,37 @@
   <h3 style="margin-top:0;">Registro de Asistencia en Caseta</h3>
   <div id="reloj" style="color:#555; font-size:13px; margin-bottom:8px;"></div>
 
-   <label>Nombre del Guardia:</label>
-  <input type="text" id="buscadorGuardia" placeholder="🔍 Buscar guardia por nombre o apellido..." oninput="filtrarGuardias()">
-  <select id="guardia" onchange="alCambiarGuardia()">
-    <option value="">Cargando guardias...</option>
-  </select>
-
-
-
+ <label for="buscadorGuardia">Nombre del Guardia:</label>
+<input 
+  type="text" 
+  id="buscadorGuardia" 
+  placeholder="🔍 Buscar guardia por nombre o apellido..." 
+  oninput="filtrarGuardias()"
+  autocomplete="off"
+  autocorrect="off"
+  spellcheck="false"
+>
+<select id="guardia" onchange="alCambiarGuardia()">
+  <option value="" disabled selected>Cargando guardias...</option>
+</select>
+  
   <label>PIN Personal (4 dígitos):</label>
   <input type="password" id="pinGuardia" maxlength="4" inputmode="numeric" placeholder="Escribe tu PIN para registrar o ver tu historial" oninput="verificarPinEnVivo()">
 
-  <label>Turno:</label>
+  <label for="turno">Turno:</label>
   <select id="turno">
+    <option value="" selected disabled>Seleccionar....</option>
     <option value="Matutino">Matutino (07:00 - 19:00)</option>
     <option value="Nocturno">Nocturno (19:00 - 07:00)</option>
+    <option value="8x8">8x8 Horas</option>
     <option value="12x12">12x12 Horas</option>
     <option value="24x24">24x24 Horas</option>
+    <option value="48x48">48x48 Horas</option>
   </select>
 
-
-  <label>Tipo de Registro:</label>
+  <label for="tipo">Tipo de Registro:</label>
   <select id="tipo">
+    <option value="" selected disabled>Seleccionar....</option>
     <option value="Entrada">🟢 Entrada (Turno Normal)</option>
     <option value="Salida">🔴 Salida (Turno Normal)</option>
     <option value="Entrada Extra">🔵 Entrada Extra</option>
@@ -122,6 +131,21 @@
 
     <button id="btnSupervisor" class="btn-secundario" onclick="alternarSupervisor()">🔐 Acceso Supervisor</button>
     <button id="btnExcel" class="btn-excel" onclick="exportarExcel()"style="display: none;">📥 Descargar Excel (.xls)</button>
+    <div id="panelBuscadorSupervisor" style="display: none; margin: 12px 0; padding: 10px; background: #f8f9fa; border-radius: 8px; border: 1px solid #ddd;">
+  <label for="buscadorTablaSupervisor" style="font-weight: bold; display: block; margin-bottom: 5px;">
+    🔍 Filtrar guardia en la bitácora (Modo Supervisor):
+  </label>
+  <input 
+    type="text" 
+    id="buscadorTablaSupervisor" 
+    placeholder="Escribe nombre o apellido para ver su línea y descargar..." 
+    oninput="filtrarTablaSupervisor()"
+    autocomplete="off"
+    autocorrect="off"
+    spellcheck="false"
+    style="width: 100%; padding: 8px; box-sizing: border-box;"
+  >
+</div>
   </div>
 
   <div id="mensajeBloqueo" class="aviso-pin">
@@ -240,6 +264,40 @@
   .evidencia-item.extra { background: #f0f7ff; border-color: #b8daff; }
   .evidencia-item img { width: 100%; max-width: 170px; border-radius: 4px; margin-top: 6px; display: block; }
   .aviso-pin { background: #f8f9fa; border: 1px dashed #ccc; padding: 15px; text-align: center; color: #555; font-size: 13px; border-radius: 6px; }
+  /* Estilos del buscador de supervisor */
+#panelBuscadorSupervisor {
+  display: none; /* Oculto por defecto hasta entrar como supervisor */
+  margin: 15px 0;
+  padding: 12px 15px;
+  background-color: #f1f5f9;
+  border-left: 4px solid #0d6efd;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#panelBuscadorSupervisor label {
+  display: block;
+  font-weight: bold;
+  color: #1e293b;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+#buscadorTablaSupervisor {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+#buscadorTablaSupervisor:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
 </style>
 <script src="src/components/Header/header-alt.js" defer></script>
 <script src="src/components/Footer/footer-alt.js" defer></script>
@@ -257,6 +315,206 @@
   let modoSupervisor = false;
   let guardiasVisibles = [];
   let mapaRegistros = {};
+// 1. Filtra la tabla y muestra el botón de descarga SOLO cuando buscas a alguien
+function filtrarTablaSupervisor() {
+  const input = document.getElementById("buscadorTablaSupervisor");
+  if (!input) return;
+
+  const texto = input.value
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  // Selecciona todas las filas dentro del cuerpo de la tabla de asistencia
+  const filas = document.querySelectorAll("table tbody tr");
+
+  filas.forEach(fila => {
+    const primeraCelda = fila.querySelector("td");
+    if (!primeraCelda) return;
+
+    // Quitar botón individual previo si existe (para mantener limpia la tabla por defecto)
+    const botonPrevio = primeraCelda.querySelector(".btn-descarga-individual");
+    if (botonPrevio) botonPrevio.remove();
+
+    // Obtener el nombre limpio del guardia en esa fila
+    const nombreOriginal = primeraCelda.textContent.trim();
+    const nombreNormalizado = nombreOriginal
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+
+    // Si el buscador está VACÍO: mostrar todos los guardias normalmente sin botón extra
+    if (texto === "") {
+      fila.style.display = "";
+      return;
+    }
+
+    // Si el supervisor ESCRIBIÓ algo y coincide: mostrar línea y agregar botón de descarga
+    if (nombreNormalizado.includes(texto)) {
+      fila.style.display = "";
+
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "btn-descarga-individual";
+      boton.textContent = "📥 .xls";
+      boton.title = `Descargar asistencia solo de ${nombreOriginal}`;
+      boton.style.cssText = "margin-left: 8px; padding: 3px 8px; font-size: 11px; background: #198754; color: white; border: none; border-radius: 4px; cursor: pointer;";
+      boton.onclick = () => descargarExcelIndividual(nombreOriginal);
+
+      primeraCelda.appendChild(boton);
+    } else {
+      // Ocultar los que no coinciden con la búsqueda
+      fila.style.display = "none";
+    }
+  });
+}
+
+// 2. Descarga un archivo Excel (.xls) únicamente de ese guardia
+  function descargarExcelIndividual(nombreGuardia) {
+  const filas = document.querySelectorAll("#cuerpoTabla tr");
+  let filaEncontrada = null;
+
+  const textoBuscado = nombreGuardia
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  // 1. Buscar la fila exacta del guardia en la tabla de pantalla
+  filas.forEach(tr => {
+    const celdaNombre = tr.querySelector("td.nombre") || tr.querySelector("td");
+    if (!celdaNombre) return;
+
+    // Clonar celda y quitar el botón "📥 .xls" para leer solo el nombre limpio
+    const clonCelda = celdaNombre.cloneNode(true);
+    const btn = clonCelda.querySelector(".btn-descarga-individual");
+    if (btn) btn.remove();
+
+    const nombreLimpio = clonCelda.textContent
+      .trim()
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+
+    if (nombreLimpio === textoBuscado || nombreLimpio.includes(textoBuscado)) {
+      filaEncontrada = tr;
+    }
+  });
+
+  if (!filaEncontrada) {
+    alert("No se encontraron datos para exportar de este guardia.");
+    return;
+  }
+
+  // 2. Extraer los valores de los 31 días y calcular A, F, R, TE y TOTAL
+  const celdas = filaEncontrada.querySelectorAll("td");
+  let celdasDiasHTML = "";
+  let contA = 0, contF = 0, contR = 0, contTE = 0;
+
+  for (let dia = 1; dia <= 31; dia++) {
+    const valor = celdas[dia] ? celdas[dia].textContent.trim() : "";
+    celdasDiasHTML += `<td style="border:1px solid #000; text-align:center; width:26px;">${valor}</td>`;
+
+    // Contabilizar letras igual que en tu plantilla general
+    if (valor === "A") contA++;
+    else if (valor === "F") contF++;
+    else if (valor === "R") contR++;
+    else if (valor === "TE") contTE++;
+    else if (valor === "A+TE") { contA++; contTE++; }
+  }
+
+  // Leer el TOTAL desde la última celda de la fila o sumarlo
+  const totalGuardia = celdas[34] ? celdas[34].textContent.trim() : (contA + contTE);
+
+  // Obtener Mes y Año actual en español
+  const fecha = new Date();
+  const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+  const mesActual = meses[fecha.getMonth()];
+  const anioActual = fecha.getFullYear();
+
+  // Generar los encabezados del 1 al 31
+  let thDias = "";
+  for (let i = 1; i <= 31; i++) {
+    thDias += `<th style="border:1px solid #000; background:#d9e1f2; width:26px; text-align:center;">${i}</th>`;
+  }
+
+  // 3. Armar exactamente la misma plantilla profesional de tu descarga general
+  const htmlExcel = `
+    <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://w3.org">
+    <head>
+      <meta charset="UTF-8">
+      <!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Bitacora</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->
+    </head>
+    <body style="font-family: Calibri, Arial, sans-serif; font-size: 11pt;">
+      <table style="border-collapse: collapse;">
+        <tr style="height:25px;">
+          <td colspan="14" style="font-weight:bold;">Residencial: ________________________________________</td>
+          <td colspan="12" style="font-weight:bold;">Empresa de Seguridad: _____________________________</td>
+          <td colspan="13" style="font-weight:bold;">Caseta / Punto de Servicio: _____________________________</td>
+        </tr>
+        <tr style="height:25px;">
+          <td colspan="16" style="font-weight:bold;">Día, Mes / Año: ____ / ${mesActual} / ${anioActual}</td>
+          <td colspan="23" style="font-weight:bold;">Quincena: &nbsp;&nbsp; ☐ 1ª (1-15) &nbsp;&nbsp;&nbsp;&nbsp; ☐ 2ª (16-fin) &nbsp;&nbsp;&nbsp;&nbsp; ☐ Mes completo</td>
+        </tr>
+        <tr><td colspan="39" style="height:10px;"></td></tr>
+        <tr style="height:28px;">
+          <th style="border:1px solid #000; background:#d9e1f2; width:35px;">N°</th>
+          <th style="border:1px solid #000; background:#d9e1f2; width:230px;">NOMBRE DEL GUARDIA</th>
+          <th style="border:1px solid #000; background:#d9e1f2; width:85px;">TURNO</th>
+          ${thDias}
+          <th style="border:1px solid #000; background:#d9e1f2; width:35px;">A</th>
+          <th style="border:1px solid #000; background:#d9e1f2; width:35px;">F</th>
+          <th style="border:1px solid #000; background:#d9e1f2; width:35px;">R</th>
+          <th style="border:1px solid #000; background:#d9e1f2; width:35px;">TE</th>
+          <th style="border:1px solid #000; background:#d9e1f2; width:55px;">TOTAL</th>
+        </tr>
+        <tr style="height:24px;">
+          <td style="border:1px solid #000; text-align:center;">1</td>
+          <td style="border:1px solid #000; padding-left:5px; font-weight:bold;">${nombreGuardia.trim()}</td>
+          <td style="border:1px solid #000; text-align:center;">Asignado</td>
+          ${celdasDiasHTML}
+          <td style="border:1px solid #000; text-align:center; font-weight:bold;">${contA}</td>
+          <td style="border:1px solid #000; text-align:center; font-weight:bold;">${contF}</td>
+          <td style="border:1px solid #000; text-align:center; font-weight:bold;">${contR}</td>
+          <td style="border:1px solid #000; text-align:center; font-weight:bold;">${contTE}</td>
+          <td style="border:1px solid #000; text-align:center; font-weight:bold; background:#f2f2f2;">${totalGuardia}</td>
+        </tr>
+        <tr><td colspan="39" style="height:10px;"></td></tr>
+        <tr>
+          <td colspan="39" style="font-size:10pt; font-weight:bold;">Leyenda: &nbsp;&nbsp; A = Asistió &nbsp;&nbsp;&nbsp; F = Falta &nbsp;&nbsp;&nbsp; R = Retardo &nbsp;&nbsp;&nbsp; D = Descanso &nbsp;&nbsp;&nbsp; P = Permiso &nbsp;&nbsp;&nbsp; V = Vacaciones &nbsp;&nbsp;&nbsp; I = Incapacidad &nbsp;&nbsp;&nbsp; TE = Turno Extra / Cobertura</td>
+        </tr>
+        <tr>
+          <td colspan="39" style="padding-top:8px; font-weight:bold;">Observaciones / Justificaciones:</td>
+        </tr>
+        <tr><td colspan="39" style="border-bottom:1px solid #999; height:22px;"></td></tr>
+        <tr><td colspan="39" style="border-bottom:1px solid #999; height:22px;"></td></tr>
+        <tr><td colspan="39" style="height:25px;"></td></tr>
+        <tr>
+          <td colspan="20" style="font-weight:bold;">Supervisor / Responsable: _________________________________________</td>
+          <td colspan="19" style="font-weight:bold;">Firma: _________________________________________</td>
+        </tr>
+        <tr><td colspan="39" style="height:15px;"></td></tr>
+        <tr>
+          <td colspan="20" style="font-weight:bold;">Vo. Bo. Administración: ___________________________________________</td>
+          <td colspan="19" style="font-weight:bold;">Fecha de cierre de lista: ____ / ____ / 20____</td>
+        </tr>
+      </table>
+    </body>
+    </html>
+  `;
+
+  const blob = new Blob([htmlExcel], { type: "application/vnd.ms-excel" });
+  const url = URL.createObjectURL(blob);
+  const enlace = document.createElement("a");
+  enlace.href = url;
+  enlace.download = `Asistencia_${nombreGuardia.trim().replace(/\s+/g, "_")}.xls`;
+  document.body.appendChild(enlace);
+  enlace.click();
+  document.body.removeChild(enlace);
+  URL.revokeObjectURL(url);
+}
+
 
   async function obtenerDB() {
     if (!clienteDB) {
@@ -307,7 +565,16 @@
   setInterval(() => {
     document.getElementById("reloj").innerText = "Hora local: " + new Date().toLocaleString("es-MX");
   }, 1000);
+ setInterval(() => {
+    const panelSup = document.getElementById("panelBuscadorSupervisor");
+    if (!panelSup) return;
 
+    if (typeof modoSupervisor !== "undefined" && modoSupervisor === true) {
+      panelSup.style.display = "block";
+    } else {
+      panelSup.style.display = "none";
+    }
+  }, 300);
   const hoy = new Date();
   const meses = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
   document.getElementById("tituloMes").innerText = `Bitácora Mensual - ${meses[hoy.getMonth()]} ${hoy.getFullYear()}`;
