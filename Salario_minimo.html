@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+    <title>Salario minimo - México</title>
+<meta name="description" content="Accede a calacular el salario minimo de seguridad privada.Todo lo necesario para cumplir con las normativas legales." />
+<!--  logo fuente-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Salario_minimo">
+    <meta property="og:title" content="Salario minimo - México">
+    <meta property="og:description" content="Accede a calacular el salario minimo de seguridad privada.Todo lo necesario para cumplir con las normativas legales.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Salario_minimo">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Salario minimo - México">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Salario_minimo">
+    <meta name="twitter:title" content="Salario minimo - México">
+    <meta name="twitter:description" content="Accede a calacular el salario minimo de seguridad privada.Todo lo necesario para cumplir con las normativas legales.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Cálculo de Nómina por Asistencia de Elemenxium de seguridad privada</h2>
+    <p class="subtitle">Basado en días laborados + parte proporcional del 7° día</p>
+    <div class="banner-imagen">
+      <img src="https://lh3.googleusercontent.com/d/1xr8i0dbJGEDsngg2VVqjpiLOXZ-olxNx=w1000" alt="Calculadora de Nómina">
+    </div>
+
+    <form id="nominaForm">
+      <div class="form-group">
+        <label for="empleado">Nombre del Empleado *</label>
+        <input type="text" id="empleado" placeholder="Ej. Carlos Mendoza" required>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="zona">Zona Salarial y Año *</label>
+          <select id="zona">
+            <optgroup label="Salarios Mínimos Generales 2026">
+              <option value="315.04" selected>2026 - Resto del País ($315.04)</option>
+              <option value="440.87">2026 - Zona Libre Frontera Norte ($440.87)</option>
+            </optgroup>
+            <optgroup label="Salarios Mínimos Generales 2027 (Desde 1 ene)">
+              <option value="348.12">2027 - Resto del País ($348.12)</option>
+              <option value="462.91">2027 - Zona Libre Frontera Norte ($462.91)</option>
+            </optgroup>
+            <option value="personalizado">Otro salario diario / Profesional...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="salarioDiario">Salario Diario ($ MXN) *</label>
+          <input type="number" id="salarioDiario" step="0.01" value="315.04" required>
+        </div>
+      </div>
+<div class="row">
+  <div class="form-group">
+    <div class="label-row">
+      <label for="jornada">Tipo de Jornada *</label>
+      <button type="button" class="info-btn" data-target="tip-jornada" aria-label="Información">?</button>
+    </div>
+ <select id="jornada">
+  <option value="8" selected>1er Turno / Diurna (07:00 a 15:00 — Divisor 8)</option>
+  <option value="7.5">2do Turno / Mixta (15:00 a 23:00 — Divisor 7.5)</option>
+  <option value="7">3er Turno / Nocturna (23:00 a 07:00 — Divisor 7)</option>
+</select>
+
+    <div id="tip-jornada" class="info-box">
+      Define entre cuántas horas se divide tu salario diario para calcular el valor de cada hora extra.<br>
+      <strong>Ejemplo ($315.04/día):</strong> Diurna = <strong>$39.38/hr</strong> | Mixta = <strong>$42.01/hr</strong> | Nocturna = <strong>$45.01/hr</strong>.
+    </div>
+  </div>
+</div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="periodo">Periodo de Pago *</label>
+          <select id="periodo">
+            <option value="semanal">Semanal (6 días laborales + 7° día)</option>
+            <option value="catorcenal">Catorcenal (12 días laborales + 2 descansos)</option>
+            <option value="quincenal">Quincenal (15 días)</option>
+            <option value="mensual">Mensual (30 días)</option>
+            <option value="personalizado">Personalizado (Elegir días...)</option>
+          </select>
+        </div>
+
+        <div class="form-group oculto" id="grupoDiasPersonalizados">
+          <label for="diasPersonalizados">Cantidad de días del periodo *</label>
+          <input type="number" id="diasPersonalizados" min="1" max="31" value="10">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Marca los días que asistió el empleado:</label>
+        <div id="gridDias" class="dias-grid"></div>
+        <small id="resumenDias" class="helper">0 días seleccionados</small>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="horasExtra">Horas Extra Dobles (Opcional)</label>
+          <input type="number" id="horasExtra" min="0" step="0.5" value="0">
+        </div>
+        <div class="form-group">
+          <label for="descuentos">Otros Descuentos</label>
+          <input type="number" id="descuentos" min="0" step="0.01" value="0">
+        </div>
+      </div>
+
+      <!-- SECCIÓN DE PERCEPCIONES EXTRA -->
+      <div class="extras-grid">
+        <!-- Horas Extra Triples -->
+        <div class="form-group">
+          <div class="label-row">
+            <label for="hrsTriples">Horas Extra Triples (Opcional)</label>
+            <button type="button" class="info-btn" data-target="tip-triples" aria-label="Información">?</button>
+          </div>
+          <input type="number" id="hrsTriples" value="0" min="0" step="0.5">
+          <small class="help-text">A partir de la 10ª hora extra semanal</small>
+          <div id="tip-triples" class="info-box">
+            Las primeras 9 horas extra de la semana se pagan al doble; a partir de la hora 10 se pagan al triple.<br>
+            <strong>Ejemplo:</strong> Si hiciste 11 horas extra en la semana, captura <code>9</code> en horas dobles y <code>2</code> aquí. Con salario de $315.04 ($39.38/hr), cada hora triple equivale a <strong>$118.14</strong>.
+          </div>
+        </div>
+
+        <!-- Días Festivos -->
+        <div class="form-group">
+          <div class="label-row">
+            <label for="diasFestivos">Días Festivos / Descanso Trabajados</label>
+            <button type="button" class="info-btn" data-target="tip-festivos" aria-label="Información">?</button>
+          </div>
+          <input type="number" id="diasFestivos" value="0" min="0" step="1">
+          <small class="help-text">Paga salario doble adicional por día</small>
+          <div id="tip-festivos" class="info-box">
+            Si trabajas un día festivo oficial o tu descanso semanal, recibes tu sueldo normal más un pago doble adicional (triple en total).<br>
+            <strong>Ejemplo:</strong> Si trabajaste el 16 de septiembre o tu domingo de descanso, captura <code>1</code>. Con salario de $315.04, este campo suma <strong>$630.08</strong> extra a tu día normal.
+          </div>
+        </div>
+
+        <!-- Bonos -->
+        <div class="form-group">
+          <div class="label-row">
+            <label for="bonos">Bonos / Incentivos ($ MXN)</label>
+            <button type="button" class="info-btn" data-target="tip-bonos" aria-label="Información">?</button>
+          </div>
+          <input type="number" id="bonos" value="0" min="0" step="0.01">
+          <small class="help-text">Puntualidad, asistencia o vales</small>
+          <div id="tip-bonos" class="info-box">
+            Suma directa en pesos por premios acordados con la empresa (no se multiplica por días).<br>
+            <strong>Ejemplo:</strong> Si tienes un bono semanal de $250 por puntualidad y $150 por asistencia, captura <code>400</code>.
+          </div>
+        </div>
+
+        <!-- Vacaciones -->
+        <div class="form-group">
+          <div class="label-row">
+            <label for="diasVacaciones">Días de Vacaciones (Prima 25%)</label>
+            <button type="button" class="info-btn" data-target="tip-vacaciones" aria-label="Información">?</button>
+          </div>
+          <input type="number" id="diasVacaciones" value="0" min="0" step="1">
+          <small class="help-text">Calcula el 25% extra sobre esos días</small>
+          <div id="tip-vacaciones" class="info-box">
+            Calcula solo el 25% adicional (prima vacacional), ya que el sueldo base de esos días va incluido en tu asistencia normal.<br>
+            <strong>Ejemplo:</strong> Si tomaste <code>6</code> días de vacaciones con salario de $315.04, recibirás <strong>$472.56</strong> extra de prima vacacional ($78.76 por cada día).
+          </div>
+        </div>
+
+        <!-- Aguinaldo -->
+        <div class="form-group">
+          <div class="label-row">
+            <label for="diasAguinaldo">Aguinaldo (Días a pagar - Opcional)</label>
+            <button type="button" class="info-btn" data-target="tip-aguinaldo" aria-label="Información">?</button>
+          </div>
+          <input type="number" id="diasAguinaldo" value="0" min="0" step="0.5">
+          <small class="help-text">Mínimo 15 días por año trabajado</small>
+          <div id="tip-aguinaldo" class="info-box">
+            Por ley corresponden mínimo 15 días de salario por año completo, o la parte proporcional al tiempo trabajado.<br>
+            <strong>Ejemplo:</strong> Por 1 año completo captura <code>15</code> ($4,725.60 con salario de $315.04). Si trabajaste 6 meses, captura <code>7.5</code> ($2,362.80).
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-calcular">Calcular Pago</button>
+    </form>
+
+    <!-- RESULTADO DEL RECIBO -->
+    <div id="resultadoCard" class="resultado oculto">
+      <h3>Desglose de Pago</h3>
+      <div class="recibo-header">
+        <span id="resNombre"></span>
+        <span id="resPeriodo"></span>
+      </div>
+      <table class="tabla-desglose">
+        <tr>
+          <td>Días trabajados (<span id="resDiasTrab">0</span> días):</td>
+          <td class="monto" id="resPagoDias">$0.00</td>
+        </tr>
+        <tr>
+          <td>Proporcional 7° día (descanso):</td>
+          <td class="monto" id="resSeptimoDia">$0.00</td>
+        </tr>
+
+        <!-- Extras dinámicos -->
+        <tr id="filaHorasExtra" style="display: none;">
+          <td>Horas extra dobles (<span id="resHoras">0</span> hrs):</td>
+          <td class="monto" id="resPagoExtra">$0.00</td>
+        </tr>
+        <tr id="filaHrsTriples" style="display: none;">
+          <td>Horas extra triples (<span id="resHrsTriples">0</span> hrs):</td>
+          <td class="monto" id="pagoHrsTriples">$0.00</td>
+        </tr>
+        <tr id="filaFestivos" style="display: none;">
+          <td>Días festivos / descanso (<span id="resDiasFestivos">0</span> días):</td>
+          <td class="monto" id="pagoFestivos">$0.00</td>
+        </tr>
+        <tr id="filaBonos" style="display: none;">
+          <td>Bonos / Incentivos:</td>
+          <td class="monto" id="pagoBonos">$0.00</td>
+        </tr>
+        <tr id="filaVacaciones" style="display: none;">
+          <td>Prima vacacional 25% (<span id="resDiasVacaciones">0</span> días):</td>
+          <td class="monto" id="pagoPrimaVacacional">$0.00</td>
+        </tr>
+        <tr id="filaAguinaldo" style="display: none;">
+          <td>Aguinaldo (<span id="resDiasAguinaldo">0</span> días):</td>
+          <td class="monto" id="pagoAguinaldo">$0.00</td>
+        </tr>
+
+        <!-- Descuentos -->
+        <tr class="fila-descuento">
+          <td>Otros Descuentos:</td>
+          <td class="monto" id="resDescuentos">-$0.00</td>
+        </tr>
+        <tr class="fila-total">
+          <td>NETO A PAGAR:</td>
+          <td class="monto" id="resTotal">$0.00</td>
+        </tr>
+      </table>
+          <button type="button" id="btnGuardarHistorial" class="btn-secundario">Guardar en Lista de Nómina</button>
+    </div>
+
+    <!-- HISTORIAL DE CÁLCULOS -->
+    <div id="seccionLista" class="lista-section oculto">
+  <div class="lista-header">
+    <h3>Nómina Calculada</h3>
+    <button type="button" id="btnExportarCSV" class="btn-csv">Exportar Excel (CSV)</button>
+  </div>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Empleado</th>
+          <th>Periodo</th>
+          <th>Asistencias</th>
+          <th>Salario Diario</th>
+          <th>Extras</th>
+          <th>Descuentos</th>
+          <th>Neto a Pagar</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody id="tablaNomina"></tbody>
+    </table>
+  </div>
+</div>
+  </div>
+<style>
+ * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.oculto {
+  display: none !important;
+}
+
+body {
+  background-color: #0f172a;
+  color: #1e293b;
+  padding: 15px;
+  zoom: 75%;
+}
+
+.container {
+  max-width: 750px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+h2 {
+  color: #0f172a;
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 12px;
+}
+
+.banner-imagen {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.banner-imagen img {
+  max-width: 100%;
+  max-height: 840px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.row {
+  display: flex;
+  gap: 15px;
+}
+
+.row .form-group {
+  flex: 1;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* Cuadrícula de días de asistencia */
+.dias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.dia-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 6px;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s;
+}
+
+.dia-card input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.dia-card.activo {
+  background: #dbeafe;
+  border-color: #2563eb;
+  color: #1e40af;
+}
+
+.helper {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #475569;
+  font-weight: 600;
+}
+
+/* Cuadrícula de Percepciones Extra + Botones de Ayuda (?) */
+.extras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+  margin-bottom: 16px;
+}
+
+.extras-grid .form-group {
+  margin-bottom: 0;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.label-row label {
+  margin-bottom: 0;
+}
+
+.info-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #0284c7;
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-weight: bold;
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.info-btn:hover,
+.info-btn.active {
+  background-color: #0284c7;
+  color: #ffffff;
+}
+
+.help-text {
+  color: #64748b;
+  font-size: 0.78rem;
+  margin-top: 4px;
+}
+
+.info-box {
+  display: none;
+  margin-top: 8px;
+  padding: 10px 12px;
+  background-color: #f0f9ff;
+  border-left: 3px solid #0284c7;
+  border-radius: 4px;
+  color: #0c4a6e;
+  font-size: 0.83rem;
+  line-height: 1.4;
+}
+
+.info-box.visible {
+  display: block;
+}
+
+.info-box strong {
+  color: #0369a1;
+}
+
+.info-box code {
+  background-color: #bae6fd;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: bold;
+}
+
+/* Botón Principal */
+.btn-calcular {
+  width: 100%;
+  padding: 13px;
+  background-color: #1d4ed8;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-calcular:hover {
+  background-color: #1e40af;
+}
+.btn-eliminar {
+  background: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.btn-eliminar:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* Tarjeta de Resultados */
+.resultado {
+  margin-top: 22px;
+  padding: 18px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.resultado h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #0f172a;
+}
+
+.recibo-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #cbd5e1;
+}
+
+.tabla-desglose {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabla-desglose td {
+  padding: 7px 4px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tabla-desglose .monto {
+  text-align: right;
+  font-weight: 600;
+}
+
+.fila-descuento {
+  color: #dc2626;
+}
+
+.fila-total td {
+  border-top: 2px solid #0f172a;
+  border-bottom: none;
+  padding-top: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.btn-secundario {
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px;
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Lista y CSV */
+.lista-section {
+  margin-top: 25px;
+  border-top: 2px solid #e2e8f0;
+  padding-top: 18px;
+}
+
+.lista-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.btn-csv {
+  background: #15803d;
+  color: #ffffff;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.lista-section table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.lista-section th,
+.lista-section td {
+  padding: 8px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.lista-section th {
+  background: #f1f5f9;
+}
+
+@media (max-width: 600px) {
+  .row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+
+  </style>
+  <script>
+ const zonaSelect = document.getElementById('zona');
+const salarioInput = document.getElementById('salarioDiario');
+const periodoSelect = document.getElementById('periodo');
+const grupoDiasPersonalizados = document.getElementById('grupoDiasPersonalizados');
+const diasPersonalizadosInput = document.getElementById('diasPersonalizados');
+const gridDias = document.getElementById('gridDias');
+const resumenDias = document.getElementById('resumenDias');
+const form = document.getElementById('nominaForm');
+const jornadaSelect = document.getElementById('jornada');
+
+const resultadoCard = document.getElementById('resultadoCard');
+const btnGuardarHistorial = document.getElementById('btnGuardarHistorial');
+const seccionLista = document.getElementById('seccionLista');
+const tablaNomina = document.getElementById('tablaNomina');
+const btnExportarCSV = document.getElementById('btnExportarCSV');
+
+let ultimoCalculo = null;
+let historialNomina = [];
+
+const diasSemana = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+
+// 1. Actualizar salario diario según zona
+zonaSelect.addEventListener('change', () => {
+  if (zonaSelect.value !== 'personalizado') {
+    salarioInput.value = zonaSelect.value;
+    salarioInput.readOnly = true;
+  } else {
+    salarioInput.value = '';
+    salarioInput.readOnly = false;
+    salarioInput.focus();
+  }
+});
+
+// Obtener cuántos días laborales tiene el periodo elegido
+function obtenerTotalDiasPeriodo() {
+  switch (periodoSelect.value) {
+    case 'semanal': return 6;
+    case 'catorcenal': return 12;
+    case 'quincenal': return 15;
+    case 'mensual': return 30;
+    case 'personalizado': return Math.min(31, Math.max(1, parseInt(diasPersonalizadosInput.value) || 1));
+    default: return 6;
+  }
+}
+
+// 2. Generar casillas de días dinámicamente
+function renderizarDias() {
+  const tipo = periodoSelect.value;
+  gridDias.innerHTML = '';
+
+  if (tipo === 'personalizado') {
+    grupoDiasPersonalizados.classList.remove('oculto');
+  } else {
+    grupoDiasPersonalizados.classList.add('oculto');
+  }
+
+  const totalDias = obtenerTotalDiasPeriodo();
+
+  if (tipo === 'semanal') {
+    diasSemana.forEach((dia, idx) => crearCasillaDia(dia, idx + 1, true));
+  } else {
+    for (let i = 1; i <= totalDias; i++) {
+      crearCasillaDia(`Día ${i}`, i, true);
+    }
+  }
+  actualizarContadorDias();
+}
+
+function crearCasillaDia(etiqueta, valor, marcado) {
+  const label = document.createElement('label');
+  label.className = `dia-card ${marcado ? 'activo' : ''}`;
+  label.innerHTML = `
+    <input type="checkbox" value="${valor}" ${marcado ? 'checked' : ''}>
+    <span>${etiqueta}</span>
+  `;
+
+  const checkbox = label.querySelector('input');
+  checkbox.addEventListener('change', () => {
+    label.classList.toggle('activo', checkbox.checked);
+    actualizarContadorDias();
+  });
+
+  gridDias.appendChild(label);
+}
+
+function actualizarContadorDias() {
+  const marcados = gridDias.querySelectorAll('input:checked').length;
+  const total = obtenerTotalDiasPeriodo();
+  resumenDias.textContent = `${marcados} de ${total} días asistidos`;
+}
+
+periodoSelect.addEventListener('change', renderizarDias);
+diasPersonalizadosInput.addEventListener('input', renderizarDias);
+
+// Auxiliar para mostrar u ocultar filas en el desglose
+function toggleFilaDesglose(idFila, valor) {
+  const fila = document.getElementById(idFila);
+  if (fila) {
+    fila.style.display = valor > 0 ? 'table-row' : 'none';
+  }
+}
+
+// 3. Calcular salario según el periodo elegido + TURNOS Y EXTRAS
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const empleado = document.getElementById('empleado').value.trim();
+  const salarioDiario = parseFloat(salarioInput.value) || 0;
+  const tipoPeriodo = periodoSelect.value;
+  const totalDiasPeriodo = obtenerTotalDiasPeriodo();
+  const diasAsistidos = gridDias.querySelectorAll('input:checked').length;
+  const horasExtra = parseFloat(document.getElementById('horasExtra').value) || 0;
+  const descuentos = parseFloat(document.getElementById('descuentos').value) || 0;
+
+  // Inputs extra
+  const hrsTriples = parseFloat(document.getElementById('hrsTriples')?.value) || 0;
+  const diasFestivos = parseInt(document.getElementById('diasFestivos')?.value) || 0;
+  const bonos = parseFloat(document.getElementById('bonos')?.value) || 0;
+  const diasVacaciones = parseInt(document.getElementById('diasVacaciones')?.value) || 0;
+  const diasAguinaldo = parseFloat(document.getElementById('diasAguinaldo')?.value) || 0;
+
+  let pagoDias = diasAsistidos * salarioDiario;
+  let pagoSeptimoDia = 0;
+  let etiquetaPeriodo = '';
+
+  if (tipoPeriodo === 'semanal') {
+    pagoSeptimoDia = (diasAsistidos / 6) * salarioDiario;
+    etiquetaPeriodo = 'Semanal (6 + 1)';
+  } else if (tipoPeriodo === 'catorcenal') {
+    pagoSeptimoDia = (diasAsistidos / 6) * salarioDiario;
+    etiquetaPeriodo = 'Catorcenal (12 + 2)';
+  } else if (tipoPeriodo === 'quincenal') {
+    etiquetaPeriodo = 'Quincenal (15 días)';
+  } else if (tipoPeriodo === 'mensual') {
+    etiquetaPeriodo = 'Mensual (30 días)';
+  } else {
+    etiquetaPeriodo = `Personalizado (${totalDiasPeriodo} días)`;
+  }
+
+  // Cálculo de hora normal según el turno elegido (8, 7.5 o 7 hrs)
+  const horasJornada = parseFloat(jornadaSelect?.value) || 8;
+  const valorHoraNormal = salarioDiario / horasJornada;
+  const pagoHorasExtra = horasExtra * (valorHoraNormal * 2);
+
+  // Cálculo de extras
+  const montoHrsTriples = hrsTriples * (valorHoraNormal * 3);
+  const montoFestivos = diasFestivos * salarioDiario * 2;
+  const montoPrimaVacacional = diasVacaciones * salarioDiario * 0.25;
+  const montoAguinaldo = diasAguinaldo * salarioDiario;
+
+  // Suma total de TODAS las percepciones extra
+  const totalExtras = pagoHorasExtra + montoHrsTriples + montoFestivos + montoPrimaVacacional + montoAguinaldo + bonos;
+
+  const totalNeto = Math.max(0, pagoDias + pagoSeptimoDia + totalExtras - descuentos);
+
+  const formatoMoneda = (num) => '$' + num.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+  // Actualizar desglose base
+  document.getElementById('resNombre').textContent = empleado;
+  document.getElementById('resPeriodo').textContent = etiquetaPeriodo;
+  document.getElementById('resDiasTrab').textContent = diasAsistidos;
+  document.getElementById('resPagoDias').textContent = formatoMoneda(pagoDias);
+  document.getElementById('resSeptimoDia').textContent = formatoMoneda(pagoSeptimoDia);
+
+  // Actualizar y mostrar/ocultar filas de extras
+  document.getElementById('resHoras').textContent = horasExtra;
+  document.getElementById('resPagoExtra').textContent = formatoMoneda(pagoHorasExtra);
+  toggleFilaDesglose('filaHorasExtra', horasExtra);
+
+  document.getElementById('resHrsTriples').textContent = hrsTriples;
+  document.getElementById('pagoHrsTriples').textContent = formatoMoneda(montoHrsTriples);
+  toggleFilaDesglose('filaHrsTriples', hrsTriples);
+
+  document.getElementById('resDiasFestivos').textContent = diasFestivos;
+  document.getElementById('pagoFestivos').textContent = formatoMoneda(montoFestivos);
+  toggleFilaDesglose('filaFestivos', diasFestivos);
+
+  document.getElementById('pagoBonos').textContent = formatoMoneda(bonos);
+  toggleFilaDesglose('filaBonos', bonos);
+
+  document.getElementById('resDiasVacaciones').textContent = diasVacaciones;
+  document.getElementById('pagoPrimaVacacional').textContent = formatoMoneda(montoPrimaVacacional);
+  toggleFilaDesglose('filaVacaciones', diasVacaciones);
+
+  document.getElementById('resDiasAguinaldo').textContent = diasAguinaldo;
+  document.getElementById('pagoAguinaldo').textContent = formatoMoneda(montoAguinaldo);
+  toggleFilaDesglose('filaAguinaldo', diasAguinaldo);
+
+  document.getElementById('resDescuentos').textContent = `-${formatoMoneda(descuentos)}`;
+  document.getElementById('resTotal').textContent = formatoMoneda(totalNeto);
+
+  ultimoCalculo = {
+    empleado,
+    periodo: etiquetaPeriodo,
+    asistencias: `${diasAsistidos} / ${totalDiasPeriodo} días`,
+    salarioDiario: salarioDiario.toFixed(2),
+    extras: totalExtras.toFixed(2),
+    descuentos: descuentos.toFixed(2),
+    neto: totalNeto.toFixed(2)
+  };
+
+  resultadoCard.classList.remove('oculto');
+});
+
+// 4. Guardar en tabla y exportar a CSV (Excel)
+btnGuardarHistorial.addEventListener('click', () => {
+  if (!ultimoCalculo) return;
+  historialNomina.push(ultimoCalculo);
+  renderizarTabla();
+  seccionLista.classList.remove('oculto');
+  resultadoCard.classList.add('oculto');
+
+  const zonaActual = zonaSelect.value;
+  const jornadaActual = jornadaSelect ? jornadaSelect.value : '8';
+  form.reset();
+  zonaSelect.value = zonaActual;
+  if (jornadaSelect) jornadaSelect.value = jornadaActual;
+  grupoDiasPersonalizados.classList.add('oculto');
+  salarioInput.value = zonaActual !== 'personalizado' ? zonaActual : '';
+  salarioInput.readOnly = zonaActual !== 'personalizado';
+  renderizarDias();
+});
+
+function renderizarTabla() {
+  if (historialNomina.length === 0) {
+    seccionLista.classList.add('oculto');
+    return;
+  }
+
+  tablaNomina.innerHTML = historialNomina.map((item, index) => `
+    <tr>
+      <td><strong>${item.empleado}</strong></td>
+      <td>${item.periodo}</td>
+      <td>${item.asistencias}</td>
+      <td>$${item.salarioDiario}</td>
+      <td style="color: #0369a1; font-weight: 600;">+$${item.extras}</td>
+      <td style="color: #dc2626; font-weight: 600;">-$${item.descuentos}</td>
+      <td><strong>$${item.neto}</strong></td>
+      <td>
+        <button type="button" class="btn-eliminar" onclick="eliminarRegistro(${index})" title="Eliminar fila">✕</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function eliminarRegistro(index) {
+  historialNomina.splice(index, 1);
+  renderizarTabla();
+}
+
+btnExportarCSV.addEventListener('click', () => {
+  if (historialNomina.length === 0) return;
+  const encabezados = ['Empleado,Periodo,Asistencias,Salario Diario,Percepciones Extra,Descuentos,Neto a Pagar'];
+  const filas = historialNomina.map(r => `"${r.empleado}","${r.periodo}","${r.asistencias}",${r.salarioDiario},${r.extras},${r.descuentos},${r.neto}`);
+  const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [encabezados, ...filas].join('\n');
+
+  const link = document.createElement('a');
+  link.setAttribute('href', encodeURI(csvContent));
+  link.setAttribute('download', `Nomina_${new Date().toISOString().slice(0, 10)}.csv`);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+});
+
+// 5. Inicializar y controlar botones de información (?)
+renderizarDias();
+salarioInput.readOnly = true;
+
+document.addEventListener('DOMContentLoaded', () => {
+  const infoButtons = document.querySelectorAll('.info-btn');
+
+  infoButtons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const targetId = btn.getAttribute('data-target');
+      const targetBox = document.getElementById(targetId);
+      const isAlreadyOpen = targetBox.classList.contains('visible');
+
+      document.querySelectorAll('.info-box').forEach((box) => box.classList.remove('visible'));
+      document.querySelectorAll('.info-btn').forEach((b) => b.classList.remove('active'));
+
+      if (!isAlreadyOpen) {
+        targetBox.classList.add('visible');
+        btn.classList.add('active');
+      }
+    });
+  });
+
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.info-box').forEach((box) => box.classList.remove('visible'));
+    document.querySelectorAll('.info-btn').forEach((b) => b.classList.remove('active'));
+  });
+});
+
+
+
+  </script>
+</body>
+</html>
