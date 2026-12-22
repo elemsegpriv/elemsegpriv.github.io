@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Cotizador y Propuesta Económica - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv contiene el cotizador de servicio de una propuesta economica en elemenxium seguridad privada." />  
+
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Cotizador_servicio">
+    <meta property="og:title" content="Cotizador y Propuesta Económica - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv contiene el cotizador de servicio de una propuesta economica en elemenxium seguridad privada.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Cotizador_servicio">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cotizador y Propuesta Económica - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Cotizador_servicio">
+    <meta name="twitter:title" content="Cotizador y Propuesta Económica - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv contiene el cotizador de servicio de una propuesta economica en elemenxium seguridad privada.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+<div class="container">
+  <!-- Barra superior -->
+  <div class="toolbar no-print">
+    <div class="btn-group">
+      <a href="index.html" style="text-decoration:none;"><button type="button" class="btn-secondary">&larr; Panel</button></a>
+      <button type="button" class="btn-success" onclick="guardarCotizacion()">💾 Guardar Propuesta</button>
+      <button type="button" class="btn-primary" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+      <button type="button" class="btn-secondary" onclick="nuevaCotizacion()">➕ Nueva Cotización</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn-secondary" onclick="exportarCotizacionesCSV()">📊 Exportar Historial CSV</button>
+    </div>
+  </div>
+
+  <!-- Documento Principal -->
+  <main class="doc-page">
+    <header class="doc-header">
+      <div class="brand">
+        <img src="https://elemsegpriv.com" alt="Logo DADIRUGES ELEMSEGPRIV" onerror="this.style.display='none'">
+        <div class="brand-info">
+          <h1>PROPUESTA ECONÓMICA DE ELEMENXIUM SEGURIDAD PRIVADA</h1>
+          <p>DADIRUGES S.A. DE C.V. &bull; ELEMSEGPRIV &bull; Ciudad de México</p>
+        </div>
+      </div>
+
+      <div class="folio-box">
+        <label for="folioCotizacion">Cotización No.</label>
+        <input type="text" id="folioCotizacion" value="COT-0001">
+      </div>
+    </header>
+
+    <!-- 1. DATOS DEL PROSPECTO -->
+    <div class="section-banner">1. Datos del Cliente / Prospecto</div>
+    <div class="grid-3">
+      <div class="field span-2">
+        <label for="clienteEmpresa">Residencial / Condominio / Empresa *</label>
+        <input type="text" id="clienteEmpresa" placeholder="Nombre del cliente o prospecto">
+      </div>
+      <div class="field">
+        <label for="fechaCotizacion">Fecha de Emisión</label>
+        <input type="date" id="fechaCotizacion">
+      </div>
+
+      <div class="field">
+        <label for="contactoAtencion">Atención a (Contacto) *</label>
+        <input type="text" id="contactoAtencion" placeholder="Nombre del administrador o comité">
+      </div>
+      <div class="field">
+        <label for="telefonoProspecto">Teléfono / WhatsApp</label>
+        <input type="tel" id="telefonoProspecto" placeholder="55 0000 0000">
+      </div>
+      <div class="field">
+        <label for="correoProspecto">Correo Electrónico</label>
+        <input type="email" id="correoProspecto" placeholder="contacto@cliente.com">
+      </div>
+
+      <div class="field span-2">
+        <label for="ubicacionServicio">Ubicación del Servicio (Alcaldía / Colonia)</label>
+        <input type="text" id="ubicacionServicio" placeholder="Ej. Col. Del Valle, Alcaldía Benito Juárez, CDMX">
+      </div>
+      <div class="field">
+        <label for="vigenciaCotizacion">Vigencia de la Propuesta</label>
+        <select id="vigenciaCotizacion">
+          <option value="15 días naturales">15 días naturales</option>
+          <option value="30 días naturales" selected>30 días naturales</option>
+          <option value="60 días naturales">60 días naturales</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="intro-letter">
+      Por medio de la presente, sometemos a su amable consideración nuestra propuesta técnica y económica para la prestación del servicio profesional de <strong>Vigilancia y Seguridad Privada Intramuros</strong>, diseñado a la medida de sus instalaciones con personal capacitado, supervisión continua y protocolos operativos digitales.
+    </p>
+
+    <!-- 2. DESGLOSE ECONÓMICO -->
+    <div class="section-banner">
+      <span>2. Desglose Económico Mensual</span>
+      <button type="button" class="btn-secondary btn-sm no-print" onclick="agregarPartida()">+ Agregar Concepto</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="quote-table">
+        <thead>
+          <tr>
+            <th style="width: 75px;">Cant.</th>
+            <th>Concepto / Perfil del Servicio</th>
+            <th style="width: 195px;">Esquema / Turno</th>
+            <th style="width: 140px; text-align:right;">Precio Unitario</th>
+            <th style="width: 140px; text-align:right;">Importe Mensual</th>
+            <th class="no-print" style="width: 45px;"></th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoPartidas"></tbody>
+      </table>
+    </div>
+
+    <!-- Totales -->
+    <div class="totals-layout">
+      <div class="amount-words-box">
+        <span>Total mensual con letra:</span>
+        <strong id="totalLetra">(CERO PESOS 00/100 M.N.)</strong>
+        <p style="font-size:0.78rem; color:#64748b; margin-top:8px;">
+          * Precios expresados en Moneda Nacional (MXN). Cobertura los 365 días del año.
+        </p>
+      </div>
+
+      <div class="totals-box">
+        <div class="total-row">
+          <span>Subtotal Mensual:</span>
+          <strong id="subtotalDisplay">$0.00</strong>
+        </div>
+        <div class="total-row">
+          <span>Descuento Comercial ($):</span>
+          <input type="number" id="descuentoMonto" value="0" min="0" step="100" class="num-input" style="width:110px;" oninput="recalcularTotales()">
+        </div>
+        <div class="total-row">
+          <label style="display:flex; align-items:center; gap:6px; cursor:pointer; text-transform:none; font-size:0.86rem;">
+            <input type="checkbox" id="aplicarIva" checked onchange="recalcularTotales()"> Incluir IVA (16%):
+          </label>
+          <strong id="ivaDisplay">$0.00</strong>
+        </div>
+        <div class="total-row grand">
+          <span>TOTAL MENSUAL:</span>
+          <span id="totalDisplay">$0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. EQUIPAMIENTO INCLUIDO -->
+    <div class="section-banner">3. Equipamiento y Valor Agregado Incluido sin Costo Extra</div>
+    <div class="equip-grid" id="checklistEquipo">
+      <label class="equip-item"><input type="checkbox" checked> Uniforme completo institucional con gafete</label>
+      <label class="equip-item"><input type="checkbox" checked> Radio de comunicación de largo alcance</label>
+      <label class="equip-item"><input type="checkbox" checked> Teléfono celular en caseta con datos</label>
+      <label class="equip-item"><input type="checkbox" checked> Bitácoras digitales de accesos y rondines</label>
+      <label class="equip-item"><input type="checkbox" checked> Lámpara táctica recargable y bastón PR-24</label>
+      <label class="equip-item"><input type="checkbox" checked> Impermeable y equipo para temporada de lluvias</label>
+      <label class="equip-item"><input type="checkbox" checked> Supervisión operativa aleatoria 24/7</label>
+      <label class="equip-item"><input type="checkbox" checked> Cobertura inmediata de ausencias / descansos</label>
+      <label class="equip-item"><input type="checkbox" checked> Capacitación en control de accesos y emergencias</label>
+    </div>
+
+    <!-- 4. CONDICIONES COMERCIALES -->
+    <div class="section-banner">4. Condiciones Comerciales</div>
+    <textarea id="condicionesComerciales" rows="3" style="font-size:0.84rem;">• Facturación mensual dentro de los primeros 5 días del mes corriente; pago mediante transferencia electrónica SPEI.
+• Tiempo de arranque del servicio: 48 a 72 horas posteriores a la firma del contrato de prestación de servicios.
+• Incluye expedientes verificados de cada elemento (INE, CURP, constancia de antecedentes no penales y certificado médico).</textarea>
+
+    <!-- Firmas -->
+    <div class="sig-grid">
+      <div>
+        <div class="sig-line">EJECUTIVO COMERCIAL / DIRECCIÓN</div>
+        <div class="sig-sub"><strong>DADIRUGES S.A. DE C.V. &bull; ELEMSEGPRIV</strong></div>
+      </div>
+      <div>
+        <div class="sig-line">ACEPTACIÓN DEL CLIENTE</div>
+        <div class="sig-sub">Nombre, firma y sello de autorización</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Historial de Cotizaciones -->
+  <section class="history-card no-print">
+    <div class="section-banner" style="margin-top:0;">
+      <span>Historial de Cotizaciones Guardadas (<span id="conteoCotizaciones">0</span>)</span>
+    </div>
+    <div class="table-wrapper">
+      <table class="hist-table">
+        <thead>
+          <tr>
+            <th>Folio</th>
+            <th>Fecha</th>
+            <th>Cliente / Prospecto</th>
+            <th>Contacto</th>
+            <th>Total Mensual</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaHistorial">
+          <tr><td colspan="6" style="text-align:center; color:#64748b; padding:14px;">Sin cotizaciones guardadas aún.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+  <style>
+    :root {
+      --primary: #0f2342;
+      --primary-light: #1e3a6d;
+      --gold: #c59b27;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-text: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.48;
+      zoom:75%;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    /* Barra superior */
+    .toolbar {
+      background: var(--card);
+      padding: 12px 18px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    button {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-success { background: #15803d; color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-secondary { background: #e2e8f0; color: #334155; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-sm { padding: 4px 9px; font-size: 0.76rem; }
+
+    /* Documento de Cotización */
+    .doc-page {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 32px 38px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 15px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { height: 64px; width: auto; object-fit: contain; }
+    .brand-info h1 { font-size: 1.18rem; color: var(--primary); font-weight: 700; }
+    .brand-info p { font-size: 0.84rem; color: #64748b; }
+
+    .folio-box {
+      text-align: right;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 6px;
+    }
+
+    .folio-box label {
+      display: block;
+      font-size: 0.72rem;
+      color: #64748b;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .folio-box input {
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: right;
+      font-size: 0.95rem;
+      width: 140px;
+    }
+
+    .section-banner {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 4px;
+      margin: 16px 0 12px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.span-2 { grid-column: span 2; }
+
+    label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .intro-letter {
+      font-size: 0.88rem;
+      color: #334155;
+      margin: 12px 0;
+      text-align: justify;
+    }
+
+    /* Tabla de Partidas */
+    .table-wrapper { overflow-x: auto; }
+    table.quote-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+    }
+
+    table.quote-table th {
+      background: #e2e8f0;
+      color: var(--primary);
+      padding: 8px 8px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      text-align: left;
+    }
+
+    table.quote-table td {
+      padding: 7px 6px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    .num-input {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    /* Totales */
+    .totals-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      margin-top: 12px;
+      align-items: start;
+    }
+
+    .amount-words-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+    }
+
+    .amount-words-box strong {
+      display: block;
+      color: var(--primary);
+      margin-top: 4px;
+      font-size: 0.9rem;
+    }
+
+    .totals-box {
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.88rem;
+    }
+
+    .total-row.grand {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      border-bottom: none;
+    }
+
+    /* Equipamiento incluido */
+    .equip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .equip-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.83rem;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: #fcfcfc;
+      cursor: pointer;
+    }
+
+    .equip-item input[type="checkbox"] {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Firmas */
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 32px;
+      text-align: center;
+    }
+
+    .sig-line {
+      border-top: 1px solid #334155;
+      padding-top: 6px;
+      margin-top: 42px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--primary);
+    }
+
+    .sig-sub { font-size: 0.78rem; color: #64748b; }
+
+    /* Historial */
+    .history-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    table.hist-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    table.hist-table th { background: #e2e8f0; color: var(--primary); text-align: left; padding: 8px 10px; font-size: 0.76rem; text-transform: uppercase; }
+    table.hist-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print, .toolbar, .history-card { display: none !important; }
+      .doc-page { box-shadow: none; border: 1px solid #cbd5e1; padding: 14px 20px; }
+      .section-banner, .total-row.grand {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      input, select, textarea {
+        border: none !important;
+        background: transparent !important;
+        padding: 1px 2px !important;
+        resize: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .doc-page { padding: 18px 14px; }
+      .grid-3, .grid-2, .totals-layout, .equip-grid, .sig-grid { grid-template-columns: 1fr; }
+      .field.span-2 { grid-column: 1; }
+    }
+  </style>
+<script>
+  const STORAGE_KEY = 'elemsegpriv_cotizaciones_v1';
+  let cotizaciones = [];
+  let partidas = [];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('fechaCotizacion').value = new Date().toISOString().split('T')[0];
+    cargarHistorial();
+
+    partidas = [
+      { cantidad: 2, concepto: 'Guardia de Seguridad Intramuros (Cobertura 24 hrs)', turno: 'Turnos 12×12 (L-D)', precio: 16500 }
+    ];
+    renderizarPartidas();
+  });
+
+  function renderizarPartidas() {
+    const tbody = document.getElementById('cuerpoPartidas');
+    tbody.innerHTML = '';
+
+    partidas.forEach((p, idx) => {
+      const importe = (Number(p.cantidad) || 0) * (Number(p.precio) || 0);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="number" value="${p.cantidad}" min="1" step="1" class="num-input" onchange="actualizarPartida(${idx}, 'cantidad', this.value)"></td>
+        <td><input type="text" value="${esc(p.concepto)}" onchange="actualizarPartida(${idx}, 'concepto', this.value)" placeholder="Descripción del servicio"></td>
+        <td>
+          <select onchange="actualizarPartida(${idx}, 'turno', this.value)">
+            <option value="Turnos 12×12 (L-D)" ${p.turno === 'Turnos 12×12 (L-D)' ? 'selected' : ''}>Turnos 12×12 (L-D)</option>
+            <option value="Turnos 24×24 (L-D)" ${p.turno === 'Turnos 24×24 (L-D)' ? 'selected' : ''}>Turnos 24×24 (L-D)</option>
+            <option value="Turno Diurno 12 hrs" ${p.turno === 'Turno Diurno 12 hrs' ? 'selected' : ''}>Turno Diurno 12 hrs</option>
+            <option value="Turno Nocturno 12 hrs" ${p.turno === 'Turno Nocturno 12 hrs' ? 'selected' : ''}>Turno Nocturno 12 hrs</option>
+            <option value="Renta / Equipo Mensual" ${p.turno === 'Renta / Equipo Mensual' ? 'selected' : ''}>Renta / Equipo Mensual</option>
+          </select>
+        </td>
+        <td><input type="number" value="${p.precio}" min="0" step="100" class="num-input" onchange="actualizarPartida(${idx}, 'precio', this.value)"></td>
+        <td style="text-align:right; font-weight:700;">${formatearMoneda(importe)}</td>
+        <td class="no-print" style="text-align:center;">
+          ${partidas.length > 1 ? `<button type="button" class="btn-danger btn-sm" onclick="eliminarPartida(${idx})">✕</button>` : ''}
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    recalcularTotales();
+  }
+
+  function actualizarPartida(idx, campo, valor) {
+    if (campo === 'cantidad' || campo === 'precio') {
+      partidas[idx][campo] = parseFloat(valor) || 0;
+    } else {
+      partidas[idx][campo] = valor;
+    }
+    renderizarPartidas();
+  }
+
+  function agregarPartida() {
+    partidas.push({ cantidad: 1, concepto: 'Guardia de Seguridad Intramuros', turno: 'Turnos 12×12 (L-D)', precio: 16500 });
+    renderizarPartidas();
+  }
+
+  function eliminarPartida(idx) {
+    partidas.splice(idx, 1);
+    renderizarPartidas();
+  }
+
+  function recalcularTotales() {
+    const subtotal = partidas.reduce((acc, p) => acc + ((Number(p.cantidad) || 0) * (Number(p.precio) || 0)), 0);
+    const descuento = parseFloat(document.getElementById('descuentoMonto').value) || 0;
+    const baseGravable = Math.max(0, subtotal - descuento);
+    const conIva = document.getElementById('aplicarIva').checked;
+    const iva = conIva ? baseGravable * 0.16 : 0;
+    const total = baseGravable + iva;
+
+    document.getElementById('subtotalDisplay').textContent = formatearMoneda(subtotal);
+    document.getElementById('ivaDisplay').textContent = formatearMoneda(iva);
+    document.getElementById('totalDisplay').textContent = formatearMoneda(total);
+    document.getElementById('totalLetra').textContent = `(${numeroALetrasMXN(total)})`;
+  }
+
+  function formatearMoneda(num) {
+    return '$' + num.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function guardarCotizacion() {
+    const cliente = document.getElementById('clienteEmpresa').value.trim();
+    if (!cliente) {
+      alert('Por favor ingresa el nombre del Residencial / Cliente prospecto.');
+      return;
+    }
+
+    const equipIncluido = Array.from(document.querySelectorAll('#checklistEquipo input:checked')).map(c => c.parentElement.textContent.trim());
+
+    const reg = {
+      id: Date.now(),
+      folio: document.getElementById('folioCotizacion').value.trim(),
+      clienteEmpresa: cliente,
+      fechaCotizacion: document.getElementById('fechaCotizacion').value,
+      contactoAtencion: document.getElementById('contactoAtencion').value.trim(),
+      telefonoProspecto: document.getElementById('telefonoProspecto').value.trim(),
+      correoProspecto: document.getElementById('correoProspecto').value.trim(),
+      ubicacionServicio: document.getElementById('ubicacionServicio').value.trim(),
+      vigenciaCotizacion: document.getElementById('vigenciaCotizacion').value,
+      partidas: JSON.parse(JSON.stringify(partidas)),
+      descuentoMonto: parseFloat(document.getElementById('descuentoMonto').value) || 0,
+      aplicarIva: document.getElementById('aplicarIva').checked,
+      totalDisplay: document.getElementById('totalDisplay').textContent,
+      equipIncluido,
+      condicionesComerciales: document.getElementById('condicionesComerciales').value
+    };
+
+    cotizaciones.unshift(reg);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cotizaciones));
+    renderizarHistorial();
+    alert('✔ Cotización guardada en el historial.');
+  }
+
+  function cargarCotizacion(id) {
+    const c = cotizaciones.find(x => x.id === id);
+    if (!c) return;
+
+    document.getElementById('folioCotizacion').value = c.folio || '';
+    document.getElementById('clienteEmpresa').value = c.clienteEmpresa || '';
+    document.getElementById('fechaCotizacion').value = c.fechaCotizacion || '';
+    document.getElementById('contactoAtencion').value = c.contactoAtencion || '';
+    document.getElementById('telefonoProspecto').value = c.telefonoProspecto || '';
+    document.getElementById('correoProspecto').value = c.correoProspecto || '';
+    document.getElementById('ubicacionServicio').value = c.ubicacionServicio || '';
+    document.getElementById('vigenciaCotizacion').value = c.vigenciaCotizacion || '30 días naturales';
+    document.getElementById('descuentoMonto').value = c.descuentoMonto || 0;
+    document.getElementById('aplicarIva').checked = !!c.aplicarIva;
+    document.getElementById('condicionesComerciales').value = c.condicionesComerciales || '';
+
+    partidas = Array.isArray(c.partidas) ? JSON.parse(JSON.stringify(c.partidas)) : [];
+    renderizarPartidas();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function eliminarCotizacion(id) {
+    if (!confirm('¿Eliminar esta cotización del historial?')) return;
+    cotizaciones = cotizaciones.filter(x => x.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cotizaciones));
+    renderizarHistorial();
+  }
+
+  function nuevaCotizacion() {
+    document.getElementById('folioCotizacion').value = `COT-${String(cotizaciones.length + 1).padStart(4, '0')}`;
+    ['clienteEmpresa', 'contactoAtencion', 'telefonoProspecto', 'correoProspecto', 'ubicacionServicio'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('descuentoMonto').value = 0;
+    document.getElementById('aplicarIva').checked = true;
+    partidas = [{ cantidad: 2, concepto: 'Guardia de Seguridad Intramuros (Cobertura 24 hrs)', turno: 'Turnos 12×12 (L-D)', precio: 16500 }];
+    renderizarPartidas();
+  }
+
+  function cargarHistorial() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try { cotizaciones = JSON.parse(raw) || []; } catch (e) {}
+    }
+    if (cotizaciones.length > 0) {
+      document.getElementById('folioCotizacion').value = `COT-${String(cotizaciones.length + 1).padStart(4, '0')}`;
+    }
+    renderizarHistorial();
+  }
+
+  function renderizarHistorial() {
+    const tbody = document.getElementById('tablaHistorial');
+    document.getElementById('conteoCotizaciones').textContent = cotizaciones.length;
+    tbody.innerHTML = '';
+
+    if (!cotizaciones.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:14px;">Sin cotizaciones guardadas aún.</td></tr>';
+      return;
+    }
+
+    cotizaciones.forEach(c => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${esc(c.folio)}</strong></td>
+        <td>${c.fechaCotizacion}</td>
+        <td><strong>${esc(c.clienteEmpresa)}</strong><br><small style="color:#64748b">${esc(c.ubicacionServicio)}</small></td>
+        <td>${esc(c.contactoAtencion)}<br><small style="color:#64748b">${esc(c.telefonoProspecto)}</small></td>
+        <td><strong>${c.totalDisplay}</strong></td>
+        <td>
+          <div style="display:flex; gap:5px;">
+            <button type="button" class="btn-primary btn-sm" onclick="cargarCotizacion(${c.id})">Ver</button>
+            <button type="button" class="btn-danger btn-sm" onclick="eliminarCotizacion(${c.id})">✕</button>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function exportarCotizacionesCSV() {
+    if (!cotizaciones.length) return alert('No hay cotizaciones guardadas para exportar.');
+    let csv = '\uFEFFFolio,Fecha,Cliente/Prospecto,Contacto,Teléfono,Correo,Ubicación,Vigencia,Total Mensual\n';
+    cotizaciones.forEach(c => {
+      csv += `"${c.folio}","${c.fechaCotizacion}","${c.clienteEmpresa}","${c.contactoAtencion}","${c.telefonoProspecto}","${c.correoProspecto}","${c.ubicacionServicio}","${c.vigenciaCotizacion}","${c.totalDisplay}"\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Cotizaciones_ELEMSEGPRIV.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function numeroALetrasMXN(cantidad) {
+    const entero = Math.floor(cantidad);
+    const centavos = Math.round((cantidad - entero) * 100);
+    const centavosStr = String(centavos).padStart(2, '0');
+    const letras = convertirEntero(entero);
+    const moneda = entero === 1 ? 'PESO' : 'PESOS';
+    return `${letras} ${moneda} ${centavosStr}/100 M.N.`;
+  }
+
+  function convertirEntero(n) {
+    if (n === 0) return 'CERO';
+    if (n === 100) return 'CIEN';
+
+    const unidades = ['', 'UN', 'DOS', 'TRES', 'CUATRO', 'CINCO', 'SEIS', 'SIETE', 'OCHO', 'NUEVE'];
+    const especiales = ['DIEZ', 'ONCE', 'DOCE', 'TRECE', 'CATORCE', 'QUINCE', 'DIECISÉIS', 'DIECISIETE', 'DIECIOCHO', 'DIECINUEVE'];
+    const decenas = ['', '', 'VEINTE', 'TREINTA', 'CUARENTA', 'CINCUENTA', 'SESENTA', 'SETENTA', 'OCHENTA', 'NOVENTA'];
+    const centenas = ['', 'CIENTO', 'DOSCIENTOS', 'TRESCIENTOS', 'CUATROCIENTOS', 'QUINIENTOS', 'SEISCIENTOS', 'SETECIENTOS', 'OCHOCIENTOS', 'NOVECIENTOS'];
+
+    if (n < 10) return unidades[n];
+    if (n < 20) return especiales[n - 10];
+    if (n < 30) return n === 20 ? 'VEINTE' : 'VEINTI' + unidades[n - 20];
+    if (n < 100) {
+      const d = Math.floor(n / 10);
+      const u = n % 10;
+      return decenas[d] + (u > 0 ? ' Y ' + unidades[u] : '');
+    }
+    if (n < 1000) {
+      const c = Math.floor(n / 100);
+      const resto = n % 100;
+      return centenas[c] + (resto > 0 ? ' ' + convertirEntero(resto) : '');
+    }
+    if (n < 1000000) {
+      const miles = Math.floor(n / 1000);
+      const resto = n % 1000;
+      const strMiles = miles === 1 ? 'MIL' : convertirEntero(miles) + ' MIL';
+      return strMiles + (resto > 0 ? ' ' + convertirEntero(resto) : '');
+    }
+    return String(n);
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>'"]/g, t => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[t]));
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+    <title>Control de paqueteria - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv registra la bitácora de Control de paqueteria." />  
+
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Control_paqueteria">
+    <meta property="og:title" content="Control de paqueteria - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv registra la bitácora de Control de paqueteria.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Control_paqueteria">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Control de paqueteria - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Control_paqueteria">
+    <meta name="twitter:title" content="Control de paqueteria - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv registra la bitácora de Control de paqueteria.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+    <div class="control-panel no-print">
+        <div class="panel-header">
+            <h2>📦 SISTEMA DE CONTROL DE PAQUETERÍA — ELEMSEGPRIV</h2>
+            <span id="statusCounter" class="counter-badge">En caseta: 0 | Entregados: 0</span>
+        </div>
+
+        <form id="receptionForm" class="capture-box">
+            <h3 id="formTitle">1. Recepción de Paquete (Datos del Repartidor)</h3>
+            <input type="hidden" id="editId" value="">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="paqueteria">NOMBRE DE PAQUETERÍA *</label>
+                    <input type="text" id="paqueteria" list="listaPaqueterias" required placeholder="Ej. Amazon, Mercado Libre, DHL">
+                    <datalist id="listaPaqueterias">
+                        <option value="Amazon">
+                        <option value="Mercado Libre">
+                        <option value="DHL">
+                        <option value="FedEx">
+                        <option value="Estafeta">
+                        <option value="UPS">
+                        <option value="Correos de México">
+                        <option value="99 Minutos">
+                    </datalist>
+                </div>
+                <div class="form-group">
+                    <label for="depto">DEPTO. / TORRE *</label>
+                    <input type="text" id="depto" required placeholder="Ej. 402 - Torre A">
+                </div>
+                <div class="form-group">
+                    <label for="repartidor">NOMBRE DE ENTREGA (Repartidor) *</label>
+                    <input type="text" id="repartidor" required placeholder="Ej. Carlos López">
+                </div>
+                <div class="form-group">
+                    <label for="obsInicial">DESCRIPCIÓN / EMPAQUE (Opcional)</label>
+                    <input type="text" id="obsInicial" placeholder="Ej. Bolsa gris, caja mediana">
+                </div>
+                <div class="form-group btn-group-inline">
+                    <button type="submit" id="btnSubmit" class="btn btn-primary">📥 Recibir Paquete</button>
+                    <button type="button" id="btnCancelEdit" class="btn btn-secondary" style="display:none;" onclick="cancelarEdicion()">✕</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="toolbar">
+            <input type="text" id="searchInput" placeholder="🔍 Buscar por depto, paquetería, repartidor o residente...">
+            <div class="toolbar-buttons">
+                <button type="button" class="btn btn-success" onclick="exportarCSV()">📊 Exportar Excel (CSV)</button>
+                <button type="button" class="btn btn-print" onclick="window.print()">🖨️ Imprimir Bitácora</button>
+                <button type="button" class="btn btn-danger" onclick="nuevoTurno()">🔒 Nuevo Turno</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="deliveryModal" class="modal no-print" style="display: none;">
+        <div class="modal-content">
+            <h3>✍️ 2. Entrega de Paquete al Residente</h3>
+            <p id="modalPackageInfo" class="modal-info"></p>
+            <form id="deliveryForm">
+                <input type="hidden" id="deliverId">
+                <div class="form-group">
+                    <label for="quienRecibe">QUIEN RECIBE (Residente) *</label>
+                    <input type="text" id="quienRecibe" required placeholder="Nombre completo del residente">
+                </div>
+                <div class="form-group" style="margin-top: 10px;">
+                    <label for="observacionesResidente">OBSERVACIONES (Residente)</label>
+                    <input type="text" id="observacionesResidente" placeholder="Ej. Bolsa gris (pantalones) / Buen estado">
+                </div>
+                <div class="form-group" style="margin-top: 10px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <label>FIRMA DEL RESIDENTE (Obligatoria) *</label>
+                        <button type="button" class="btn-link" onclick="limpiarFirma()">Borrar firma</button>
+                    </div>
+                    <canvas id="sigCanvas" width="340" height="100"></canvas>
+                    <small style="color:#64748b; font-size:10.5px;">Dibuje la firma con el dedo o mouse dentro del recuadro.</small>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-success">✔ Registrar Salida y Firma</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="pagesContainer"></div>
+<style>
+  :root {
+    --navy: #1b2a4a;
+    --title-blue: #163078;
+    --gold: #c59b27;
+    --bg-gray: #eef2f6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: var(--bg-gray);
+    padding: 20px;
+    color: #111;
+  zoom:75%;
+}
+
+.control-panel {
+    max-width: 1220px;
+    margin: 0 auto 20px auto;
+    background: #fff;
+    padding: 18px 24px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-top: 4px solid var(--navy);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.panel-header h2 {
+    font-size: 16px;
+    color: var(--navy);
+}
+
+.counter-badge {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.capture-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 14px;
+    border-radius: 5px;
+}
+
+.capture-box h3 {
+    font-size: 12.5px;
+    color: var(--title-blue);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.form-group input {
+    padding: 8px 10px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    font-size: 13px;
+    background: #fff;
+}
+
+.btn-group-inline {
+    flex-direction: row;
+    gap: 6px;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.toolbar input {
+    padding: 7px 12px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    width: 310px;
+    font-size: 12.5px;
+}
+
+.toolbar-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    color: #fff;
+}
+
+.btn-primary { background: var(--navy); }
+.btn-success { background: #1e8449; }
+.btn-warning { background: #d68910; }
+.btn-print { background: #d35400; }
+.btn-danger { background: #c0392b; }
+.btn-secondary { background: #64748b; }
+.btn-sm { padding: 4px 8px; font-size: 11px; }
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #c0392b;
+    text-decoration: underline;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.sheet {
+    max-width: 1220px;
+    margin: 0 auto 25px auto;
+    background: #fff;
+    padding: 25px 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.header-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.brand-box {
+    text-align: center;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 4px;
+    min-width: 245px;
+}
+
+/*
+.brand-logo {
+    font-size: 20px;
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+*/
+
+.brand-title {
+    font-size: 10.5px;
+    font-weight: bold;
+    color: var(--navy);
+    margin-top: 2px;
+}
+
+.brand-sub {
+    font-size: 9px;
+    font-style: italic;
+    color: #444;
+}
+
+.doc-title {
+  flex-grow: 1;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--navy);
+            letter-spacing: 0.5px;
+}
+
+.shift-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+    font-weight: bold;
+}
+
+.shift-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.field-inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  flex-wrap: wrap;
+}
+
+.field-inline input[type="text"] {
+    border: none;
+    border-bottom: 1.5px solid #222;
+    padding: 2px 5px;
+    font-size: 12.5px;
+    outline: none;
+    background: transparent;
+}
+
+.w-lg { width: 290px; }
+.w-md { width: 170px; }
+.w-sm { width: 110px; }
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+table.paqueteria-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+}
+
+table.paqueteria-table th {
+    background-color: #213663;
+    color: #fff;
+    font-weight: bold;
+    text-align: left;
+    padding: 7px 6px;
+    border: 1px solid #222;
+    font-size: 11px;
+    line-height: 1.25;
+}
+
+table.paqueteria-table td {
+    border: 1px solid #222;
+    padding: 5px 6px;
+    height: 35px;
+    vertical-align: middle;
+}
+
+.col-fecha { width: 13%; font-size: 11px; }
+.col-paq { width: 12%; }
+.col-depto { width: 11%; }
+.col-rep { width: 14%; }
+.col-recibe { width: 14%; }
+.col-salida { width: 11%; text-align: center; font-weight: bold; font-size: 11px; }
+.col-obs { width: 14%; }
+.col-firma { width: 11%; text-align: center; }
+
+.sig-img {
+    max-height: 28px;
+    max-width: 90px;
+    display: block;
+    margin: 0 auto;
+}
+
+.pending-badge {
+    display: inline-block;
+    background: #fef9e7;
+    color: #b7950b;
+    border: 1px solid #f7dc6f;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.row-actions {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    margin-top: 3px;
+}
+
+.footer-note {
+    margin-top: 10px;
+    font-size: 10px;
+    color: #4b6b3c;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 22px;
+    border-radius: 6px;
+    width: 95%;
+    max-width: 410px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.modal-content h3 {
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.modal-info {
+    background: #f1f5f9;
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-bottom: 12px;
+    color: #334155;
+}
+
+canvas#sigCanvas {
+    border: 1.5px dashed #475569;
+    border-radius: 4px;
+    background: #fff;
+    cursor: crosshair;
+    touch-action: none;
+    width: 100%;
+    height: 100px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+@media print {
+    body {
+        background: #fff;
+        padding: 0;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .sheet {
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+        page-break-after: always;
+    }
+    .sheet:last-child {
+        page-break-after: auto;
+    }
+    table.paqueteria-table th {
+        background-color: #213663 !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+/* Contenedor que habilita la barra horizontal para la tabla de paquetería */
+.paqueteria-scroll-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* Deslizamiento suave en pantallas táctiles */
+    padding-bottom: 6px;
+}
+
+/* Ancho mínimo para asegurar espacio cómodo en las 8 columnas */
+.paqueteria-table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+}
+
+/* Evita que las columnas se aplasten */
+.paqueteria-table td {
+    white-space: nowrap;
+}
+
+/* Permite que las observaciones largas hagan salto de línea sin estirar de más la fila */
+.paqueteria-table td.col-obs {
+    white-space: normal;
+    min-width: 180px;
+}
+
+/* Estilo visible y fácil de arrastrar para la barra horizontal */
+.paqueteria-scroll-wrapper::-webkit-scrollbar {
+    height: 9px;
+}
+.paqueteria-scroll-wrapper::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 4px;
+}
+.paqueteria-scroll-wrapper::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 4px;
+}
+
+/* Ajuste limpio al imprimir el formato */
+@media print {
+    .paqueteria-scroll-wrapper {
+        overflow-x: visible !important;
+    }
+    .paqueteria-table {
+        min-width: 100% !important;
+    }
+    .paqueteria-table td {
+        white-space: normal !important;
+    }
+}
+
+  </style>
+    <script>
+  let paquetes = JSON.parse(localStorage.getItem('elemsegpriv_paqueteria')) || [];
+let metaTurno = JSON.parse(localStorage.getItem('elemsegpriv_paq_meta')) || {
+    condominio: '',
+    fecha: obtenerFechaCorta(),
+    turno12: false,
+    turno24: false,
+    guardia: '',
+    numElemento: '',
+    horario: ''
+};
+
+const ROWS_PER_PAGE = 18;
+
+function obtenerFechaCorta() {
+    const hoy = new Date();
+    const d = String(hoy.getDate()).padStart(2, '0');
+    const m = String(hoy.getMonth() + 1).padStart(2, '0');
+    const y = String(hoy.getFullYear()).slice(-2);
+    return `${d} / ${m} / 20${y}`;
+}
+
+function obtenerFechaHoraActual() {
+    const ahora = new Date();
+    const d = String(ahora.getDate()).padStart(2, '0');
+    const m = String(ahora.getMonth() + 1).padStart(2, '0');
+    const y = String(ahora.getFullYear()).slice(-2);
+    let hr = ahora.getHours();
+    const min = String(ahora.getMinutes()).padStart(2, '0');
+    const ampm = hr >= 12 ? 'pm' : 'am';
+    hr = hr % 12 || 12;
+    return `${d}/${m}/${y} ${String(hr).padStart(2, '0')}:${min} ${ampm}`;
+}
+
+function obtenerSoloHora() {
+    const ahora = new Date();
+    let hr = ahora.getHours();
+    const min = String(ahora.getMinutes()).padStart(2, '0');
+    const ampm = hr >= 12 ? 'pm' : 'am';
+    hr = hr % 12 || 12;
+    return `${String(hr).padStart(2, '0')}:${min} ${ampm}`;
+}
+
+function guardarTodo() {
+    localStorage.setItem('elemsegpriv_paqueteria', JSON.stringify(paquetes));
+    localStorage.setItem('elemsegpriv_paq_meta', JSON.stringify(metaTurno));
+}
+
+function renderizarHojas(filtro = '') {
+    const container = document.getElementById('pagesContainer');
+    container.innerHTML = '';
+    const q = filtro.toLowerCase();
+
+    const filtrados = paquetes.filter(p =>
+        p.paqueteria.toLowerCase().includes(q) ||
+        p.depto.toLowerCase().includes(q) ||
+        p.repartidor.toLowerCase().includes(q) ||
+        (p.quienRecibe && p.quienRecibe.toLowerCase().includes(q)) ||
+        (p.observaciones && p.observaciones.toLowerCase().includes(q))
+    );
+
+    const totalHojas = Math.max(1, Math.ceil(filtrados.length / ROWS_PER_PAGE));
+
+    for (let pageIdx = 0; pageIdx < totalHojas; pageIdx++) {
+        const slice = filtrados.slice(pageIdx * ROWS_PER_PAGE, (pageIdx + 1) * ROWS_PER_PAGE);
+        const sheet = document.createElement('div');
+        sheet.className = 'sheet';
+
+        const shiftHtml = pageIdx === 0 ? `
+            <div class="shift-info">
+                <div class="shift-row">
+                    <div class="field-inline">
+                        <span>Residencial / Condominio:</span>
+                        <input type="text" class="w-lg meta-input" data-key="condominio" value="${metaTurno.condominio}">
+                    </div>
+                    <div class="field-inline">
+                        <span>Fecha:</span>
+                        <input type="text" class="w-sm meta-input" data-key="fecha" value="${metaTurno.fecha}">
+                    </div>
+                    <div class="checkbox-group">
+                        <span>Turno:</span>
+                        <label><input type="checkbox" id="chk12" ${metaTurno.turno12 ? 'checked' : ''}> 12x12</label>
+                        <label><input type="checkbox" id="chk24" ${metaTurno.turno24 ? 'checked' : ''}> 24x24</label>
+                    </div>
+                </div>
+                <div class="shift-row">
+                    <div class="field-inline">
+                        <span>Guardia en turno:</span>
+                        <input type="text" class="w-lg meta-input" data-key="guardia" value="${metaTurno.guardia}">
+                    </div>
+                    <div class="field-inline">
+                        <span>No. de elemento:</span>
+                        <input type="text" class="w-sm meta-input" data-key="numElemento" value="${metaTurno.numElemento}">
+                    </div>
+                    <div class="field-inline">
+                        <span>Horario:</span>
+                        <input type="text" class="w-md meta-input" data-key="horario" value="${metaTurno.horario}" placeholder="__:__ a __:__">
+                    </div>
+                </div>
+            </div>
+        ` : '';
+
+        let rowsHtml = '';
+        slice.forEach(item => {
+            const entregado = Boolean(item.quienRecibe);
+            rowsHtml += `
+                <tr>
+                    <td class="col-fecha">${item.fechaRecepcion}</td>
+                    <td class="col-paq">${item.paqueteria}</td>
+                    <td class="col-depto">${item.depto}</td>
+                    <td class="col-rep">${item.repartidor}</td>
+                    <td class="col-recibe">
+                        ${entregado 
+                            ? item.quienRecibe 
+                            : `<span class="pending-badge no-print">En caseta</span>`}
+                    </td>
+                    <td class="col-salida">
+                        ${item.horaSalida || (entregado ? '-' : '')}
+                    </td>
+                    <td class="col-obs">${item.observaciones || ''}</td>
+                    <td class="col-firma">
+                        ${item.firma ? `<img src="${item.firma}" class="sig-img" alt="Firma">` : ''}
+                        <div class="row-actions no-print">
+                            ${!entregado ? `<button type="button" class="btn btn-success btn-sm" onclick="abrirModalEntrega(${item.id})" title="Registrar salida y firma">Salida / Firma</button>` : ''}
+                            <button type="button" class="btn btn-warning btn-sm" onclick="editarPaquete(${item.id})" title="Editar datos">✏️</button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        });
+
+        const emptyCount = ROWS_PER_PAGE - slice.length;
+        for (let i = 0; i < emptyCount; i++) {
+            rowsHtml += `<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
+        }
+
+        sheet.innerHTML = `
+            <div class="header-banner">
+                <div class="brand-box">
+                       <div class="brand-box">
+                    <div class="brand-logo">
+<img src="https://www.elemsegpriv.com/Imagenes/Logos.webp" style="width: 50px;height: 50px;"> 
+<img src="https://www.elemsegpriv.com/Imagenes/letras.webp" style="width: 250px;height: 50px;"> 
+  </div>
+                    <div class="brand-title">DADIRUGES S.A. DE C.V. • ELEMSEGPRIV</div>
+                    <div class="brand-sub">Elemenxium Seguridad Privada • Ciudad de México</div>
+                </div>
+                <div class="doc-title">CONTROL DE PAQUETERIA</div>
+            </div>
+            ${shiftHtml}
+       <div class="paqueteria-scroll-wrapper">
+    <table class="paqueteria-table">
+        <thead>
+            <tr>
+                <th class="col-fecha">FECHA Y HORA<br>DE RECEPCIÓN<br>(Repartidor)</th>
+                <th class="col-paq">NOMBRE DE<br>PAQUETERÍA<br>(Repartidor)</th>
+                <th class="col-depto">DEPTO.<br>TORRE<br>(Repartidor)</th>
+                <th class="col-rep">NOMBRE DE<br>ENTREGA<br>(Repartidor)</th>
+                <th class="col-recibe">QUIEN RECIBE<br>(Residente)</th>
+                <th class="col-salida">HORA DE<br>SALIDA /<br>ENTREGA</th>
+                <th class="col-obs">OBSERVACIONES<br>(Residente)</th>
+                <th class="col-firma">FIRMA<br>(Residente)</th>
+            </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+    </table>
+</div>
+
+            <div class="footer-note">
+                Nota: Registrar todo tipo de paquetería para entrar a residencial. En caso de duda, contactar a la administración antes de autorizar el ingreso.
+            </div>
+        `;
+
+        container.appendChild(sheet);
+    }
+
+    vincularEventosTurno();
+    actualizarContador();
+}
+
+function vincularEventosTurno() {
+    document.querySelectorAll('.meta-input').forEach(input => {
+        input.addEventListener('input', (e) => {
+            metaTurno[e.target.dataset.key] = e.target.value;
+            guardarTodo();
+        });
+    });
+
+    const chk12 = document.getElementById('chk12');
+    const chk24 = document.getElementById('chk24');
+    if (chk12 && chk24) {
+        chk12.addEventListener('change', (e) => {
+            metaTurno.turno12 = e.target.checked;
+            if (e.target.checked) { metaTurno.turno24 = false; chk24.checked = false; }
+            guardarTodo();
+        });
+        chk24.addEventListener('change', (e) => {
+            metaTurno.turno24 = e.target.checked;
+            if (e.target.checked) { metaTurno.turno12 = false; chk12.checked = false; }
+            guardarTodo();
+        });
+    }
+}
+
+function actualizarContador() {
+    const enCaseta = paquetes.filter(p => !p.quienRecibe).length;
+    const entregados = paquetes.length - enCaseta;
+    const badge = document.getElementById('statusCounter');
+    badge.textContent = `📦 En caseta: ${enCaseta} | ✔ Entregados: ${entregados}`;
+    badge.style.color = enCaseta > 0 ? '#d35400' : '#1e8449';
+}
+
+const receptionForm = document.getElementById('receptionForm');
+
+receptionForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const editId = document.getElementById('editId').value;
+
+    if (editId) {
+        const idx = paquetes.findIndex(p => String(p.id) === editId);
+        if (idx !== -1) {
+            paquetes[idx].paqueteria = document.getElementById('paqueteria').value.trim();
+            paquetes[idx].depto = document.getElementById('depto').value.trim();
+            paquetes[idx].repartidor = document.getElementById('repartidor').value.trim();
+            paquetes[idx].observaciones = document.getElementById('obsInicial').value.trim();
+        }
+        cancelarEdicion();
+    } else {
+        paquetes.unshift({
+            id: Date.now(),
+            fechaRecepcion: obtenerFechaHoraActual(),
+            paqueteria: document.getElementById('paqueteria').value.trim(),
+            depto: document.getElementById('depto').value.trim(),
+            repartidor: document.getElementById('repartidor').value.trim(),
+            observaciones: document.getElementById('obsInicial').value.trim(),
+            quienRecibe: '',
+            horaSalida: '',
+            firma: null
+        });
+        receptionForm.reset();
+    }
+
+    guardarTodo();
+    renderizarHojas(document.getElementById('searchInput').value);
+});
+
+function editarPaquete(id) {
+    const item = paquetes.find(p => p.id === id);
+    if (!item) return;
+
+    document.getElementById('editId').value = item.id;
+    document.getElementById('paqueteria').value = item.paqueteria;
+    document.getElementById('depto').value = item.depto;
+    document.getElementById('repartidor').value = item.repartidor;
+    document.getElementById('obsInicial').value = item.observaciones || '';
+
+    document.getElementById('formTitle').textContent = '✏️ Editando Datos del Paquete';
+    document.getElementById('btnSubmit').textContent = '💾 Guardar Cambios';
+    document.getElementById('btnSubmit').className = 'btn btn-warning';
+    document.getElementById('btnCancelEdit').style.display = 'inline-block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function cancelarEdicion() {
+    document.getElementById('editId').value = '';
+    receptionForm.reset();
+    document.getElementById('formTitle').textContent = '1. Recepción de Paquete (Datos del Repartidor)';
+    document.getElementById('btnSubmit').textContent = '📥 Recibir Paquete';
+    document.getElementById('btnSubmit').className = 'btn btn-primary';
+    document.getElementById('btnCancelEdit').style.display = 'none';
+}
+
+// --- MODAL DE ENTREGA, HORA DE SALIDA Y FIRMA DIGITAL ---
+const canvas = document.getElementById('sigCanvas');
+const ctx = canvas.getContext('2d');
+let dibujando = false;
+let tieneFirma = false;
+
+function ajustarResolucionCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+    }
+    ctx.strokeStyle = '#111';
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+}
+
+function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+    };
+}
+
+function startDraw(e) {
+    dibujando = true;
+    tieneFirma = true;
+    const pos = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+}
+
+function moveDraw(e) {
+    if (!dibujando) return;
+    e.preventDefault();
+    const pos = getPos(e);
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+}
+
+function endDraw() {
+    dibujando = false;
+}
+
+canvas.addEventListener('mousedown', startDraw);
+canvas.addEventListener('mousemove', moveDraw);
+canvas.addEventListener('mouseup', endDraw);
+canvas.addEventListener('mouseleave', endDraw);
+canvas.addEventListener('touchstart', startDraw, { passive: false });
+canvas.addEventListener('touchmove', moveDraw, { passive: false });
+canvas.addEventListener('touchend', endDraw);
+
+function limpiarFirma() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    tieneFirma = false;
+}
+
+function abrirModalEntrega(id) {
+    const item = paquetes.find(p => p.id === id);
+    if (!item) return;
+
+    document.getElementById('deliverId').value = item.id;
+    document.getElementById('modalPackageInfo').innerHTML = `<strong>${item.paqueteria}</strong> para <strong>${item.depto}</strong> (Entregó: ${item.repartidor})`;
+    document.getElementById('quienRecibe').value = '';
+    document.getElementById('observacionesResidente').value = item.observaciones || '';
+    document.getElementById('deliveryModal').style.display = 'flex';
+
+    ajustarResolucionCanvas();
+    limpiarFirma();
+}
+
+function cerrarModal() {
+    document.getElementById('deliveryModal').style.display = 'none';
+}
+
+document.getElementById('deliveryForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    if (!tieneFirma) {
+        alert('⚠️ La firma del residente es obligatoria para registrar la salida del paquete.');
+        return;
+    }
+
+    const id = Number(document.getElementById('deliverId').value);
+    const idx = paquetes.findIndex(p => p.id === id);
+
+    if (idx !== -1) {
+        paquetes[idx].quienRecibe = document.getElementById('quienRecibe').value.trim();
+        paquetes[idx].horaSalida = obtenerSoloHora();
+        paquetes[idx].observaciones = document.getElementById('observacionesResidente').value.trim();
+        paquetes[idx].firma = canvas.toDataURL('image/png');
+        guardarTodo();
+        cerrarModal();
+        renderizarHojas(document.getElementById('searchInput').value);
+    }
+});
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+    renderizarHojas(e.target.value);
+});
+
+function nuevoTurno() {
+    const pendientes = paquetes.filter(p => !p.quienRecibe);
+    if (pendientes.length > 0) {
+        const lista = pendientes.map(p => `• ${p.paqueteria} - ${p.depto} (Repartidor: ${p.repartidor})`).join('\n');
+        alert(`⛔ NO SE PUEDE CERRAR EL TURNO\n\nQuedan ${pendientes.length} paquete(s) en caseta sin entregar al residente:\n\n${lista}\n\nEntrégalos antes de limpiar la bitácora.`);
+        return;
+    }
+
+    const CONTRASENA = "2026"; // <-- Cambia aquí tu contraseña o NIP
+    const clave = prompt("🔒 CIERRE DE TURNO PAQUETERÍA\nIngresa la contraseña para descargar el Excel y limpiar la bitácora:");
+
+    if (clave === null) return; // Si el usuario presiona Cancelar
+
+    if (clave !== CONTRASENA) {
+        alert("❌ Contraseña incorrecta. No se realizaron cambios en la bitácora.");
+        return;
+    }
+
+    // Descarga el archivo Excel (CSV) automáticamente antes de borrar
+    if (paquetes.length > 0) {
+        exportarCSV();
+    }
+
+    paquetes = [];
+    guardarTodo();
+    renderizarHojas();
+    alert("✅ Excel descargado y bitácora de paquetería lista para el nuevo turno.");
+}
+
+
+function exportarCSV() {
+    if (paquetes.length === 0) {
+        alert('No hay paquetes registrados para exportar.');
+        return;
+    }
+    const headers = ['Fecha y Hora Recepcion', 'Paqueteria', 'Depto / Torre', 'Nombre Entrega (Repartidor)', 'Quien Recibe (Residente)', 'Hora de Salida', 'Observaciones', 'Firmado'];
+    const rows = paquetes.map(p => [
+        `"${p.fechaRecepcion}"`,
+        `"${p.paqueteria}"`,
+        `"${p.depto}"`,
+        `"${p.repartidor}"`,
+        `"${p.quienRecibe || 'PENDIENTE EN CASETA'}"`,
+        `"${p.horaSalida || '-'}"`,
+        `"${p.observaciones || ''}"`,
+        `"${p.firma ? 'Sí' : 'No'}"`
+    ]);
+    const csv = "\uFEFF" + headers.join(",") + "\n" + rows.map(e => e.join(",")).join("\n");
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `Control_Paqueteria_ELEMSEGPRIV_${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+}
+
+renderizarHojas();
+
+  </script>
+</body>
+</html>

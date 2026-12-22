@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Control de Asistencia y Fatiga - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv contiene el control de asistencia y fatiga elemenxium seguridad privada." />  
+
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Control_asistencia">
+    <meta property="og:title" content="Control de Asistencia y Fatiga - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv contiene el control de asistencia y fatiga elemenxium seguridad privada.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Control_asistencia">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Elemsegpriv contiene el control de asistencia y fatiga elemenxium seguridad privada.">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Control_asistencia">
+    <meta name="twitter:title" content="Control de Asistencia y Fatiga - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv contiene el control de asistencia y fatiga elemenxium seguridad privada.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+<div class="container">
+  <!-- Encabezado -->
+  <header class="header-card">
+    <div class="brand">
+      <img src="https://elemsegpriv.com" alt="Logo DADIRUGES ELEMSEGPRIV" onerror="this.style.display='none'">
+      <div class="brand-info">
+        <h1>CONTROL DE ASISTENCIA Y FATIGA — ELEMSEGPRIV</h1>
+        <p>DADIRUGES S.A. DE C.V. &bull; Operaciones y Control de Fuerza &bull; CDMX</p>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box st-ok">✔ Presentes: <span id="cntPresentes">0</span></div>
+      <div class="stat-box st-warn">⏰ Retardos: <span id="cntRetardos">0</span></div>
+      <div class="stat-box st-danger">✖ Faltas: <span id="cntFaltas">0</span></div>
+      <div class="stat-box st-extra">⚡ Dobletes: <span id="cntDobletes">0</span></div>
+    </div>
+  </header>
+
+  <!-- Datos del Pase de Lista -->
+  <section class="card">
+    <div class="card-title">
+      <span>📋 Encabezado del Pase de Lista</span>
+      <a href="index.html" class="no-print" style="font-size:0.82rem; color:var(--primary); text-decoration:none; font-weight:700;">&larr; Volver al Panel</a>
+    </div>
+    <div class="grid-4">
+      <div class="field">
+        <label for="fechaFatiga">Fecha *</label>
+        <input type="date" id="fechaFatiga">
+      </div>
+      <div class="field">
+        <label for="turnoGeneral">Turno / Guardia</label>
+        <select id="turnoGeneral">
+          <option value="Diurno (07:00 - 19:00)">Diurno (07:00 - 19:00)</option>
+          <option value="Nocturno (19:00 - 07:00)">Nocturno (19:00 - 07:00)</option>
+          <option value="24x24 (08:00 - 08:00)">24×24 (08:00 - 08:00)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="zonaSector">Zona / Alcaldía (CDMX)</label>
+        <input type="text" id="zonaSector" placeholder="Ej. Zona Sur / Benito Juárez">
+      </div>
+      <div class="field">
+        <label for="supervisorFatiga">Supervisor Responsable *</label>
+        <input type="text" id="supervisorFatiga" placeholder="Nombre del supervisor">
+      </div>
+    </div>
+  </section>
+
+  <!-- Registro de Elemento -->
+  <section class="card no-print">
+    <div class="card-title">
+      <span>➕ Registrar Asistencia / Cobertura de Elemento</span>
+      <button type="button" class="btn-secondary btn-sm" onclick="importarDesdeExpedientes()">📥 Cargar elementos guardados</button>
+    </div>
+
+    <form id="formAsistencia">
+      <div class="grid-4">
+        <div class="field">
+          <label for="numEmp">No. Empleado</label>
+          <input type="text" id="numEmp" placeholder="EMP-0001">
+        </div>
+        <div class="field span-2">
+          <label for="nombreGuardia">Nombre Completo del Elemento *</label>
+          <input type="text" id="nombreGuardia" required placeholder="Apellido paterno, materno y nombre(s)">
+        </div>
+        <div class="field">
+          <label for="servicioGuardia">Servicio / Residencial *</label>
+          <input type="text" id="servicioGuardia" required placeholder="Nombre del residencial">
+        </div>
+
+        <div class="field">
+          <label for="estatusAsistencia">Estatus *</label>
+          <select id="estatusAsistencia" required>
+            <option value="Asistencia">✔ Asistencia Normal</option>
+            <option value="Retardo">⏰ Retardo</option>
+            <option value="Falta">✖ Falta Injustificada</option>
+            <option value="Doblete">⚡ Doblete / Turno Extra</option>
+            <option value="Descanso / Incapacidad">🛌 Descanso / Incapacidad</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="horaEntrada">Hora Entrada</label>
+          <input type="time" id="horaEntrada" value="07:00">
+        </div>
+
+        <div class="field">
+          <label for="horaSalida">Hora Salida</label>
+          <input type="time" id="horaSalida" value="19:00">
+        </div>
+
+        <div class="field">
+          <label for="notasAsistencia">Observaciones / Quién cubre</label>
+          <input type="text" id="notasAsistencia" placeholder="Ej. Cubre turno de EMP-0004 / Llega 15 min tarde">
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="btn-primary">✔ Agregar al Pase de Lista</button>
+        <button type="reset" class="btn-secondary">✕ Limpiar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Tabla de Fatiga -->
+  <section class="card">
+    <div class="card-title">
+      <span>📑 Estado de Fuerza y Fatiga del Día</span>
+      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-success btn-sm" onclick="exportarFatigaCSV()">📊 Exportar Excel (CSV)</button>
+        <button type="button" class="btn-primary btn-sm" onclick="window.print()">🖨 Imprimir Fatiga</button>
+        <button type="button" class="btn-danger btn-sm" onclick="limpiarLista()">🔒 Nueva Fecha</button>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:95px;">No. Emp</th>
+            <th>Elemento</th>
+            <th>Servicio / Residencial</th>
+            <th style="width:155px;">Estatus</th>
+            <th style="width:85px;">Entrada</th>
+            <th style="width:85px;">Salida</th>
+            <th>Observaciones / Cobertura</th>
+            <th class="no-print" style="width:70px; text-align:center;">Acción</th>
+          </tr>
+        </thead>
+        <tbody id="tablaFatiga">
+          <tr>
+            <td colspan="8" style="text-align:center; color:#64748b; padding:18px;">
+              Sin elementos registrados en el pase de lista de hoy.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Firma Supervisor -->
+  <section class="card">
+    <div class="sig-section">
+      <div>
+        <label>Firma de Validación del Supervisor Operativo</label>
+        <canvas id="canvasSupervisor" class="sig-pad"></canvas>
+        <div class="no-print" style="margin-top:5px;">
+          <button type="button" class="btn-secondary btn-sm" onclick="limpiarCanvas('canvasSupervisor')">Borrar firma</button>
+        </div>
+      </div>
+      <div style="padding-bottom:10px;">
+        <div class="sig-line">COORDINACIÓN OPERATIVA / RH</div>
+        <div style="text-align:center; font-size:0.78rem; color:#64748b; margin-top:3px;">
+          <strong>DADIRUGES S.A. DE C.V. &bull; ELEMSEGPRIV</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+  <style>
+    :root {
+      --primary: #0f2342;
+      --primary-light: #1e3a6d;
+      --gold: #c59b27;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-text: #15803d;
+      --warn-bg: #fef3c7;
+      --warn-text: #b45309;
+      --danger-bg: #fee2e2;
+      --danger-text: #b91c1c;
+      --extra-bg: #e0f2fe;
+      --extra-text: #0369a1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.45;
+      zoom:75%;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* Encabezado */
+    .header-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 18px 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--gold);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { height: 60px; width: auto; object-fit: contain; }
+    .brand-info h1 { font-size: 1.18rem; color: var(--primary); font-weight: 700; }
+    .brand-info p { font-size: 0.85rem; color: #64748b; }
+
+    /* Contadores */
+    .stats-grid {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .stat-box span { font-size: 1.05rem; margin-left: 4px; }
+    .st-ok { background: var(--ok-bg); color: var(--ok-text); border-color: #86efac; }
+    .st-warn { background: var(--warn-bg); color: var(--warn-text); border-color: #fde047; }
+    .st-danger { background: var(--danger-bg); color: var(--danger-text); border-color: #fca5a5; }
+    .st-extra { background: var(--extra-bg); color: var(--extra-text); border-color: #7dd3fc; }
+
+    /* Tarjetas */
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Grids y Campos */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.span-2 { grid-column: span 2; }
+
+    label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    /* Botones */
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+
+    button {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-success { background: #15803d; color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-secondary { background: #e2e8f0; color: #334155; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-sm { padding: 5px 9px; font-size: 0.78rem; }
+
+    /* Tabla */
+    .table-wrapper { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th {
+      background: var(--primary);
+      color: #fff;
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+    td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+    tr:nth-child(even) { background: #f8fafc; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .b-asistencia { background: var(--ok-bg); color: var(--ok-text); }
+    .b-retardo { background: var(--warn-bg); color: var(--warn-text); }
+    .b-falta { background: var(--danger-bg); color: var(--danger-text); }
+    .b-doblete { background: var(--extra-bg); color: var(--extra-text); }
+    .b-descanso { background: #e2e8f0; color: #475569; }
+
+    /* Firma Supervisor */
+    .sig-section {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: end;
+    }
+
+    canvas.sig-pad {
+      width: 100%;
+      height: 105px;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 6px;
+      background: #fff;
+      touch-action: none;
+      cursor: crosshair;
+      margin-top: 6px;
+    }
+
+    .sig-line {
+      border-top: 1px solid #334155;
+      padding-top: 6px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--primary);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .card, .header-card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+      th, .badge, .stat-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    @media (max-width: 768px) {
+      .grid-4, .grid-3, .sig-section { grid-template-columns: 1fr; }
+      .field.span-2 { grid-column: 1; }
+    }
+  </style>
+<script>
+  const STORAGE_KEY = 'elemsegpriv_fatiga_asistencia_v1';
+  let lista = [];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const hoy = new Date().toISOString().split('T')[0];
+    document.getElementById('fechaFatiga').value = hoy;
+
+    cargarDatos();
+    inicializarCanvas('canvasSupervisor');
+
+    ['fechaFatiga', 'turnoGeneral', 'zonaSector', 'supervisorFatiga'].forEach(id => {
+      document.getElementById(id).addEventListener('input', guardarDatos);
+    });
+
+    document.getElementById('formAsistencia').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const item = {
+        id: Date.now(),
+        numEmp: document.getElementById('numEmp').value.trim(),
+        nombre: document.getElementById('nombreGuardia').value.trim(),
+        servicio: document.getElementById('servicioGuardia').value.trim(),
+        estatus: document.getElementById('estatusAsistencia').value,
+        entrada: document.getElementById('horaEntrada').value,
+        salida: document.getElementById('horaSalida').value,
+        notas: document.getElementById('notasAsistencia').value.trim()
+      };
+      lista.push(item);
+      guardarDatos();
+      renderizarTabla();
+      e.target.reset();
+    });
+  });
+
+  function importarDesdeExpedientes() {
+    const raw = localStorage.getItem('elemsegpriv_expedientes_v1');
+    if (!raw) {
+      alert('No se encontraron expedientes guardados en el módulo Hoja de Vida.');
+      return;
+    }
+    try {
+      const exps = JSON.parse(raw) || [];
+      if (!exps.length) return alert('La lista de expedientes está vacía.');
+      if (!confirm(`Se encontraron ${exps.length} elemento(s) en expedientes. ¿Deseas agregarlos al pase de lista como "Asistencia"?`)) return;
+
+      exps.forEach(e => {
+        lista.push({
+          id: Date.now() + Math.random(),
+          numEmp: e.numEmpleado || '',
+          nombre: e.nombreCompleto || '',
+          servicio: e.servicioAsignado || 'Por asignar',
+          estatus: 'Asistencia',
+          entrada: '07:00',
+          salida: '19:00',
+          notas: ''
+        });
+      });
+      guardarDatos();
+      renderizarTabla();
+    } catch (err) {
+      alert('Error al leer expedientes.');
+    }
+  }
+
+  function eliminarFila(id) {
+    lista = lista.filter(x => x.id !== id);
+    guardarDatos();
+    renderizarTabla();
+  }
+
+  function renderizarTabla() {
+    const tbody = document.getElementById('tablaFatiga');
+    tbody.innerHTML = '';
+
+    if (!lista.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#64748b; padding:18px;">Sin elementos registrados en el pase de lista de hoy.</td></tr>';
+    } else {
+      lista.forEach(item => {
+        let badgeClass = 'b-asistencia';
+        if (item.estatus === 'Retardo') badgeClass = 'b-retardo';
+        else if (item.estatus === 'Falta') badgeClass = 'b-falta';
+        else if (item.estatus.includes('Doblete')) badgeClass = 'b-doblete';
+        else if (item.estatus.includes('Descanso')) badgeClass = 'b-descanso';
+
+        const sinHorario = item.estatus === 'Falta' || item.estatus.includes('Descanso');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${esc(item.numEmp)}</strong></td>
+          <td>${esc(item.nombre)}</td>
+          <td>${esc(item.servicio)}</td>
+          <td><span class="badge ${badgeClass}">${esc(item.estatus)}</span></td>
+          <td>${sinHorario ? '—' : item.entrada}</td>
+          <td>${sinHorario ? '—' : item.salida}</td>
+          <td>${esc(item.notas)}</td>
+          <td class="no-print" style="text-align:center;">
+            <button type="button" class="btn-danger btn-sm" onclick="eliminarFila(${item.id})" title="Quitar">✕</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('cntPresentes').textContent = lista.filter(x => x.estatus === 'Asistencia' || x.estatus === 'Retardo').length;
+    document.getElementById('cntRetardos').textContent = lista.filter(x => x.estatus === 'Retardo').length;
+    document.getElementById('cntFaltas').textContent = lista.filter(x => x.estatus === 'Falta').length;
+    document.getElementById('cntDobletes').textContent = lista.filter(x => x.estatus.includes('Doblete')).length;
+  }
+
+  function exportarFatigaCSV() {
+    if (!lista.length) return alert('No hay registros para exportar.');
+    const fecha = document.getElementById('fechaFatiga').value;
+    const turno = document.getElementById('turnoGeneral').value;
+    const sup = document.getElementById('supervisorFatiga').value;
+
+    let csv = '\uFEFFCONTROL DE ASISTENCIA Y FATIGA - DADIRUGES S.A. DE C.V. / ELEMSEGPRIV\n';
+    csv += `Fecha:,"${fecha}",Turno:,"${turno}",Supervisor:,"${sup}"\n\n`;
+    csv += 'No. Empleado,Nombre Completo,Servicio / Residencial,Estatus,Entrada,Salida,Observaciones\n';
+    lista.forEach(x => {
+      csv += `"${x.numEmp}","${x.nombre}","${x.servicio}","${x.estatus}","${x.entrada}","${x.salida}","${x.notas}"\n`;
+    });
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Fatiga_Asistencia_${fecha || 'dia'}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function limpiarLista() {
+    if (!confirm('¿Limpiar el pase de lista para iniciar una nueva fecha?')) return;
+    lista = [];
+    localStorage.removeItem(STORAGE_KEY);
+    limpiarCanvas('canvasSupervisor');
+    renderizarTabla();
+  }
+
+  function guardarDatos() {
+    const data = {
+      fechaFatiga: document.getElementById('fechaFatiga').value,
+      turnoGeneral: document.getElementById('turnoGeneral').value,
+      zonaSector: document.getElementById('zonaSector').value,
+      supervisorFatiga: document.getElementById('supervisorFatiga').value,
+      lista
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  function cargarDatos() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    try {
+      const d = JSON.parse(raw);
+      if (d.fechaFatiga) document.getElementById('fechaFatiga').value = d.fechaFatiga;
+      if (d.turnoGeneral) document.getElementById('turnoGeneral').value = d.turnoGeneral;
+      document.getElementById('zonaSector').value = d.zonaSector || '';
+      document.getElementById('supervisorFatiga').value = d.supervisorFatiga || '';
+      lista = Array.isArray(d.lista) ? d.lista : [];
+      renderizarTabla();
+    } catch (e) {}
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>'"]/g, t => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[t]));
+  }
+
+  function inicializarCanvas(id) {
+    const c = document.getElementById(id);
+    const ctx = c.getContext('2d');
+    let pintando = false;
+
+    const ajustar = () => {
+      const r = c.getBoundingClientRect();
+      c.width = r.width || 420;
+      c.height = r.height || 105;
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#0f2342';
+    };
+    ajustar();
+
+    const pos = (e) => {
+      const r = c.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: cx - r.left, y: cy - r.top };
+    };
+
+    const start = (e) => { pintando = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+    const move = (e) => { if (!pintando) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
+    const stop = () => { pintando = false; };
+
+    c.addEventListener('mousedown', start);
+    c.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', stop);
+    c.addEventListener('touchstart', start, { passive: false });
+    c.addEventListener('touchmove', move, { passive: false });
+    c.addEventListener('touchend', stop);
+  }
+
+  function limpiarCanvas(id) {
+    const c = document.getElementById(id);
+    c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Control de Llaves y Objetos Olvidados - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv registra la bitácora control de llaves y objetos olvidados." />  
+
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Control_llaves">
+    <meta property="og:title" content="Control de Llaves y Objetos Olvidados - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv registra la bitácora control de llaves y objetos olvidados.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Control_llaves">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Control de Llaves y Objetos Olvidados - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Control_llaves">
+    <meta name="twitter:title" content="Control de Llaves y Objetos Olvidados - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv registra la bitácora control de llaves y objetos olvidados.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+<div class="container">
+  <!-- Encabezado -->
+  <header class="header-card">
+    <div class="brand">
+      <img src="https://elemsegpriv.com" alt="Logo DADIRUGES ELEMSEGPRIV" onerror="this.style.display='none'">
+      <div class="brand-info">
+        <h1>CONTROL DE LLAVES Y OBJETOS OLVIDADOS — ELEMSEGPRIV</h1>
+        <p>DADIRUGES S.A. DE C.V. &bull;Elemenxium Seguridad Privada &bull; Ciudad de México</p>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">🔑 Llaves prestadas: <span id="statLlavesFuera">0</span></div>
+      <div class="stat-pill">🎒 Objetos en resguardo: <span id="statObjetosResguardo">0</span></div>
+    </div>
+  </header>
+
+  <!-- Datos del Servicio -->
+  <section class="card">
+    <div class="grid-3">
+      <div class="field">
+        <label for="residencial">Residencial / Condominio</label>
+        <input type="text" id="residencial" placeholder="Nombre del residencial">
+      </div>
+      <div class="field">
+        <label for="guardiaTurno">Guardia en Turno *</label>
+        <input type="text" id="guardiaTurno" placeholder="Nombre del elemento responsable">
+      </div>
+      <div class="field">
+        <label for="turnoActual">Turno</label>
+        <select id="turnoActual">
+          <option value="12x12 Diurno">12×12 Diurno</option>
+          <option value="12x12 Nocturno">12×12 Nocturno</option>
+          <option value="24x24">24×24</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navegación por Pestañas -->
+  <div class="tabs no-print">
+    <button type="button" class="tab-btn active" onclick="cambiarTab('tabLlaves', this)">🔑 Control de Llaves y Accesos</button>
+    <button type="button" class="tab-btn" onclick="cambiarTab('tabObjetos', this)">🎒 Objetos Olvidados / Resguardo</button>
+  </div>
+
+  <!-- ================= SECCIÓN 1: CONTROL DE LLAVES ================= -->
+  <div id="tabLlaves" class="tab-content active">
+    <section class="card no-print">
+      <div class="card-title">
+        <span>🔑 + Registrar Préstamo de Llave / Control / Tarjeta</span>
+      </div>
+      <form id="formLlave">
+        <div class="grid-3">
+          <div class="field">
+            <label for="tipoLlave">Tipo de Acceso / Llave *</label>
+            <select id="tipoLlave" required>
+              <option value="Llave Maestra / Cuarto Máquinas">Llave Maestra / Cuarto Máquinas</option>
+              <option value="Llave Área Común / Salón">Llave Área Común / Salón</option>
+              <option value="Llave Departamento / Casa">Llave Departamento / Casa</option>
+              <option value="Control Vehicular / Portón">Control Vehicular / Portón</option>
+              <option value="Tarjeta / Tag Peatonal">Tarjeta / Tag Peatonal</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="identificadorLlave">Identificador / No. de Llave o Zona *</label>
+            <input type="text" id="identificadorLlave" placeholder="Ej. Llave Maestra #01, Control Portón B" required>
+          </div>
+
+          <div class="field">
+            <label for="personaRetira">Nombre de Quien Retira *</label>
+            <input type="text" id="personaRetira" placeholder="Nombre completo" required>
+          </div>
+
+          <div class="field">
+            <label for="deptoArea">Depto. / Empresa / Área *</label>
+            <input type="text" id="deptoArea" placeholder="Ej. Torre A-204, Mantenimiento CFE" required>
+          </div>
+
+          <div class="field">
+            <label for="autorizaLlave">Quién Autoriza *</label>
+            <input type="text" id="autorizaLlave" placeholder="Ej. Administración, Residente, Supervisor" required>
+          </div>
+
+          <div class="field">
+            <label for="obsLlave">Observaciones (Opcional)</label>
+            <input type="text" id="obsLlave" placeholder="Ej. Deja identificación oficial en caseta">
+          </div>
+        </div>
+
+        <div class="sig-wrapper">
+          <label>Firma de Quien Recibe la Llave (Obligatoria) *</label>
+          <canvas id="canvasFirmaRetiro" class="sig-pad"></canvas>
+          <button type="button" class="btn-secondary btn-sm" onclick="limpiarCanvas('canvasFirmaRetiro')">Borrar firma</button>
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" class="btn-primary">✔ Registrar Préstamo</button>
+          <button type="reset" class="btn-secondary" onclick="limpiarCanvas('canvasFirmaRetiro')">✕ Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>📋 Bitácora de Préstamo y Devolución de Llaves</span>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-success btn-sm" onclick="exportarLlavesCSV()">📊 Exportar Excel (CSV)</button>
+          <button type="button" class="btn-primary btn-sm" onclick="window.print()">🖨 Imprimir</button>
+          <button type="button" class="btn-danger btn-sm" onclick="reiniciarBitacora('llaves')">🔒 Nuevo Turno</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Salida</th>
+              <th>Llave / Control</th>
+              <th>Retira / Depto.</th>
+              <th>Autoriza</th>
+              <th>Firma Retiro</th>
+              <th>Estatus</th>
+              <th>Devolución / Firma</th>
+              <th class="no-print">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tablaLlaves">
+            <tr>
+              <td colspan="8" style="text-align:center; color:#64748b; padding:18px;">
+                Sin préstamos de llaves registrados.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= SECCIÓN 2: OBJETOS OLVIDADOS ================= -->
+  <div id="tabObjetos" class="tab-content">
+    <section class="card no-print">
+      <div class="card-title">
+        <span>🎒 + Registrar Objeto Encontrado / Olvidado en Resguardo</span>
+      </div>
+      <form id="formObjeto">
+        <div class="grid-2">
+          <div class="field">
+            <label for="descObjeto">Descripción del Objeto *</label>
+            <input type="text" id="descObjeto" placeholder="Ej. Mochila negra, cartera café, teléfono celular..." required>
+          </div>
+          <div class="field">
+            <label for="lugarHallazgo">Lugar donde se encontró *</label>
+            <input type="text" id="lugarHallazgo" placeholder="Ej. Lobby Torre B, Gimnasio, Estacionamiento" required>
+          </div>
+          <div class="field">
+            <label for="quienEncuentra">Encontrado por *</label>
+            <input type="text" id="quienEncuentra" placeholder="Nombre del guardia o residente" required>
+          </div>
+          <div class="field">
+            <label for="obsObjeto">Detalles / Contenido / Estado</label>
+            <input type="text" id="obsObjeto" placeholder="Ej. Se resguarda en locker de caseta sin novedad">
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" class="btn-primary">✔ Ingresar a Resguardo</button>
+          <button type="reset" class="btn-secondary">✕ Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>📦 Inventario de Objetos Olvidados</span>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-success btn-sm" onclick="exportarObjetosCSV()">📊 Exportar Excel (CSV)</button>
+          <button type="button" class="btn-primary btn-sm" onclick="window.print()">🖨 Imprimir</button>
+          <button type="button" class="btn-danger btn-sm" onclick="reiniciarBitacora('objetos')">🔒 Limpiar Lista</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha / Hora</th>
+              <th>Objeto</th>
+              <th>Lugar Hallazgo</th>
+              <th>Encontrado por</th>
+              <th>Estatus</th>
+              <th>Entrega al Propietario</th>
+              <th class="no-print">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tablaObjetos">
+            <tr>
+              <td colspan="7" style="text-align:center; color:#64748b; padding:18px;">
+                Sin objetos olvidados registrados.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= MODAL DE DEVOLUCIÓN / ENTREGA ================= -->
+<div class="modal-backdrop" id="modalCierre">
+  <div class="modal-box">
+    <h3 id="modalTitulo">Registrar Devolución</h3>
+    <form id="formModal">
+      <input type="hidden" id="modalTipo">
+      <input type="hidden" id="modalId">
+
+      <div class="field" style="margin-bottom:12px;">
+        <label id="modalLabelPersona" for="modalPersona">Nombre de quien devuelve / recibe *</label>
+        <input type="text" id="modalPersona" placeholder="Nombre completo" required>
+      </div>
+
+      <div class="field" style="margin-bottom:12px;">
+        <label for="modalNotas">Observaciones de entrega</label>
+        <input type="text" id="modalNotas" placeholder="Ej. Entregada en buen estado / Identificación verificada">
+      </div>
+
+      <div class="field">
+        <label>Firma de Conformidad *</label>
+        <canvas id="canvasFirmaModal" class="sig-pad"></canvas>
+        <div>
+          <button type="button" class="btn-secondary btn-sm" onclick="limpiarCanvas('canvasFirmaModal')">Borrar firma</button>
+        </div>
+      </div>
+
+      <div class="btn-group" style="justify-content: flex-end; margin-top: 16px;">
+        <button type="button" class="btn-secondary" onclick="cerrarModal()">Cancelar</button>
+        <button type="submit" class="btn-success">✔ Confirmar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+  <style>
+    :root {
+      --primary: #0f2342;
+      --primary-light: #1e3a6d;
+      --gold: #c59b27;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+      --warn-bg: #fef3c7;
+      --warn-text: #b45309;
+      --ok-bg: #dcfce7;
+      --ok-text: #15803d;
+      --info-bg: #e0f2fe;
+      --info-text: #0369a1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.45;
+      zoom:75%;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Encabezado */
+    .header-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 18px 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--gold);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      height: 60px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-info h1 {
+      font-size: 1.18rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .brand-info p {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .stat-pill span {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    /* Pestañas */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 11px 20px;
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 35, 66, 0.25);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Tarjetas y Formularios */
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    /* Canvas Firma */
+    .sig-wrapper {
+      margin-top: 12px;
+    }
+
+    canvas.sig-pad {
+      width: 100%;
+      max-width: 460px;
+      height: 115px;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 6px;
+      background: #ffffff;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+      margin: 6px 0;
+    }
+
+    /* Botones */
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    button {
+      padding: 9px 15px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-secondary { background: #e2e8f0; color: #334155; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-success { background: #15803d; color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    /* Tabla */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      text-align: left;
+      padding: 10px 10px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    tr:nth-child(even) { background: #f8fafc; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-prestada { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-devuelta { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-resguardo { background: var(--info-bg); color: var(--info-text); }
+
+    .sig-thumb {
+      max-height: 36px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      border-radius: 3px;
+    }
+
+    /* Modal de Devolución / Entrega */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 10px;
+      max-width: 500px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-box h3 {
+      color: var(--primary);
+      margin-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print, .tabs { display: none !important; }
+      .tab-content { display: block !important; }
+      .card, .header-card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+      th, .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    @media (max-width: 768px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+<script>
+  const STORAGE_KEY = 'elemsegpriv_llaves_objetos_v1';
+  let estado = {
+    residencial: '',
+    guardiaTurno: '',
+    turnoActual: '12x12 Diurno',
+    llaves: [],
+    objetos: []
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    cargarEstado();
+    inicializarCanvas('canvasFirmaRetiro');
+    inicializarCanvas('canvasFirmaModal');
+
+    ['residencial', 'guardiaTurno', 'turnoActual'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        estado[id] = document.getElementById(id).value;
+        guardarEstado();
+      });
+    });
+
+    // Registrar Préstamo de Llave
+    document.getElementById('formLlave').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (canvasVacio('canvasFirmaRetiro')) {
+        alert('Por favor solicite la firma de quien recibe la llave.');
+        return;
+      }
+
+      const registro = {
+        id: Date.now(),
+        fechaSalida: obtenerFechaHora(),
+        tipo: document.getElementById('tipoLlave').value,
+        identificador: document.getElementById('identificadorLlave').value.trim(),
+        retira: document.getElementById('personaRetira').value.trim(),
+        depto: document.getElementById('deptoArea').value.trim(),
+        autoriza: document.getElementById('autorizaLlave').value.trim(),
+        obs: document.getElementById('obsLlave').value.trim(),
+        guardiaEntrega: document.getElementById('guardiaTurno').value.trim() || 'Guardia en turno',
+        firmaRetiro: document.getElementById('canvasFirmaRetiro').toDataURL('image/png'),
+        devuelta: false,
+        fechaDevolucion: '',
+        quienDevuelve: '',
+        notasDevolucion: '',
+        firmaDevolucion: ''
+      };
+
+      estado.llaves.unshift(registro);
+      guardarEstado();
+      renderizarTodo();
+      e.target.reset();
+      limpiarCanvas('canvasFirmaRetiro');
+    });
+
+    // Registrar Objeto Olvidado
+    document.getElementById('formObjeto').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const obj = {
+        id: Date.now(),
+        fechaHallazgo: obtenerFechaHora(),
+        descripcion: document.getElementById('descObjeto').value.trim(),
+        lugar: document.getElementById('lugarHallazgo').value.trim(),
+        encontradoPor: document.getElementById('quienEncuentra').value.trim(),
+        obs: document.getElementById('obsObjeto').value.trim(),
+        entregado: false,
+        fechaEntrega: '',
+        propietario: '',
+        notasEntrega: '',
+        firmaEntrega: ''
+      };
+
+      estado.objetos.unshift(obj);
+      guardarEstado();
+      renderizarTodo();
+      e.target.reset();
+    });
+
+    // Confirmar Modal (Devolución de llave o Entrega de objeto)
+    document.getElementById('formModal').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (canvasVacio('canvasFirmaModal')) {
+        alert('La firma es obligatoria para completar el registro.');
+        return;
+      }
+
+      const tipo = document.getElementById('modalTipo').value;
+      const id = Number(document.getElementById('modalId').value);
+      const persona = document.getElementById('modalPersona').value.trim();
+      const notas = document.getElementById('modalNotas').value.trim();
+      const firma = document.getElementById('canvasFirmaModal').toDataURL('image/png');
+      const ahora = obtenerFechaHora();
+
+      if (tipo === 'llave') {
+        const item = estado.llaves.find(x => x.id === id);
+        if (item) {
+          item.devuelta = true;
+          item.fechaDevolucion = ahora;
+          item.quienDevuelve = persona;
+          item.notasDevolucion = notas;
+          item.firmaDevolucion = firma;
+        }
+      } else {
+        const item = estado.objetos.find(x => x.id === id);
+        if (item) {
+          item.entregado = true;
+          item.fechaEntrega = ahora;
+          item.propietario = persona;
+          item.notasEntrega = notas;
+          item.firmaEntrega = firma;
+        }
+      }
+
+      guardarEstado();
+      renderizarTodo();
+      cerrarModal();
+    });
+  });
+
+  function cambiarTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function abrirModal(tipo, id) {
+    document.getElementById('modalTipo').value = tipo;
+    document.getElementById('modalId').value = id;
+    document.getElementById('modalPersona').value = '';
+    document.getElementById('modalNotas').value = '';
+    document.getElementById('modalTitulo').textContent = tipo === 'llave'
+      ? '🔑 Registrar Devolución de Llave / Control'
+      : '🎒 Entregar Objeto al Propietario';
+    document.getElementById('modalLabelPersona').textContent = tipo === 'llave'
+      ? 'Nombre de quien devuelve la llave *'
+      : 'Nombre del propietario que recibe *';
+
+    document.getElementById('modalCierre').classList.add('open');
+    setTimeout(() => {
+      ajustarCanvas('canvasFirmaModal');
+      limpiarCanvas('canvasFirmaModal');
+    }, 50);
+  }
+
+  function cerrarModal() {
+    document.getElementById('modalCierre').classList.remove('open');
+  }
+
+  function renderizarTodo() {
+    // Tabla Llaves
+    const tbodyLlaves = document.getElementById('tablaLlaves');
+    tbodyLlaves.innerHTML = '';
+
+    if (estado.llaves.length === 0) {
+      tbodyLlaves.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#64748b; padding:18px;">Sin préstamos de llaves registrados.</td></tr>';
+    } else {
+      estado.llaves.forEach(l => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${l.fechaSalida}</td>
+          <td><strong>${esc(l.identificador)}</strong><br><small style="color:#64748b">${esc(l.tipo)}</small></td>
+          <td>${esc(l.retira)}<br><small style="color:#64748b">${esc(l.depto)}</small></td>
+          <td>${esc(l.autoriza)}</td>
+          <td><img src="${l.firmaRetiro}" class="sig-thumb" alt="Firma retiro"></td>
+          <td>${l.devuelta
+            ? '<span class="badge badge-devuelta">✔ Devuelta</span>'
+            : '<span class="badge badge-prestada">⏳ Prestada</span>'}</td>
+          <td>${l.devuelta
+            ? `<small>${l.fechaDevolucion}<br>Por: ${esc(l.quienDevuelve)}</small><br><img src="${l.firmaDevolucion}" class="sig-thumb" alt="Firma devolución">`
+            : '<small style="color:#94a3b8">Pendiente de entrega</small>'}</td>
+          <td class="no-print">${!l.devuelta
+            ? `<button type="button" class="btn-success btn-sm" onclick="abrirModal('llave', ${l.id})">Devolver</button>`
+            : '—'}</td>
+        `;
+        tbodyLlaves.appendChild(tr);
+      });
+    }
+
+    // Tabla Objetos
+    const tbodyObjetos = document.getElementById('tablaObjetos');
+    tbodyObjetos.innerHTML = '';
+
+    if (estado.objetos.length === 0) {
+      tbodyObjetos.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:18px;">Sin objetos olvidados registrados.</td></tr>';
+    } else {
+      estado.objetos.forEach(o => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${o.fechaHallazgo}</td>
+          <td><strong>${esc(o.descripcion)}</strong><br><small style="color:#64748b">${esc(o.obs)}</small></td>
+          <td>${esc(o.lugar)}</td>
+          <td>${esc(o.encontradoPor)}</td>
+          <td>${o.entregado
+            ? '<span class="badge badge-devuelta">✔ Entregado</span>'
+            : '<span class="badge badge-resguardo">📦 En Resguardo</span>'}</td>
+          <td>${o.entregado
+            ? `<small>${o.fechaEntrega}<br>Recibió: ${esc(o.propietario)}</small><br><img src="${o.firmaEntrega}" class="sig-thumb" alt="Firma propietario">`
+            : '<small style="color:#94a3b8">En caseta</small>'}</td>
+          <td class="no-print">${!o.entregado
+            ? `<button type="button" class="btn-success btn-sm" onclick="abrirModal('objeto', ${o.id})">Entregar</button>`
+            : '—'}</td>
+        `;
+        tbodyObjetos.appendChild(tr);
+      });
+    }
+
+    // Contadores superiores
+    document.getElementById('statLlavesFuera').textContent = estado.llaves.filter(l => !l.devuelta).length;
+    document.getElementById('statObjetosResguardo').textContent = estado.objetos.filter(o => !o.entregado).length;
+  }
+
+  function exportarLlavesCSV() {
+    if (!estado.llaves.length) return alert('No hay registros de llaves para exportar.');
+    let csv = '\uFEFFFecha Salida,Tipo,Llave/Control,Retira,Depto/Área,Autoriza,Estatus,Fecha Devolución,Quien Devuelve,Notas\n';
+    estado.llaves.forEach(l => {
+      csv += `"${l.fechaSalida}","${l.tipo}","${l.identificador}","${l.retira}","${l.depto}","${l.autoriza}","${l.devuelta ? 'Devuelta' : 'Prestada'}","${l.fechaDevolucion}","${l.quienDevuelve}","${l.notasDevolucion}"\n`;
+    });
+    descargarCSV(csv, 'Control_Llaves_ELEMSEGPRIV.csv');
+  }
+
+  function exportarObjetosCSV() {
+    if (!estado.objetos.length) return alert('No hay registros de objetos para exportar.');
+    let csv = '\uFEFFFecha Hallazgo,Descripción,Lugar,Encontrado Por,Observaciones,Estatus,Fecha Entrega,Propietario\n';
+    estado.objetos.forEach(o => {
+      csv += `"${o.fechaHallazgo}","${o.descripcion}","${o.lugar}","${o.encontradoPor}","${o.obs}","${o.entregado ? 'Entregado' : 'En Resguardo'}","${o.fechaEntrega}","${o.propietario}"\n`;
+    });
+    descargarCSV(csv, 'Objetos_Olvidados_ELEMSEGPRIV.csv');
+  }
+
+  function descargarCSV(contenido, nombreArchivo) {
+    const blob = new Blob([contenido], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nombreArchivo;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function reiniciarBitacora(tipo) {
+    if (!confirm('¿Confirmas limpiar este historial? Asegúrate de haber exportado o impreso antes.')) return;
+    if (tipo === 'llaves') estado.llaves = [];
+    if (tipo === 'objetos') estado.objetos = [];
+    guardarEstado();
+    renderizarTodo();
+  }
+
+  function guardarEstado() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+  }
+
+  function cargarEstado() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try {
+        estado = Object.assign(estado, JSON.parse(raw));
+      } catch (e) {}
+    }
+    document.getElementById('residencial').value = estado.residencial || '';
+    document.getElementById('guardiaTurno').value = estado.guardiaTurno || '';
+    document.getElementById('turnoActual').value = estado.turnoActual || '12x12 Diurno';
+    renderizarTodo();
+  }
+
+  function obtenerFechaHora() {
+    const d = new Date();
+    const fecha = d.toLocaleDateString('es-MX', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    const hora = d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+    return `${fecha} ${hora}`;
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>'"]/g, t => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[t]));
+  }
+
+  // Utilidades Canvas Firma
+  function ajustarCanvas(id) {
+    const c = document.getElementById(id);
+    const rect = c.getBoundingClientRect();
+    c.width = rect.width || 420;
+    c.height = rect.height || 115;
+    const ctx = c.getContext('2d');
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#0f2342';
+  }
+
+  function inicializarCanvas(id) {
+    const c = document.getElementById(id);
+    const ctx = c.getContext('2d');
+    let pintando = false;
+    ajustarCanvas(id);
+    window.addEventListener('resize', () => ajustarCanvas(id));
+
+    const pos = (e) => {
+      const r = c.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: cx - r.left, y: cy - r.top };
+    };
+
+    const start = (e) => { pintando = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+    const move = (e) => { if (!pintando) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
+    const stop = () => { pintando = false; };
+
+    c.addEventListener('mousedown', start);
+    c.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', stop);
+    c.addEventListener('touchstart', start, { passive: false });
+    c.addEventListener('touchmove', move, { passive: false });
+    c.addEventListener('touchend', stop);
+  }
+
+  function limpiarCanvas(id) {
+    const c = document.getElementById(id);
+    c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  }
+
+  function canvasVacio(id) {
+    const c = document.getElementById(id);
+    const data = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    return !data.some(channel => channel !== 0);
+  }
+</script>
+</body>
+</html>

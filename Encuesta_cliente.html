@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Encuesta de Satisfacción y Supervisión al Cliente - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv contiene la encuesta de satisfacción y supervisión al cliente en elemenxium seguridad privada." />  
+
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+<!--libreria de grafica-->
+  <script src="https://jsdelivr.net"></script>
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Encuesta_cliente">
+    <meta property="og:title" content="Encuesta de Satisfacción y Supervisión al Cliente - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv contiene la encuesta de satisfacción y supervisión al cliente en elemenxium seguridad privada.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Encuesta_cliente">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Hoja de Vida / Expediente del Elemento - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Encuesta_cliente">
+    <meta name="twitter:title" content="Encuesta de Satisfacción y Supervisión al Cliente - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv contiene la encuesta de satisfacción y supervisión al cliente en elemenxium seguridad privada.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+<div class="container">
+  <!-- Barra de Herramientas -->
+  <div class="toolbar no-print">
+    <div class="btn-group">
+      <a href="index.html" style="text-decoration:none;"><button type="button" class="btn-secondary">&larr; Panel</button></a>
+      <button type="button" class="btn-success" onclick="guardarEncuesta()">💾 Guardar Evaluación</button>
+      <button type="button" class="btn-primary" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+      <button type="button" class="btn-secondary" onclick="nuevaEncuesta()">➕ Nueva Encuesta</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn-secondary" onclick="exportarEncuestasCSV()">📊 Exportar Resultados CSV</button>
+    </div>
+  </div>
+
+  <!-- Documento Principal -->
+  <main class="doc-page">
+    <header class="doc-header">
+      <div class="brand">
+        <img src="https://elemsegpriv.com" alt="Logo DADIRUGES ELEMSEGPRIV" onerror="this.style.display='none'">
+        <div class="brand-info">
+          <h1>ENCUESTA DE SATISFACCIÓN Y SUPERVISIÓN AL CLIENTE</h1>
+          <p>DADIRUGES S.A. DE C.V. &bull; ELEMSEGPRIV &bull; Control de Calidad Operativa</p>
+        </div>
+      </div>
+
+      <div class="score-card">
+        <span>Calificación General</span>
+        <strong id="promedioDisplay">5.0 / 5.0</strong>
+        <div class="score-badge" id="nivelDisplay">Excelente (100%)</div>
+      </div>
+    </header>
+
+    <!-- 1. DATOS DEL CLIENTE -->
+    <div class="section-banner">1. Datos del Residencial / Cliente Evaluador</div>
+    <div class="grid-3">
+      <div class="field span-2">
+        <label for="residencial">Nombre del Residencial / Condominio / Empresa *</label>
+        <input type="text" id="residencial" placeholder="Nombre del servicio evaluado">
+      </div>
+      <div class="field">
+        <label for="fechaEval">Fecha de Supervisión *</label>
+        <input type="date" id="fechaEval">
+      </div>
+
+      <div class="field">
+        <label for="nombreEvaluador">Nombre del Administrador / Comité *</label>
+        <input type="text" id="nombreEvaluador" placeholder="Nombre completo">
+      </div>
+      <div class="field">
+        <label for="cargoEvaluador">Cargo</label>
+        <select id="cargoEvaluador">
+          <option value="Administrador(a) del Condominio">Administrador(a) del Condominio</option>
+          <option value="Presidente / Comité de Vigilancia">Presidente / Comité de Vigilancia</option>
+          <option value="Gerente / Encargado de Operaciones">Gerente / Encargado de Operaciones</option>
+          <option value="Residente / Condómino">Residente / Condómino</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="supervisorVisita">Supervisor DADIRUGES que Realiza Visita</label>
+        <input type="text" id="supervisorVisita" placeholder="Nombre del supervisor">
+      </div>
+    </div>
+
+    <!-- 2. MATRIZ DE EVALUACIÓN -->
+    <div class="section-banner">2. Evaluación del Desempeño Operativo (1 = Deficiente | 3 = Regular | 5 = Excelente)</div>
+    <table class="eval-table">
+      <thead>
+        <tr>
+          <th>Aspecto Evaluado</th>
+          <th style="width: 220px; text-align: right;">Calificación (1 a 5)</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpoEvaluacion"></tbody>
+    </table>
+
+    <div class="field" style="margin-top: 12px;">
+      <label>¿Recomendaría los servicios de DADIRUGES S.A. DE C.V. &bull; ELEMSEGPRIV?</label>
+      <div class="recommend-bar">
+        <label class="rec-opt">
+          <input type="radio" name="recomendacion" value="Sí, totalmente" checked>
+          <span class="rec-box">✔ Sí, totalmente</span>
+        </label>
+        <label class="rec-opt">
+          <input type="radio" name="recomendacion" value="Con áreas de mejora">
+          <span class="rec-box">⚠ Con áreas de mejora</span>
+        </label>
+        <label class="rec-opt">
+          <input type="radio" name="recomendacion" value="No">
+          <span class="rec-box">✖ No</span>
+        </label>
+      </div>
+    </div>
+<!--grafica-->
+ <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:16px; margin-top:16px; margin-bottom:18px; text-align:center; break-inside:avoid;">
+  <h4 style="margin:0 0 4px 0; font-size:15px; color:#0f2342;">Diagnóstico Visual del Desempeño Operativo</h4>
+  <p style="margin:0 0 10px 0; font-size:12px; color:#64748b;">Perfil de cumplimiento por área evaluada (Escala 1 a 5)</p>
+  <canvas id="radarOperativo" width="460" height="300" style="max-width:100%; height:auto; margin:0 auto; display:block;"></canvas>
+</div>
+
+    <!-- 3. COMENTARIOS Y ACUERDOS -->
+    <div class="section-banner">3. Comentarios del Cliente y Acuerdos de Mejora</div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="comentariosCliente">Sugerencias, felicitaciones o quejas del cliente</label>
+        <textarea id="comentariosCliente" rows="3" placeholder="Observaciones expresadas por el administrador o comité..."></textarea>
+      </div>
+      <div class="field">
+        <label for="accionesMejora">Compromisos / Seguimiento operativo DADIRUGES</label>
+        <textarea id="accionesMejora" rows="3" placeholder="Acciones correctivas o preventivas acordadas..."></textarea>
+      </div>
+    </div>
+
+    <!-- 4. VALIDACIÓN Y FIRMAS -->
+    <div class="section-banner">4. Validación de Visita y Conformidad</div>
+    <div class="sig-grid">
+      <div class="sig-box">
+        <label>Firma del Cliente / Administrador Evaluador</label>
+        <canvas id="canvasCliente" class="sig-pad"></canvas>
+        <div id="pieFirmaCliente" style="font-size:0.78rem; font-weight:700; color:var(--primary);">Nombre y firma del cliente</div>
+        <button type="button" class="btn-secondary btn-sm no-print" style="margin-top:5px;" onclick="limpiarCanvas('canvasCliente')">Borrar firma</button>
+      </div>
+
+      <div style="padding-bottom:10px;">
+        <div class="sig-line">SUPERVISIÓN OPERATIVA</div>
+        <div style="text-align:center; font-size:0.78rem; color:#64748b; margin-top:3px;">
+          <strong>DADIRUGES S.A. DE C.V. &bull; ELEMSEGPRIV</strong>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Historial -->
+  <section class="history-card no-print">
+    <div class="section-banner" style="margin-top:0;">
+      Historial de Evaluaciones de Clientes (<span id="conteoHistorial">0</span>)
+    </div>
+    <div class="table-wrapper">
+      <table class="hist-table">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Residencial / Cliente</th>
+            <th>Evaluador</th>
+            <th>Promedio</th>
+            <th>¿Recomienda?</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaHistorial">
+          <tr>
+            <td colspan="6" style="text-align:center; color:#64748b; padding:14px;">
+              Sin encuestas guardadas aún.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+  <style>
+    :root {
+      --primary: #0f2342;
+      --primary-light: #1e3a6d;
+      --gold: #c59b27;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-text: #15803d;
+      --warn-bg: #fef3c7;
+      --warn-text: #b45309;
+      --danger-bg: #fee2e2;
+      --danger-text: #b91c1c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.45;
+      zoom:75%;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    /* Barra superior */
+    .toolbar {
+      background: var(--card);
+      padding: 12px 18px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    button {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-success { background: #15803d; color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-secondary { background: #e2e8f0; color: #334155; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-sm { padding: 4px 9px; font-size: 0.76rem; }
+
+    /* Documento principal */
+    .doc-page {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 28px 34px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { height: 62px; width: auto; object-fit: contain; }
+    .brand-info h1 { font-size: 1.15rem; color: var(--primary); font-weight: 700; }
+    .brand-info p { font-size: 0.84rem; color: #64748b; }
+
+    .score-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--primary);
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-align: center;
+      min-width: 155px;
+    }
+
+    .score-card span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .score-card strong {
+      font-size: 1.45rem;
+      color: var(--primary);
+      display: block;
+    }
+
+    .score-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 2px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .section-banner {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 4px;
+      margin: 16px 0 12px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.span-2 { grid-column: span 2; }
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 0.89rem;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    /* Matriz de Evaluación */
+    .eval-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .eval-table th {
+      background: #e2e8f0;
+      color: var(--primary);
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      text-align: left;
+    }
+
+    .eval-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    .eval-table tr:nth-child(even) { background: #fcfcfc; }
+
+    .rating-group {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .rate-option {
+      cursor: pointer;
+    }
+
+    .rate-option input {
+      display: none;
+    }
+
+    .rate-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 32px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: #f8fafc;
+      color: #475569;
+      transition: all 0.15s;
+    }
+
+    .rate-option input:checked + .rate-pill {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fde047;
+      transform: scale(1.05);
+    }
+
+    /* Recomendación NPS */
+    .recommend-bar {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .rec-opt {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .rec-opt input { display: none; }
+
+    .rec-box {
+      display: block;
+      text-align: center;
+      padding: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: #f8fafc;
+    }
+
+    .rec-opt input[value="Sí, totalmente"]:checked + .rec-box {
+      background: var(--ok-bg);
+      border-color: var(--ok-text);
+      color: var(--ok-text);
+    }
+
+    .rec-opt input[value="Con áreas de mejora"]:checked + .rec-box {
+      background: var(--warn-bg);
+      border-color: var(--warn-text);
+      color: var(--warn-text);
+    }
+
+    .rec-opt input[value="No"]:checked + .rec-box {
+      background: var(--danger-bg);
+      border-color: var(--danger-text);
+      color: var(--danger-text);
+    }
+
+    /* Firmas */
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      margin-top: 10px;
+      align-items: end;
+    }
+
+    .sig-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      background: #fcfcfc;
+      text-align: center;
+    }
+
+    canvas.sig-pad {
+      width: 100%;
+      height: 100px;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 5px;
+      background: #ffffff;
+      touch-action: none;
+      cursor: crosshair;
+      margin: 6px 0;
+    }
+
+    .sig-line {
+      border-top: 1px solid #334155;
+      padding-top: 6px;
+      margin-top: 55px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--primary);
+      text-align: center;
+    }
+
+    /* Historial */
+    .history-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .table-wrapper { overflow-x: auto; }
+    table.hist-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    table.hist-table th { background: #e2e8f0; color: var(--primary); text-align: left; padding: 8px 10px; font-size: 0.76rem; text-transform: uppercase; }
+    table.hist-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print, .toolbar, .history-card { display: none !important; }
+      .doc-page { box-shadow: none; border: 1px solid #cbd5e1; padding: 14px 20px; }
+      .section-banner, .rate-option input:checked + .rate-pill, .rec-opt input:checked + .rec-box {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      input, select, textarea {
+        border: none !important;
+        border-bottom: 1px solid #94a3b8 !important;
+        background: transparent !important;
+        padding: 2px 3px !important;
+        resize: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .doc-page { padding: 18px 14px; }
+      .grid-3, .grid-2, .sig-grid, .recommend-bar { grid-template-columns: 1fr; flex-direction: column; }
+      .field.span-2 { grid-column: 1; }
+      .rating-group { justify-content: flex-start; margin-top: 6px; }
+    }
+/*    grafica*/
+    .radar-seccion-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 16px;
+      margin-bottom: 18px;
+      text-align: center;
+      break-inside: avoid;
+    }
+    .radar-seccion-card h4 {
+      margin: 0 0 4px 0;
+      font-size: 15px;
+      color: #0f2342;
+    }
+    .radar-seccion-card p {
+      margin: 0 0 12px 0;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .radar-canvas-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 290px;
+      margin: 0 auto;
+    }
+  </style>
+<script>
+  const STORAGE_KEY = 'elemsegpriv_encuestas_cliente_v1';
+  let encuestas = [];
+
+  const CRITERIOS = [
+    { id: 'c1', corto: '1. Puntualidad', texto: '1. Puntualidad y cobertura completa de turnos (sin puestos descubiertos)' },
+    { id: 'c2', corto: '2. Uniforme', texto: '2. Presentación personal, limpieza y portación correcta del uniforme' },
+    { id: 'c3', corto: '3. Trato', texto: '3. Amabilidad, respeto y atención hacia residentes y visitantes' },
+    { id: 'c4', corto: '4. Accesos', texto: '4. Rigor en el control de accesos vehiculares, peatonales y proveedores' },
+    { id: 'c5', corto: '5. Rondines', texto: '5. Cumplimiento de rondines perimetrales y llenado correcto de bitácoras' },
+    { id: 'c6', corto: '6. Alerta', texto: '6. Atención y estado de alerta durante el servicio (sin distracciones)' },
+    { id: 'c7', corto: '7. Reacción', texto: '7. Capacidad de reacción y seguimiento ante incidencias o emergencias' },
+    { id: 'c8', corto: '8. Supervisión', texto: '8. Comunicación, atención y frecuencia de visitas de Supervisión / Operaciones' }
+  ];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('fechaEval').value = new Date().toISOString().split('T')[0];
+    generarFilasEvaluacion();
+    inicializarCanvas('canvasCliente');
+    cargarHistorial();
+
+    document.getElementById('nombreEvaluador').addEventListener('input', (e) => {
+      const v = e.target.value.trim();
+      document.getElementById('pieFirmaCliente').textContent = v ? v.toUpperCase() : 'Nombre y firma del cliente';
+    });
+
+    document.querySelectorAll('input[name="recomendacion"]').forEach(radio => {
+      radio.addEventListener('change', dibujarRadarNativo);
+    });
+  });
+
+  function generarFilasEvaluacion() {
+    const tbody = document.getElementById('cuerpoEvaluacion');
+    tbody.innerHTML = '';
+
+    CRITERIOS.forEach(c => {
+      const tr = document.createElement('tr');
+      let radiosHTML = '<div class="rating-group">';
+      for (let i = 1; i <= 5; i++) {
+        const checked = i === 5 ? 'checked' : '';
+        radiosHTML += `
+          <label class="rate-option">
+            <input type="radio" name="${c.id}" value="${i}" ${checked} onchange="calcularPromedio()">
+            <span class="rate-pill">${i}</span>
+          </label>
+        `;
+      }
+      radiosHTML += '</div>';
+
+      tr.innerHTML = `<td>${c.texto}</td><td>${radiosHTML}</td>`;
+      tbody.appendChild(tr);
+    });
+    calcularPromedio();
+  }
+
+  function calcularPromedio() {
+    let suma = 0;
+    CRITERIOS.forEach(c => {
+      const sel = document.querySelector(`input[name="${c.id}"]:checked`);
+      suma += sel ? Number(sel.value) : 5;
+    });
+    const promedio = (suma / CRITERIOS.length).toFixed(1);
+    const pct = Math.round((promedio / 5) * 100);
+
+    document.getElementById('promedioDisplay').textContent = `${promedio} / 5.0`;
+    const badge = document.getElementById('nivelDisplay');
+
+    if (promedio >= 4.5) {
+      badge.textContent = `Excelente (${pct}%)`;
+      badge.style.background = '#dcfce7';
+      badge.style.color = '#15803d';
+    } else if (promedio >= 3.5) {
+      badge.textContent = `Bueno (${pct}%)`;
+      badge.style.background = '#e0f2fe';
+      badge.style.color = '#0369a1';
+    } else if (promedio >= 2.5) {
+      badge.textContent = `Regular (${pct}%)`;
+      badge.style.background = '#fef3c7';
+      badge.style.color = '#b45309';
+    } else {
+      badge.textContent = `Crítico (${pct}%)`;
+      badge.style.background = '#fee2e2';
+      badge.style.color = '#b91c1c';
+    }
+
+    dibujarRadarNativo();
+    return promedio;
+  }
+
+  function dibujarRadarNativo() {
+    const canvas = document.getElementById('radarOperativo');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+    const cx = w / 2;
+    const cy = h / 2;
+    const radioMax = 100;
+    const total = CRITERIOS.length;
+
+    ctx.clearRect(0, 0, w, h);
+
+    // 1. Dibujar telaraña (niveles 1 al 5)
+    for (let nivel = 1; nivel <= 5; nivel++) {
+      const r = (radioMax / 5) * nivel;
+      ctx.beginPath();
+      for (let i = 0; i < total; i++) {
+        const ang = (Math.PI * 2 * i) / total - Math.PI / 2;
+        const x = cx + Math.cos(ang) * r;
+        const y = cy + Math.sin(ang) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = nivel === 5 ? '#94a3b8' : '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Número de escala
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px sans-serif';
+      ctx.fillText(nivel, cx + 4, cy - r + 10);
+    }
+
+    // 2. Dibujar ejes y etiquetas
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillStyle = '#0f2342';
+    for (let i = 0; i < total; i++) {
+      const ang = (Math.PI * 2 * i) / total - Math.PI / 2;
+      const x = cx + Math.cos(ang) * radioMax;
+      const y = cy + Math.sin(ang) * radioMax;
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.stroke();
+
+      const lx = cx + Math.cos(ang) * (radioMax + 16);
+      const ly = cy + Math.sin(ang) * (radioMax + 16);
+      ctx.textAlign = Math.cos(ang) > 0.1 ? 'left' : (Math.cos(ang) < -0.1 ? 'right' : 'center');
+      ctx.textBaseline = Math.sin(ang) > 0.1 ? 'top' : (Math.sin(ang) < -0.1 ? 'bottom' : 'middle');
+      ctx.fillText(CRITERIOS[i].corto, lx, ly);
+    }
+
+    // 3. Color según recomendación
+    const recSel = document.querySelector('input[name="recomendacion"]:checked');
+    const recVal = recSel ? recSel.value : 'Sí, totalmente';
+    let fillCol = 'rgba(21, 128, 61, 0.25)';
+    let strokeCol = '#15803d';
+
+    if (recVal.includes('mejora')) {
+      fillCol = 'rgba(180, 83, 9, 0.25)';
+      strokeCol = '#b45309';
+    } else if (recVal === 'No') {
+      fillCol = 'rgba(185, 28, 28, 0.25)';
+      strokeCol = '#b91c1c';
+    }
+
+    // 4. Polígono de calificaciones
+    const puntos = [];
+    ctx.beginPath();
+    CRITERIOS.forEach((c, i) => {
+      const sel = document.querySelector(`input[name="${c.id}"]:checked`);
+      const val = sel ? Number(sel.value) : 5;
+      const r = (radioMax / 5) * val;
+      const ang = (Math.PI * 2 * i) / total - Math.PI / 2;
+      const x = cx + Math.cos(ang) * r;
+      const y = cy + Math.sin(ang) * r;
+      puntos.push({ x, y });
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = fillCol;
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = strokeCol;
+    ctx.stroke();
+
+    // 5. Puntos en cada vértice
+    puntos.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = strokeCol;
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    });
+  }
+
+  function guardarEncuesta() {
+    const residencial = document.getElementById('residencial').value.trim();
+    const evaluador = document.getElementById('nombreEvaluador').value.trim();
+    if (!residencial || !evaluador) {
+      alert('Por favor ingresa el Nombre del Residencial y del Evaluador.');
+      return;
+    }
+
+    const calificaciones = {};
+    CRITERIOS.forEach(c => {
+      const sel = document.querySelector(`input[name="${c.id}"]:checked`);
+      calificaciones[c.id] = sel ? Number(sel.value) : 5;
+    });
+
+    const rec = document.querySelector('input[name="recomendacion"]:checked').value;
+
+    const registro = {
+      id: Date.now(),
+      residencial,
+      fechaEval: document.getElementById('fechaEval').value,
+      nombreEvaluador: evaluador,
+      cargoEvaluador: document.getElementById('cargoEvaluador').value,
+      supervisorVisita: document.getElementById('supervisorVisita').value.trim(),
+      calificaciones,
+      promedio: calcularPromedio(),
+      recomendacion: rec,
+      comentariosCliente: document.getElementById('comentariosCliente').value.trim(),
+      accionesMejora: document.getElementById('accionesMejora').value.trim(),
+      firma: document.getElementById('canvasCliente').toDataURL('image/png')
+    };
+
+    encuestas.unshift(registro);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(encuestas));
+    renderizarHistorial();
+    alert('✔ Encuesta de satisfacción guardada correctamente.');
+  }
+
+  function cargarEncuesta(id) {
+    const e = encuestas.find(x => x.id === id);
+    if (!e) return;
+
+    document.getElementById('residencial').value = e.residencial || '';
+    document.getElementById('fechaEval').value = e.fechaEval || '';
+    document.getElementById('nombreEvaluador').value = e.nombreEvaluador || '';
+    document.getElementById('cargoEvaluador').value = e.cargoEvaluador || '';
+    document.getElementById('supervisorVisita').value = e.supervisorVisita || '';
+    document.getElementById('comentariosCliente').value = e.comentariosCliente || '';
+    document.getElementById('accionesMejora').value = e.accionesMejora || '';
+    document.getElementById('pieFirmaCliente').textContent = (e.nombreEvaluador || '').toUpperCase();
+
+    CRITERIOS.forEach(c => {
+      const val = (e.calificaciones && e.calificaciones[c.id]) || 5;
+      const radio = document.querySelector(`input[name="${c.id}"][value="${val}"]`);
+      if (radio) radio.checked = true;
+    });
+
+    const recRadio = document.querySelector(`input[name="recomendacion"][value="${e.recomendacion}"]`);
+    if (recRadio) recRadio.checked = true;
+
+    calcularPromedio();
+
+    limpiarCanvas('canvasCliente');
+    if (e.firma) {
+      const img = new Image();
+      img.onload = () => document.getElementById('canvasCliente').getContext('2d').drawImage(img, 0, 0);
+      img.src = e.firma;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function eliminarEncuesta(id) {
+    if (!confirm('¿Eliminar esta evaluación del historial?')) return;
+    encuestas = encuestas.filter(x => x.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(encuestas));
+    renderizarHistorial();
+  }
+
+  function nuevaEncuesta() {
+    ['residencial', 'nombreEvaluador', 'supervisorVisita', 'comentariosCliente', 'accionesMejora'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('pieFirmaCliente').textContent = 'Nombre y firma del cliente';
+    CRITERIOS.forEach(c => {
+      const r5 = document.querySelector(`input[name="${c.id}"][value="5"]`);
+      if (r5) r5.checked = true;
+    });
+    document.querySelector('input[name="recomendacion"][value="Sí, totalmente"]').checked = true;
+    limpiarCanvas('canvasCliente');
+    calcularPromedio();
+  }
+
+  function cargarHistorial() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try { encuestas = JSON.parse(raw) || []; } catch (e) {}
+    }
+    renderizarHistorial();
+  }
+
+  function renderizarHistorial() {
+    const tbody = document.getElementById('tablaHistorial');
+    document.getElementById('conteoHistorial').textContent = encuestas.length;
+    tbody.innerHTML = '';
+
+    if (!encuestas.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:14px;">Sin encuestas guardadas aún.</td></tr>';
+      return;
+    }
+
+    encuestas.forEach(e => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${e.fechaEval}</td>
+        <td><strong>${esc(e.residencial)}</strong></td>
+        <td>${esc(e.nombreEvaluador)}<br><small style="color:#64748b">${esc(e.cargoEvaluador)}</small></td>
+        <td><strong>${e.promedio} / 5.0</strong></td>
+        <td>${esc(e.recomendacion)}</td>
+        <td>
+          <div style="display:flex; gap:5px;">
+            <button type="button" class="btn-primary btn-sm" onclick="cargarEncuesta(${e.id})">Ver</button>
+            <button type="button" class="btn-danger btn-sm" onclick="eliminarEncuesta(${e.id})">✕</button>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function exportarEncuestasCSV() {
+    if (!encuestas.length) return alert('No hay encuestas guardadas para exportar.');
+    let csv = '\uFEFFFecha,Residencial,Evaluador,Cargo,Supervisor,C1 Puntualidad,C2 Uniforme,C3 Trato,C4 Accesos,C5 Rondines,C6 Alerta,C7 Reacción,C8 Supervisión,Promedio,Recomienda,Comentarios,Compromisos\n';
+    encuestas.forEach(e => {
+      const c = e.calificaciones || {};
+      csv += `"${e.fechaEval}","${e.residencial}","${e.nombreEvaluador}","${e.cargoEvaluador}","${e.supervisorVisita}",${c.c1||''},${c.c2||''},${c.c3||''},${c.c4||''},${c.c5||''},${c.c6||''},${c.c7||''},${c.c8||''},${e.promedio},"${e.recomendacion}","${(e.comentariosCliente||'').replace(/"/g,'""')}","${(e.accionesMejora||'').replace(/"/g,'""')}"\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Encuestas_Satisfaccion_ELEMSEGPRIV.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>'"]/g, t => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[t]));
+  }
+
+  function inicializarCanvas(id) {
+    const c = document.getElementById(id);
+    const ctx = c.getContext('2d');
+    let pintando = false;
+
+    const ajustar = () => {
+      const r = c.getBoundingClientRect();
+      c.width = r.width || 420;
+      c.height = r.height || 100;
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#0f2342';
+    };
+    ajustar();
+
+    const pos = (e) => {
+      const r = c.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: cx - r.left, y: cy - r.top };
+    };
+
+    const start = (e) => { pintando = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+    const move = (e) => { if (!pintando) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
+    const stop = () => { pintando = false; };
+
+    c.addEventListener('mousedown', start);
+    c.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', stop);
+    c.addEventListener('touchstart', start, { passive: false });
+    c.addEventListener('touchmove', move, { passive: false });
+    c.addEventListener('touchend', stop);
+  }
+
+  function limpiarCanvas(id) {
+    const c = document.getElementById(id);
+    c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  }
+
+
+</script>
+</body>
+</html>

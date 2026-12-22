@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Hoja de Vida / Expediente del Elemento - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv contiene la hoja de vida y expediente del elemento en elemenxium seguridad privada." />  
+
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Expediente_elemento">
+    <meta property="og:title" content="Hoja de Vida / Expediente del Elemento - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv contiene la hoja de vida y expediente del elemento en elemenxium seguridad privada.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Expediente_elemento">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Hoja de Vida / Expediente del Elemento - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Expediente_elemento">
+    <meta name="twitter:title" content="Hoja de Vida / Expediente del Elemento - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv contiene la hoja de vida y expediente del elemento en elemenxium seguridad privada.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+<div class="container">
+  <!-- Encabezado -->
+  <header class="header-card">
+    <div class="brand">
+      <img src="https://elemsegpriv.com" alt="Logo DADIRUGES ELEMSEGPRIV" onerror="this.style.display='none'">
+      <div class="brand-info">
+        <h1>HOJA DE VIDA Y EXPEDIENTE DEL ELEMENTO — ELEMSEGPRIV</h1>
+        <p>DADIRUGES S.A. DE C.V. &bull; Recursos Humanos y Operaciones &bull; CDMX</p>
+      </div>
+    </div>
+    <div style="text-align: right;">
+      <span id="badgeEstatus" style="background:var(--ok-bg); color:var(--ok-text); padding:5px 12px; border-radius:999px; font-weight:700; font-size:0.82rem;">
+        Documentación: 0%
+      </span>
+    </div>
+  </header>
+
+  <!-- Barra de Acciones -->
+  <div class="toolbar no-print">
+    <div class="btn-group">
+      <button type="button" class="btn-success" onclick="guardarExpediente()">💾 Guardar Expediente</button>
+      <button type="button" class="btn-primary" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+      <button type="button" class="btn-secondary" onclick="nuevoExpediente()">➕ Nuevo Elemento</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn-secondary" onclick="exportarDirectorioCSV()">📊 Exportar Plantilla Excel (CSV)</button>
+    </div>
+  </div>
+
+  <form id="formExpediente">
+    <input type="hidden" id="expedienteId">
+
+    <!-- 1. DATOS GENERALES Y FOTOGRAFÍA -->
+    <section class="card">
+      <div class="section-title">
+        <span>1. Datos Personales y Asignación Operativa</span>
+        <span style="font-size:0.78rem;">Ficha de Alta</span>
+      </div>
+
+      <div class="top-profile">
+        <div>
+          <div class="photo-box" onclick="document.getElementById('inputFoto').click()" title="Clic para subir fotografía">
+            <img id="previewFoto" alt="Foto del elemento">
+            <div class="photo-placeholder" id="placeholderFoto">📷<br>Subir Foto<br>del Elemento</div>
+          </div>
+          <input type="file" id="inputFoto" accept="image/*" style="display:none;" onchange="cargarFoto(event)">
+        </div>
+
+        <div class="grid-3">
+          <div class="field span-2">
+            <label for="nombreCompleto">Nombre Completo (Apellido Paterno, Materno y Nombre) *</label>
+            <input type="text" id="nombreCompleto" required placeholder="Ej. Pérez López Juan Carlos">
+          </div>
+          <div class="field">
+            <label for="numEmpleado">No. de Empleado *</label>
+            <input type="text" id="numEmpleado" required placeholder="EMP-0001">
+          </div>
+
+          <div class="field">
+            <label for="fechaIngreso">Fecha de Ingreso *</label>
+            <input type="date" id="fechaIngreso" required>
+          </div>
+
+          <div class="field">
+            <label for="puesto">Puesto / Categoría</label>
+            <select id="puesto">
+              <option value="Guardia Intramuros">Guardia Intramuros</option>
+              <option value="Jefe de Turno / Encargado">Jefe de Turno / Encargado</option>
+              <option value="Supervisor Operativo">Supervisor Operativo</option>
+              <option value="Monitorista CCTV">Monitorista CCTV</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="servicioAsignado">Servicio / Residencial Asignado</label>
+            <input type="text" id="servicioAsignado" placeholder="Nombre del condominio o residencial">
+          </div>
+
+          <div class="field">
+            <label for="curp">CURP *</label>
+            <input type="text" id="curp" maxlength="18" style="text-transform:uppercase;" placeholder="18 caracteres" required>
+          </div>
+
+          <div class="field">
+            <label for="rfc">RFC (con Homoclave)</label>
+            <input type="text" id="rfc" maxlength="13" style="text-transform:uppercase;" placeholder="13 caracteres">
+          </div>
+
+          <div class="field">
+            <label for="nss">NSS (IMSS)</label>
+            <input type="text" id="nss" maxlength="11" placeholder="11 dígitos">
+          </div>
+
+          <div class="field">
+            <label for="fechaNacimiento">Fecha de Nacimiento</label>
+            <input type="date" id="fechaNacimiento">
+          </div>
+
+          <div class="field">
+            <label for="estadoCivil">Estado Civil</label>
+            <select id="estadoCivil">
+              <option value="Soltero(a)">Soltero(a)</option>
+              <option value="Casado(a)">Casado(a)</option>
+              <option value="Unión Libre">Unión Libre</option>
+              <option value="Divorciado(a)">Divorciado(a)</option>
+              <option value="Viudo(a)">Viudo(a)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="tipoSangre">Tipo de Sangre / Alergias</label>
+            <input type="text" id="tipoSangre" placeholder="Ej. O+ / Ninguna">
+          </div>
+
+          <div class="field">
+            <label for="telefonoCel">Teléfono Celular *</label>
+            <input type="tel" id="telefonoCel" placeholder="55 0000 0000" required>
+          </div>
+
+          <div class="field span-2">
+            <label for="correo">Correo Electrónico</label>
+            <input type="email" id="correo" placeholder="correo@ejemplo.com">
+          </div>
+
+          <div class="field span-3">
+            <label for="domicilio">Domicilio Actual Completo (Calle, Número, Colonia, Alcaldía/Municipio, C.P.) *</label>
+            <input type="text" id="domicilio" placeholder="Calle, número exterior/interior, colonia, alcaldía, C.P." required>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CONTACTO DE EMERGENCIA Y TALLAS -->
+    <section class="card">
+      <div class="section-title">
+        <span>2. Contacto de Emergencia y Tallas de Uniforme</span>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 14px;">
+        <div class="field">
+          <label for="emergenciaNombre">Contacto de Emergencia (Nombre) *</label>
+          <input type="text" id="emergenciaNombre" placeholder="Nombre completo" required>
+        </div>
+        <div class="field">
+          <label for="emergenciaParentesco">Parentesco *</label>
+          <input type="text" id="emergenciaParentesco" placeholder="Ej. Madre, Esposa, Hermano" required>
+        </div>
+        <div class="field">
+          <label for="emergenciaTel">Teléfono de Emergencia *</label>
+          <input type="tel" id="emergenciaTel" placeholder="55 0000 0000" required>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="field">
+          <label for="tallaCamisa">Talla Camisa / Polo</label>
+          <select id="tallaCamisa">
+            <option value="CH (S)">CH (S)</option>
+            <option value="M" selected>M</option>
+            <option value="G (L)">G (L)</option>
+            <option value="XG (XL)">XG (XL)</option>
+            <option value="2XG (XXL)">2XG (XXL)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tallaPantalon">Talla Pantalón (Cintura)</label>
+          <input type="text" id="tallaPantalon" placeholder="Ej. 32">
+        </div>
+        <div class="field">
+          <label for="tallaChamarra">Talla Chamarra / Chaleco</label>
+          <select id="tallaChamarra">
+            <option value="CH (S)">CH (S)</option>
+            <option value="M" selected>M</option>
+            <option value="G (L)">G (L)</option>
+            <option value="XG (XL)">XG (XL)</option>
+            <option value="2XG (XXL)">2XG (XXL)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tallaCalzado">Número de Calzado / Botas</label>
+          <input type="text" id="tallaCalzado" placeholder="Ej. 27.5">
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VERIFICACIÓN DE DOCUMENTOS -->
+    <section class="card">
+      <div class="section-title">
+        <span>3. Verificación de Documentos Entregados (Checklist)</span>
+        <span id="conteoDocs" style="font-size:0.78rem;">0 de 9 documentos</span>
+      </div>
+
+      <div class="docs-grid" id="checklistDocs">
+        <label class="doc-item"><input type="checkbox" name="doc" value="INE / Identificación Oficial"> INE / Identificación Oficial</label>
+        <label class="doc-item"><input type="checkbox" name="doc" value="CURP Actualizada"> CURP Actualizada</label>
+        <label class="doc-item"><input type="checkbox" name="doc" value="Constancia Situación Fiscal (RFC)"> Constancia Situación Fiscal (RFC)</label>
+        <label class="doc-item"><input type="checkbox" name="doc" value="Acta de Nacimiento"> Acta de Nacimiento</label>
+        <label class="doc-item"><input type="checkbox" name="doc" value="Comprobante de Domicilio"> Comprobante de Domicilio (&lt;3 meses)</label>
+        <label class="doc-item"><input type="checkbox" name="doc" value="Constancia Antecedentes No Penales"> Antecedentes No Penales</label>
+        <label class="doc-item"><input type="checkbox" name="doc" value="Certificado Médico"> Certificado Médico Vigente</label>
+        <label class="doc-item"><input type="checkbox" name="doc" value="Comprobante de Estudios"> Comprobante de Estudios</label>
+        <label class="doc-item"><input type="checkbox" name="doc" value="Cartilla Militar / Referencias"> Cartilla Militar / 2 Referencias</label>
+      </div>
+    </section>
+
+    <!-- 4. DESIGNACIÓN DE BENEFICIARIOS -->
+    <section class="card">
+      <div class="section-title">
+        <span>4. Designación de Beneficiarios (Art. 25 Fracc. X LFT)</span>
+        <span id="totalPorcentaje" style="font-size:0.78rem; color:#bbf7d0;">Total: 100%</span>
+      </div>
+      <p style="font-size:0.82rem; color:#475569; margin-bottom:10px;">
+        Personas designadas para el pago de salarios y prestaciones devengadas y no cobradas en caso de fallecimiento o desaparición derivada de un acto delincuencial:
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre Completo del Beneficiario</th>
+              <th style="width:170px;">Parentesco</th>
+              <th style="width:160px;">Teléfono</th>
+              <th style="width:120px;">Porcentaje (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" id="ben1Nombre" placeholder="Nombre del beneficiario principal"></td>
+              <td><input type="text" id="ben1Parentesco" placeholder="Ej. Esposa / Madre"></td>
+              <td><input type="tel" id="ben1Tel" placeholder="55 0000 0000"></td>
+              <td><input type="number" id="ben1Pct" value="100" min="0" max="100" oninput="actualizarPorcentaje()"></td>
+            </tr>
+            <tr>
+              <td><input type="text" id="ben2Nombre" placeholder="Segundo beneficiario (opcional)"></td>
+              <td><input type="text" id="ben2Parentesco" placeholder="Ej. Hijo(a)"></td>
+              <td><input type="tel" id="ben2Tel" placeholder="55 0000 0000"></td>
+              <td><input type="number" id="ben2Pct" value="0" min="0" max="100" oninput="actualizarPorcentaje()"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. VALIDACIÓN Y FIRMAS -->
+    <section class="card">
+      <div class="section-title">
+        <span>5. Validación y Firmas de Alta</span>
+      </div>
+
+      <div class="sig-grid">
+        <div class="sig-box">
+          <label>Firma del Elemento (Declara bajo protesta que los datos son verídicos)</label>
+          <canvas id="canvasElemento" class="sig-pad"></canvas>
+          <button type="button" class="btn-secondary btn-sm no-print" onclick="limpiarCanvas('canvasElemento')">Borrar firma</button>
+        </div>
+
+        <div class="sig-box">
+          <label>Firma de Recursos Humanos / Supervisión DADIRUGES</label>
+          <canvas id="canvasRH" class="sig-pad"></canvas>
+          <button type="button" class="btn-secondary btn-sm no-print" onclick="limpiarCanvas('canvasRH')">Borrar firma</button>
+        </div>
+      </div>
+    </section>
+  </form>
+
+  <!-- DIRECTORIO DE EXPEDIENTES GUARDADOS -->
+  <section class="card no-print" id="cardDirectorio">
+    <div class="section-title">
+      <span>🗂 Expedientes Guardados en este Dispositivo (<span id="totalGuardados">0</span>)</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>No. Emp</th>
+            <th>Nombre del Elemento</th>
+            <th>Puesto / Servicio</th>
+            <th>Teléfono</th>
+            <th>Docs</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaExpedientes">
+          <tr>
+            <td colspan="6" style="text-align:center; color:#64748b; padding:16px;">
+              No hay expedientes guardados aún.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+  <style>
+    :root {
+      --primary: #0f2342;
+      --primary-light: #1e3a6d;
+      --gold: #c59b27;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-text: #15803d;
+      --warn-bg: #fef3c7;
+      --warn-text: #b45309;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.45;
+      zoom:75%;
+    }
+
+    .container { max-width: 1050px; margin: 0 auto; }
+
+    /* Encabezado */
+    .header-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 18px 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--gold);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { height: 60px; width: auto; object-fit: contain; }
+    .brand-info h1 { font-size: 1.18rem; color: var(--primary); font-weight: 700; }
+    .brand-info p { font-size: 0.85rem; color: #64748b; }
+
+    /* Barra de herramientas */
+    .toolbar {
+      background: var(--card);
+      padding: 12px 18px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button {
+      padding: 9px 15px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-success { background: #15803d; color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-secondary { background: #e2e8f0; color: #334155; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    /* Tarjetas */
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 5px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Foto + Datos Principales */
+    .top-profile {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .photo-box {
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      height: 175px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #f8fafc;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-placeholder { font-size: 0.78rem; color: #64748b; padding: 10px; }
+
+    /* Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.span-2 { grid-column: span 2; }
+    .field.span-3 { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    /* Checklist de Documentos */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .doc-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #f8fafc;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .doc-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .doc-item.checked {
+      background: var(--ok-bg);
+      border-color: #86efac;
+      font-weight: 600;
+      color: var(--ok-text);
+    }
+
+    /* Tabla de Beneficiarios y Directorio */
+    .table-wrapper { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th {
+      background: #e2e8f0;
+      color: var(--primary);
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+    td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; }
+
+    /* Firmas */
+    .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .sig-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fcfcfc;
+      text-align: center;
+    }
+    canvas.sig-pad {
+      width: 100%;
+      height: 110px;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 6px;
+      background: #fff;
+      touch-action: none;
+      cursor: crosshair;
+      margin: 6px 0;
+    }
+
+    /* Impresión */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print, .toolbar, #cardDirectorio { display: none !important; }
+      .card, .header-card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        padding: 12px;
+        margin-bottom: 10px;
+        break-inside: avoid;
+      }
+      .section-title, .doc-item.checked {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      input, select, textarea {
+        border: none;
+        border-bottom: 1px solid #94a3b8;
+        background: transparent;
+        padding: 2px 4px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-profile, .grid-3, .grid-4, .grid-2, .docs-grid, .sig-grid {
+        grid-template-columns: 1fr;
+      }
+      .photo-box { width: 140px; margin: 0 auto; }
+    }
+  </style>
+<script>
+  const STORAGE_KEY = 'elemsegpriv_expedientes_v1';
+  let expedientes = [];
+  let fotoBase64 = '';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    cargarListaExpedientes();
+    inicializarCanvas('canvasElemento');
+    inicializarCanvas('canvasRH');
+
+    const hoy = new Date().toISOString().split('T')[0];
+    document.getElementById('fechaIngreso').value = hoy;
+
+    document.querySelectorAll('#checklistDocs input[type="checkbox"]').forEach(chk => {
+      chk.addEventListener('change', actualizarChecklistUI);
+    });
+  });
+
+  function actualizarChecklistUI() {
+    const checks = document.querySelectorAll('#checklistDocs input[type="checkbox"]');
+    let marcados = 0;
+    checks.forEach(c => {
+      if (c.checked) {
+        marcados++;
+        c.parentElement.classList.add('checked');
+      } else {
+        c.parentElement.classList.remove('checked');
+      }
+    });
+    const pct = Math.round((marcados / checks.length) * 100);
+    document.getElementById('conteoDocs').textContent = `${marcados} de ${checks.length} documentos`;
+    document.getElementById('badgeEstatus').textContent = `Documentación: ${pct}%`;
+  }
+
+  function actualizarPorcentaje() {
+    const p1 = Number(document.getElementById('ben1Pct').value) || 0;
+    const p2 = Number(document.getElementById('ben2Pct').value) || 0;
+    const suma = p1 + p2;
+    const span = document.getElementById('totalPorcentaje');
+    span.textContent = `Total: ${suma}%`;
+    span.style.color = suma === 100 ? '#bbf7d0' : '#fde047';
+  }
+
+  function cargarFoto(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxW = 240;
+        const scale = maxW / img.width;
+        canvas.width = maxW;
+        canvas.height = img.height * scale;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        fotoBase64 = canvas.toDataURL('image/jpeg', 0.75);
+        mostrarFoto(fotoBase64);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function mostrarFoto(src) {
+    const imgEl = document.getElementById('previewFoto');
+    const phEl = document.getElementById('placeholderFoto');
+    if (src) {
+      imgEl.src = src;
+      imgEl.style.display = 'block';
+      phEl.style.display = 'none';
+    } else {
+      imgEl.src = '';
+      imgEl.style.display = 'none';
+      phEl.style.display = 'block';
+    }
+  }
+
+  function guardarExpediente() {
+    const nombre = document.getElementById('nombreCompleto').value.trim();
+    const numEmp = document.getElementById('numEmpleado').value.trim();
+    if (!nombre || !numEmp) {
+      alert('Por favor captura al menos el Nombre Completo y el No. de Empleado.');
+      return;
+    }
+
+    const docsMarcados = Array.from(document.querySelectorAll('#checklistDocs input:checked')).map(c => c.value);
+    const idExistente = document.getElementById('expedienteId').value;
+    const id = idExistente ? Number(idExistente) : Date.now();
+
+    const data = {
+      id,
+      foto: fotoBase64,
+      nombreCompleto: nombre,
+      numEmpleado: numEmp,
+      fechaIngreso: document.getElementById('fechaIngreso').value,
+      puesto: document.getElementById('puesto').value,
+      servicioAsignado: document.getElementById('servicioAsignado').value.trim(),
+      curp: document.getElementById('curp').value.trim().toUpperCase(),
+      rfc: document.getElementById('rfc').value.trim().toUpperCase(),
+      nss: document.getElementById('nss').value.trim(),
+      fechaNacimiento: document.getElementById('fechaNacimiento').value,
+      estadoCivil: document.getElementById('estadoCivil').value,
+      tipoSangre: document.getElementById('tipoSangre').value.trim(),
+      telefonoCel: document.getElementById('telefonoCel').value.trim(),
+      correo: document.getElementById('correo').value.trim(),
+      domicilio: document.getElementById('domicilio').value.trim(),
+      emergenciaNombre: document.getElementById('emergenciaNombre').value.trim(),
+      emergenciaParentesco: document.getElementById('emergenciaParentesco').value.trim(),
+      emergenciaTel: document.getElementById('emergenciaTel').value.trim(),
+      tallaCamisa: document.getElementById('tallaCamisa').value,
+      tallaPantalon: document.getElementById('tallaPantalon').value.trim(),
+      tallaChamarra: document.getElementById('tallaChamarra').value,
+      tallaCalzado: document.getElementById('tallaCalzado').value.trim(),
+      documentos: docsMarcados,
+      ben1Nombre: document.getElementById('ben1Nombre').value.trim(),
+      ben1Parentesco: document.getElementById('ben1Parentesco').value.trim(),
+      ben1Tel: document.getElementById('ben1Tel').value.trim(),
+      ben1Pct: document.getElementById('ben1Pct').value,
+      ben2Nombre: document.getElementById('ben2Nombre').value.trim(),
+      ben2Parentesco: document.getElementById('ben2Parentesco').value.trim(),
+      ben2Tel: document.getElementById('ben2Tel').value.trim(),
+      ben2Pct: document.getElementById('ben2Pct').value,
+      firmaElemento: document.getElementById('canvasElemento').toDataURL('image/png'),
+      firmaRH: document.getElementById('canvasRH').toDataURL('image/png')
+    };
+
+    const idx = expedientes.findIndex(x => x.id === id);
+    if (idx >= 0) {
+      expedientes[idx] = data;
+    } else {
+      expedientes.unshift(data);
+    }
+
+    document.getElementById('expedienteId').value = id;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(expedientes));
+    renderizarDirectorio();
+    alert('✔ Expediente guardado correctamente.');
+  }
+
+  function cargarExpediente(id) {
+    const exp = expedientes.find(x => x.id === id);
+    if (!exp) return;
+
+    document.getElementById('expedienteId').value = exp.id;
+    fotoBase64 = exp.foto || '';
+    mostrarFoto(fotoBase64);
+
+    const campos = [
+      'nombreCompleto', 'numEmpleado', 'fechaIngreso', 'puesto', 'servicioAsignado',
+      'curp', 'rfc', 'nss', 'fechaNacimiento', 'estadoCivil', 'tipoSangre',
+      'telefonoCel', 'correo', 'domicilio', 'emergenciaNombre', 'emergenciaParentesco',
+      'emergenciaTel', 'tallaCamisa', 'tallaPantalon', 'tallaChamarra', 'tallaCalzado',
+      'ben1Nombre', 'ben1Parentesco', 'ben1Tel', 'ben1Pct',
+      'ben2Nombre', 'ben2Parentesco', 'ben2Tel', 'ben2Pct'
+    ];
+    campos.forEach(c => {
+      if (document.getElementById(c)) document.getElementById(c).value = exp[c] || '';
+    });
+
+    document.querySelectorAll('#checklistDocs input[type="checkbox"]').forEach(chk => {
+      chk.checked = (exp.documentos || []).includes(chk.value);
+    });
+    actualizarChecklistUI();
+    actualizarPorcentaje();
+
+    cargarImagenEnCanvas('canvasElemento', exp.firmaElemento);
+    cargarImagenEnCanvas('canvasRH', exp.firmaRH);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function eliminarExpediente(id) {
+    if (!confirm('¿Eliminar permanentemente este expediente?')) return;
+    expedientes = expedientes.filter(x => x.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(expedientes));
+    renderizarDirectorio();
+  }
+
+  function nuevoExpediente() {
+    document.getElementById('formExpediente').reset();
+    document.getElementById('expedienteId').value = '';
+    document.getElementById('fechaIngreso').value = new Date().toISOString().split('T')[0];
+    fotoBase64 = '';
+    mostrarFoto('');
+    actualizarChecklistUI();
+    actualizarPorcentaje();
+    limpiarCanvas('canvasElemento');
+    limpiarCanvas('canvasRH');
+  }
+
+  function cargarListaExpedientes() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try { expedientes = JSON.parse(raw) || []; } catch (e) {}
+    }
+    renderizarDirectorio();
+  }
+
+  function renderizarDirectorio() {
+    const tbody = document.getElementById('tablaExpedientes');
+    document.getElementById('totalGuardados').textContent = expedientes.length;
+    tbody.innerHTML = '';
+
+    if (!expedientes.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:16px;">No hay expedientes guardados aún.</td></tr>';
+      return;
+    }
+
+    expedientes.forEach(e => {
+      const pct = Math.round(((e.documentos || []).length / 9) * 100);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${esc(e.numEmpleado)}</strong></td>
+        <td>${esc(e.nombreCompleto)}</td>
+        <td>${esc(e.puesto)}<br><small style="color:#64748b">${esc(e.servicioAsignado)}</small></td>
+        <td>${esc(e.telefonoCel)}</td>
+        <td><strong>${pct}%</strong></td>
+        <td>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-primary btn-sm" onclick="cargarExpediente(${e.id})">Ver / Editar</button>
+            <button type="button" class="btn-danger btn-sm" onclick="eliminarExpediente(${e.id})">✕</button>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function exportarDirectorioCSV() {
+    if (!expedientes.length) return alert('No hay expedientes guardados para exportar.');
+    let csv = '\uFEFFNo. Empleado,Nombre Completo,Fecha Ingreso,Puesto,Servicio,CURP,RFC,NSS,Teléfono,Domicilio,Contacto Emergencia,Tel Emergencia,Talla Camisa,Pantalón,Calzado,Beneficiario 1,Tel Beneficiario,Documentos (%)\n';
+    expedientes.forEach(e => {
+      const pct = Math.round(((e.documentos || []).length / 9) * 100);
+      csv += `"${e.numEmpleado}","${e.nombreCompleto}","${e.fechaIngreso}","${e.puesto}","${e.servicioAsignado}","${e.curp}","${e.rfc}","${e.nss}","${e.telefonoCel}","${e.domicilio}","${e.emergenciaNombre} (${e.emergenciaParentesco})","${e.emergenciaTel}","${e.tallaCamisa}","${e.tallaPantalon}","${e.tallaCalzado}","${e.ben1Nombre} (${e.ben1Pct}%)","${e.ben1Tel}","${pct}%"\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Plantilla_Elementos_ELEMSEGPRIV.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>'"]/g, t => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[t]));
+  }
+
+  function inicializarCanvas(id) {
+    const c = document.getElementById(id);
+    const ctx = c.getContext('2d');
+    let pintando = false;
+
+    const ajustar = () => {
+      const r = c.getBoundingClientRect();
+      c.width = r.width || 420;
+      c.height = r.height || 110;
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#0f2342';
+    };
+    ajustar();
+
+    const pos = (e) => {
+      const r = c.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: cx - r.left, y: cy - r.top };
+    };
+
+    const start = (e) => { pintando = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+    const move = (e) => { if (!pintando) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
+    const stop = () => { pintando = false; };
+
+    c.addEventListener('mousedown', start);
+    c.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', stop);
+    c.addEventListener('touchstart', start, { passive: false });
+    c.addEventListener('touchmove', move, { passive: false });
+    c.addEventListener('touchend', stop);
+  }
+
+  function limpiarCanvas(id) {
+    const c = document.getElementById(id);
+    c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  }
+
+  function cargarImagenEnCanvas(id, dataUrl) {
+    limpiarCanvas(id);
+    if (!dataUrl) return;
+    const c = document.getElementById(id);
+    const img = new Image();
+    img.onload = () => c.getContext('2d').drawImage(img, 0, 0);
+    img.src = dataUrl;
+  }
+</script>
+</body>
+</html>

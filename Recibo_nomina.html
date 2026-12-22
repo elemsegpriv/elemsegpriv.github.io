@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Recibo de Nómina y Dispersión de Pago - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv contiene el recibo nomina de cada elemento en elemenxium seguridad privada." />  
+
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Recibo_nomina">
+    <meta property="og:title" content="Recibo de Nómina y Dispersión de Pago - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv contiene el recibo nomina de cada elemento en elemenxium seguridad privada.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Recibo_nomina">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Recibo de Nómina y Dispersión de Pago - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Recibo_nomina">
+    <meta name="twitter:title" content="Recibo de Nómina y Dispersión de Pago - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv contiene el recibo nomina de cada elemento en elemenxium seguridad privada.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+<div class="container">
+  <!-- Barra de Control -->
+  <div class="toolbar no-print">
+    <div class="btn-group">
+      <button type="button" class="btn-success" onclick="guardarRecibo()">💾 Guardar Recibo</button>
+      <button type="button" class="btn-primary" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+      <button type="button" class="btn-secondary" onclick="nuevoRecibo()">➕ Nuevo Recibo</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn-secondary" onclick="exportarNominaCSV()">📊 Exportar Dispersión Excel (CSV)</button>
+    </div>
+  </div>
+
+  <!-- Comprobante de Pago -->
+  <main class="receipt-card">
+    <header class="receipt-header">
+      <div class="brand">
+        <img src="https://elemsegpriv.com" alt="Logo DADIRUGES ELEMSEGPRIV" onerror="this.style.display='none'">
+        <div class="brand-info">
+          <h1>COMPROBANTE DE PAGO Y DISPERSIÓN DE NÓMINA</h1>
+          <p>DADIRUGES S.A. DE C.V. &bull; ELEMSEGPRIV &bull; Ciudad de México</p>
+        </div>
+      </div>
+
+      <div class="folio-box">
+        <label for="folioRecibo">Folio Interno</label>
+        <input type="text" id="folioRecibo" value="NOM-0001">
+      </div>
+    </header>
+
+    <!-- Datos del Elemento y Periodo -->
+    <div class="section-banner">Datos del Elemento y Periodo de Pago</div>
+    <div class="grid-3">
+      <div class="field span-2">
+        <label for="nombreElemento">Nombre Completo del Elemento *</label>
+        <input type="text" id="nombreElemento" placeholder="Apellido paterno, materno y nombre(s)">
+      </div>
+      <div class="field">
+        <label for="numEmpleado">No. de Empleado</label>
+        <input type="text" id="numEmpleado" placeholder="EMP-0001">
+      </div>
+
+      <div class="field span-2">
+        <label for="servicio">Servicio / Residencial Asignado</label>
+        <input type="text" id="servicio" placeholder="Nombre del residencial o condominio">
+      </div>
+      <div class="field">
+        <label for="puesto">Puesto / Categoría</label>
+        <select id="puesto">
+          <option value="Guardia Intramuros">Guardia Intramuros</option>
+          <option value="Jefe de Turno">Jefe de Turno</option>
+          <option value="Supervisor Operativo">Supervisor Operativo</option>
+          <option value="Monitorista CCTV">Monitorista CCTV</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="esquemaPago">Esquema / Periodo</label>
+        <select id="esquemaPago">
+          <option value="Quincenal">Quincenal</option>
+          <option value="Semanal">Semanal</option>
+          <option value="Mensual">Mensual</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="periodoDel">Periodo Del *</label>
+        <input type="date" id="periodoDel">
+      </div>
+      <div class="field">
+        <label for="periodoAl">Al *</label>
+        <input type="date" id="periodoAl">
+      </div>
+
+      <div class="field" style="grid-column: 1 / -1;">
+        <label for="metodoPago">Forma de Pago / Cuenta o CLABE de Dispersión</label>
+        <input type="text" id="metodoPago" placeholder="Ej. Transferencia SPEI - Banco BBVA - Terminación ****1234">
+      </div>
+    </div>
+
+    <!-- Desglose Percepciones y Deducciones -->
+    <div class="section-banner">Desglose de Percepciones y Deducciones (M.N.)</div>
+    <div class="grid-2">
+      <!-- Percepciones -->
+      <div class="concept-box">
+        <div class="concept-header percepciones">➕ Percepciones</div>
+
+        <div class="concept-row">
+          <span>Salario Base del Periodo</span>
+          <input type="number" id="salarioBase" value="0" min="0" step="0.01" oninput="recalcularTotales()">
+        </div>
+
+        <div class="concept-row" style="flex-wrap: wrap;">
+          <div>
+            <div>Turnos Extras / Dobletes</div>
+            <div class="extra-calc">
+              <input type="number" id="cantTurnosExtras" value="0" min="0" step="0.5" oninput="calcularTurnosExtras()"> turnos &times; $
+              <input type="number" id="tarifaTurnoExtra" value="0" min="0" step="10" oninput="calcularTurnosExtras()">
+            </div>
+          </div>
+          <input type="number" id="montoTurnosExtras" value="0" min="0" step="0.01" oninput="recalcularTotales()">
+        </div>
+
+        <div class="concept-row">
+          <span>Bono de Asistencia y Puntualidad</span>
+          <input type="number" id="bonoAsistencia" value="0" min="0" step="0.01" oninput="recalcularTotales()">
+        </div>
+
+        <div class="concept-row">
+          <input type="text" id="otroIngresoConcepto" class="concept-label" value="Otro bono / Apoyo de transporte">
+          <input type="number" id="otroIngresoMonto" value="0" min="0" step="0.01" oninput="recalcularTotales()">
+        </div>
+
+        <div class="subtotal-row">
+          <span>TOTAL PERCEPCIONES:</span>
+          <span id="totalPercepciones">$0.00</span>
+        </div>
+      </div>
+
+      <!-- Deducciones -->
+      <div class="concept-box">
+        <div class="concept-header deducciones">➖ Deducciones / Descuentos</div>
+
+        <div class="concept-row">
+          <span>Descuento por Faltas Injustificadas</span>
+          <input type="number" id="descFaltas" value="0" min="0" step="0.01" oninput="recalcularTotales()">
+        </div>
+
+        <div class="concept-row">
+          <span>Descuento por Retardos</span>
+          <input type="number" id="descRetardos" value="0" min="0" step="0.01" oninput="recalcularTotales()">
+        </div>
+
+        <div class="concept-row">
+          <span>Préstamo / Anticipo de Nómina</span>
+          <input type="number" id="descPrestamo" value="0" min="0" step="0.01" oninput="recalcularTotales()">
+        </div>
+
+        <div class="concept-row">
+          <input type="text" id="otroDescConcepto" class="concept-label" value="Otro descuento / Reposición">
+          <input type="number" id="otroDescMonto" value="0" min="0" step="0.01" oninput="recalcularTotales()">
+        </div>
+
+        <div class="subtotal-row">
+          <span>TOTAL DEDUCCIONES:</span>
+          <span id="totalDeducciones">$0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Neto a Pagar -->
+    <div class="net-box">
+      <div class="net-words">
+        <span>Importe neto con letra:</span>
+        <strong id="netoLetra">(CERO PESOS 00/100 M.N.)</strong>
+      </div>
+      <div class="net-amount">
+        <span>Neto a Recibir</span>
+        <strong id="netoPagar">$0.00</strong>
+      </div>
+    </div>
+
+    <!-- Conformidad y Firmas -->
+    <p class="legal-note">
+      Recibí de <strong>DADIRUGES S.A. DE C.V.</strong> la cantidad neta señalada en el presente comprobante por concepto de salarios, turnos extraordinarios y bonos correspondientes al periodo indicado, manifestando mi plena conformidad con las percepciones y deducciones aplicadas, sin que se me adeude cantidad alguna hasta la fecha.
+    </p>
+
+    <div class="sig-grid">
+      <div class="sig-pad-box">
+        <label>Firma de Recibido y Conformidad del Elemento</label>
+        <canvas id="canvasFirmaRecibo" class="sig-pad"></canvas>
+        <div id="pieFirmaElemento" style="font-size:0.78rem; font-weight:700; color:var(--primary);">Nombre y firma del guardia</div>
+        <button type="button" class="btn-secondary btn-sm no-print" style="margin-top:5px;" onclick="limpiarCanvas('canvasFirmaRecibo')">Borrar firma</button>
+      </div>
+
+      <div class="sig-admin-box">
+        <div class="sig-line">ADMINISTRACIÓN / NÓMINAS</div>
+        <div style="font-size:0.78rem; color:#64748b;"><strong>DADIRUGES S.A. DE C.V. &bull; ELEMSEGPRIV</strong></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Historial Guardado -->
+  <section class="history-card no-print">
+    <div class="section-banner">Historial de Recibos Generados (<span id="conteoHistorial">0</span>)</div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Folio</th>
+            <th>Elemento</th>
+            <th>Periodo</th>
+            <th>Percepciones</th>
+            <th>Deducciones</th>
+            <th>Neto Pagado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaHistorial">
+          <tr><td colspan="7" style="text-align:center; color:#64748b; padding:14px;">Sin recibos guardados aún.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+  <style>
+    :root {
+      --primary: #0f2342;
+      --primary-light: #1e3a6d;
+      --gold: #c59b27;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-text: #15803d;
+      --danger-bg: #fee2e2;
+      --danger-text: #b91c1c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.45;
+      zoom:75%;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    /* Barra de herramientas */
+    .toolbar {
+      background: var(--card);
+      padding: 12px 18px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-success { background: #15803d; color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-secondary { background: #e2e8f0; color: #334155; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    /* Recibo Principal */
+    .receipt-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 26px 32px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .receipt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { height: 62px; width: auto; object-fit: contain; }
+    .brand-info h1 { font-size: 1.15rem; color: var(--primary); font-weight: 700; }
+    .brand-info p { font-size: 0.84rem; color: #64748b; }
+
+    .folio-box {
+      text-align: right;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 6px;
+    }
+
+    .folio-box label { display: block; font-size: 0.72rem; color: #64748b; font-weight: 700; text-transform: uppercase; }
+    .folio-box input {
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: right;
+      font-size: 0.95rem;
+      width: 130px;
+    }
+
+    /* Datos del Elemento y Periodo */
+    .section-banner {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.span-2 { grid-column: span 2; }
+
+    label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    /* Tabla Percepciones vs Deducciones */
+    .concept-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .concept-header {
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+    }
+
+    .concept-header.percepciones { background: var(--ok-bg); color: var(--ok-text); }
+    .concept-header.deducciones { background: var(--danger-bg); color: var(--danger-text); }
+
+    .concept-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-top: 1px solid #e2e8f0;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .concept-row input[type="number"] {
+      width: 125px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .concept-row input.concept-label {
+      border: none;
+      border-bottom: 1px dashed #94a3b8;
+      background: transparent;
+      padding: 2px 4px;
+      font-size: 0.86rem;
+    }
+
+    .extra-calc {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: #475569;
+    }
+
+    .extra-calc input {
+      width: 58px !important;
+      text-align: center !important;
+      padding: 4px !important;
+    }
+
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 12px;
+      background: #f8fafc;
+      border-top: 1.5px solid var(--border);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Resumen Neto */
+    .net-box {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .net-words { font-size: 0.85rem; color: #334155; }
+    .net-words strong { display: block; color: var(--primary); font-size: 0.92rem; margin-top: 2px; }
+
+    .net-amount {
+      text-align: right;
+    }
+    .net-amount span { font-size: 0.78rem; text-transform: uppercase; font-weight: 700; color: #64748b; display: block; }
+    .net-amount strong { font-size: 1.55rem; color: var(--primary); }
+
+    /* Leyenda y Firmas */
+    .legal-note {
+      font-size: 0.8rem;
+      color: #475569;
+      text-align: justify;
+      margin: 14px 0;
+      line-height: 1.4;
+    }
+
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      margin-top: 10px;
+      align-items: end;
+    }
+
+    .sig-pad-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      background: #fcfcfc;
+      text-align: center;
+    }
+
+    canvas.sig-pad {
+      width: 100%;
+      height: 100px;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 5px;
+      background: #fff;
+      touch-action: none;
+      cursor: crosshair;
+      margin: 5px 0;
+    }
+
+    .sig-admin-box {
+      text-align: center;
+      padding-bottom: 10px;
+    }
+
+    .sig-line {
+      border-top: 1px solid #334155;
+      padding-top: 6px;
+      margin-top: 55px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--primary);
+    }
+
+    /* Historial guardado */
+    .history-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .table-wrapper { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th { background: #e2e8f0; color: var(--primary); text-align: left; padding: 8px 10px; font-size: 0.76rem; text-transform: uppercase; }
+    td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print, .toolbar, .history-card { display: none !important; }
+      .receipt-card { box-shadow: none; border: 1px solid #cbd5e1; padding: 16px 20px; }
+      .section-banner, .concept-header.percepciones, .concept-header.deducciones {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      input, select {
+        border: none !important;
+        background: transparent !important;
+        padding: 1px 2px !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .grid-3, .grid-2, .sig-grid { grid-template-columns: 1fr; }
+      .field.span-2 { grid-column: 1; }
+    }
+  </style>
+<script>
+  const STORAGE_KEY = 'elemsegpriv_recibos_nomina_v1';
+  let historial = [];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    inicializarCanvas('canvasFirmaRecibo');
+    cargarHistorial();
+    establecerFechasPorDefecto();
+
+    document.getElementById('nombreElemento').addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      document.getElementById('pieFirmaElemento').textContent = val ? val.toUpperCase() : 'Nombre y firma del guardia';
+    });
+  });
+
+  function establecerFechasPorDefecto() {
+    const hoy = new Date();
+    const yyyy = hoy.getFullYear();
+    const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dia = hoy.getDate();
+
+    if (dia <= 15) {
+      document.getElementById('periodoDel').value = `${yyyy}-${mm}-01`;
+      document.getElementById('periodoAl').value = `${yyyy}-${mm}-15`;
+    } else {
+      const ultimoDia = new Date(yyyy, hoy.getMonth() + 1, 0).getDate();
+      document.getElementById('periodoDel').value = `${yyyy}-${mm}-16`;
+      document.getElementById('periodoAl').value = `${yyyy}-${mm}-${ultimoDia}`;
+    }
+  }
+
+  function calcularTurnosExtras() {
+    const cant = parseFloat(document.getElementById('cantTurnosExtras').value) || 0;
+    const tarifa = parseFloat(document.getElementById('tarifaTurnoExtra').value) || 0;
+    document.getElementById('montoTurnosExtras').value = (cant * tarifa).toFixed(2);
+    recalcularTotales();
+  }
+
+  function recalcularTotales() {
+    const base = parseFloat(document.getElementById('salarioBase').value) || 0;
+    const extras = parseFloat(document.getElementById('montoTurnosExtras').value) || 0;
+    const bono = parseFloat(document.getElementById('bonoAsistencia').value) || 0;
+    const otroIng = parseFloat(document.getElementById('otroIngresoMonto').value) || 0;
+
+    const faltas = parseFloat(document.getElementById('descFaltas').value) || 0;
+    const retardos = parseFloat(document.getElementById('descRetardos').value) || 0;
+    const prestamo = parseFloat(document.getElementById('descPrestamo').value) || 0;
+    const otroDesc = parseFloat(document.getElementById('otroDescMonto').value) || 0;
+
+    const totalPerc = base + extras + bono + otroIng;
+    const totalDed = faltas + retardos + prestamo + otroDesc;
+    const neto = Math.max(0, totalPerc - totalDed);
+
+    document.getElementById('totalPercepciones').textContent = formatearMoneda(totalPerc);
+    document.getElementById('totalDeducciones').textContent = formatearMoneda(totalDed);
+    document.getElementById('netoPagar').textContent = formatearMoneda(neto);
+    document.getElementById('netoLetra').textContent = `(${numeroALetrasMXN(neto)})`;
+  }
+
+  function formatearMoneda(num) {
+    return '$' + num.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function guardarRecibo() {
+    const nombre = document.getElementById('nombreElemento').value.trim();
+    if (!nombre) {
+      alert('Por favor ingresa el Nombre Completo del Elemento.');
+      return;
+    }
+
+    const recibo = {
+      id: Date.now(),
+      folio: document.getElementById('folioRecibo').value.trim(),
+      nombreElemento: nombre,
+      numEmpleado: document.getElementById('numEmpleado').value.trim(),
+      servicio: document.getElementById('servicio').value.trim(),
+      puesto: document.getElementById('puesto').value,
+      esquemaPago: document.getElementById('esquemaPago').value,
+      periodoDel: document.getElementById('periodoDel').value,
+      periodoAl: document.getElementById('periodoAl').value,
+      metodoPago: document.getElementById('metodoPago').value.trim(),
+      salarioBase: parseFloat(document.getElementById('salarioBase').value) || 0,
+      cantTurnosExtras: parseFloat(document.getElementById('cantTurnosExtras').value) || 0,
+      tarifaTurnoExtra: parseFloat(document.getElementById('tarifaTurnoExtra').value) || 0,
+      montoTurnosExtras: parseFloat(document.getElementById('montoTurnosExtras').value) || 0,
+      bonoAsistencia: parseFloat(document.getElementById('bonoAsistencia').value) || 0,
+      otroIngresoConcepto: document.getElementById('otroIngresoConcepto').value.trim(),
+      otroIngresoMonto: parseFloat(document.getElementById('otroIngresoMonto').value) || 0,
+      descFaltas: parseFloat(document.getElementById('descFaltas').value) || 0,
+      descRetardos: parseFloat(document.getElementById('descRetardos').value) || 0,
+      descPrestamo: parseFloat(document.getElementById('descPrestamo').value) || 0,
+      otroDescConcepto: document.getElementById('otroDescConcepto').value.trim(),
+      otroDescMonto: parseFloat(document.getElementById('otroDescMonto').value) || 0,
+      totalPercepciones: document.getElementById('totalPercepciones').textContent,
+      totalDeducciones: document.getElementById('totalDeducciones').textContent,
+      netoPagar: document.getElementById('netoPagar').textContent,
+      firma: document.getElementById('canvasFirmaRecibo').toDataURL('image/png')
+    };
+
+    historial.unshift(recibo);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(historial));
+    renderizarHistorial();
+    alert('✔ Recibo de pago guardado correctamente.');
+  }
+
+  function cargarRecibo(id) {
+    const r = historial.find(x => x.id === id);
+    if (!r) return;
+
+    const campos = [
+      'folioRecibo', 'nombreElemento', 'numEmpleado', 'servicio', 'puesto',
+      'esquemaPago', 'periodoDel', 'periodoAl', 'metodoPago', 'salarioBase',
+      'cantTurnosExtras', 'tarifaTurnoExtra', 'montoTurnosExtras', 'bonoAsistencia',
+      'otroIngresoConcepto', 'otroIngresoMonto', 'descFaltas', 'descRetardos',
+      'descPrestamo', 'otroDescConcepto', 'otroDescMonto'
+    ];
+    campos.forEach(c => {
+      const key = c === 'folioRecibo' ? 'folio' : c;
+      if (document.getElementById(c)) document.getElementById(c).value = r[key] ?? '';
+    });
+
+    document.getElementById('pieFirmaElemento').textContent = r.nombreElemento.toUpperCase();
+    recalcularTotales();
+
+    limpiarCanvas('canvasFirmaRecibo');
+    if (r.firma) {
+      const img = new Image();
+      img.onload = () => document.getElementById('canvasFirmaRecibo').getContext('2d').drawImage(img, 0, 0);
+      img.src = r.firma;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function eliminarRecibo(id) {
+    if (!confirm('¿Eliminar este recibo del historial?')) return;
+    historial = historial.filter(x => x.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(historial));
+    renderizarHistorial();
+  }
+
+  function nuevoRecibo() {
+    const siguienteNum = String(historial.length + 1).padStart(4, '0');
+    document.getElementById('folioRecibo').value = `NOM-${siguienteNum}`;
+    ['nombreElemento', 'numEmpleado', 'servicio', 'metodoPago'].forEach(id => document.getElementById(id).value = '');
+    ['salarioBase', 'cantTurnosExtras', 'tarifaTurnoExtra', 'montoTurnosExtras', 'bonoAsistencia', 'otroIngresoMonto', 'descFaltas', 'descRetardos', 'descPrestamo', 'otroDescMonto'].forEach(id => document.getElementById(id).value = '0');
+    document.getElementById('pieFirmaElemento').textContent = 'Nombre y firma del guardia';
+    limpiarCanvas('canvasFirmaRecibo');
+    recalcularTotales();
+  }
+
+  function cargarHistorial() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try { historial = JSON.parse(raw) || []; } catch (e) {}
+    }
+    if (historial.length > 0) {
+      document.getElementById('folioRecibo').value = `NOM-${String(historial.length + 1).padStart(4, '0')}`;
+    }
+    renderizarHistorial();
+  }
+
+  function renderizarHistorial() {
+    const tbody = document.getElementById('tablaHistorial');
+    document.getElementById('conteoHistorial').textContent = historial.length;
+    tbody.innerHTML = '';
+
+    if (!historial.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:14px;">Sin recibos guardados aún.</td></tr>';
+      return;
+    }
+
+    historial.forEach(r => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${esc(r.folio)}</strong></td>
+        <td>${esc(r.nombreElemento)}<br><small style="color:#64748b">${esc(r.servicio)}</small></td>
+        <td><small>${r.periodoDel} al ${r.periodoAl}</small></td>
+        <td>${r.totalPercepciones}</td>
+        <td>${r.totalDeducciones}</td>
+        <td><strong>${r.netoPagar}</strong></td>
+        <td>
+          <div style="display:flex; gap:5px;">
+            <button type="button" class="btn-primary btn-sm" onclick="cargarRecibo(${r.id})">Ver</button>
+            <button type="button" class="btn-danger btn-sm" onclick="eliminarRecibo(${r.id})">✕</button>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function exportarNominaCSV() {
+    if (!historial.length) return alert('No hay recibos guardados para exportar.');
+    let csv = '\uFEFFFolio,No. Empleado,Nombre Elemento,Servicio,Puesto,Periodo Del,Periodo Al,Forma Pago,Salario Base,Turnos Extras,Bono Asistencia,Otros Ingresos,Faltas,Retardos,Préstamo,Otros Descuentos,Neto Pagado\n';
+    historial.forEach(r => {
+      csv += `"${r.folio}","${r.numEmpleado}","${r.nombreElemento}","${r.servicio}","${r.puesto}","${r.periodoDel}","${r.periodoAl}","${r.metodoPago}",${r.salarioBase},${r.montoTurnosExtras},${r.bonoAsistencia},${r.otroIngresoMonto},${r.descFaltas},${r.descRetardos},${r.descPrestamo},${r.otroDescMonto},"${r.netoPagar}"\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Dispersion_Nomina_ELEMSEGPRIV.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function numeroALetrasMXN(cantidad) {
+    const entero = Math.floor(cantidad);
+    const centavos = Math.round((cantidad - entero) * 100);
+    const centavosStr = String(centavos).padStart(2, '0');
+    const letras = convertirEntero(entero);
+    const moneda = entero === 1 ? 'PESO' : 'PESOS';
+    return `${letras} ${moneda} ${centavosStr}/100 M.N.`;
+  }
+
+  function convertirEntero(n) {
+    if (n === 0) return 'CERO';
+    if (n === 100) return 'CIEN';
+
+    const unidades = ['', 'UN', 'DOS', 'TRES', 'CUATRO', 'CINCO', 'SEIS', 'SIETE', 'OCHO', 'NUEVE'];
+    const especiales = ['DIEZ', 'ONCE', 'DOCE', 'TRECE', 'CATORCE', 'QUINCE', 'DIECISÉIS', 'DIECISIETE', 'DIECIOCHO', 'DIECINUEVE'];
+    const decenas = ['', '', 'VEINTE', 'TREINTA', 'CUARENTA', 'CINCUENTA', 'SESENTA', 'SETENTA', 'OCHENTA', 'NOVENTA'];
+    const centenas = ['', 'CIENTO', 'DOSCIENTOS', 'TRESCIENTOS', 'CUATROCIENTOS', 'QUINIENTOS', 'SEISCIENTOS', 'SETECIENTOS', 'OCHOCIENTOS', 'NOVECIENTOS'];
+
+    if (n < 10) return unidades[n];
+    if (n < 20) return especiales[n - 10];
+    if (n < 30) return n === 20 ? 'VEINTE' : 'VEINTI' + unidades[n - 20];
+    if (n < 100) {
+      const d = Math.floor(n / 10);
+      const u = n % 10;
+      return decenas[d] + (u > 0 ? ' Y ' + unidades[u] : '');
+    }
+    if (n < 1000) {
+      const c = Math.floor(n / 100);
+      const resto = n % 100;
+      return centenas[c] + (resto > 0 ? ' ' + convertirEntero(resto) : '');
+    }
+    if (n < 1000000) {
+      const miles = Math.floor(n / 1000);
+      const resto = n % 1000;
+      const strMiles = miles === 1 ? 'MIL' : convertirEntero(miles) + ' MIL';
+      return strMiles + (resto > 0 ? ' ' + convertirEntero(resto) : '');
+    }
+    return String(n);
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>'"]/g, t => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[t]));
+  }
+
+  function inicializarCanvas(id) {
+    const c = document.getElementById(id);
+    const ctx = c.getContext('2d');
+    let pintando = false;
+
+    const ajustar = () => {
+      const r = c.getBoundingClientRect();
+      c.width = r.width || 420;
+      c.height = r.height || 100;
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#0f2342';
+    };
+    ajustar();
+
+    const pos = (e) => {
+      const r = c.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: cx - r.left, y: cy - r.top };
+    };
+
+    const start = (e) => { pintando = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+    const move = (e) => { if (!pintando) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
+    const stop = () => { pintando = false; };
+
+    c.addEventListener('mousedown', start);
+    c.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', stop);
+    c.addEventListener('touchstart', start, { passive: false });
+    c.addEventListener('touchmove', move, { passive: false });
+    c.addEventListener('touchend', stop);
+  }
+
+  function limpiarCanvas(id) {
+    const c = document.getElementById(id);
+    c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  }
+</script>
+</body>
+</html>

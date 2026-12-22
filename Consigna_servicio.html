@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Consigna Específica del Servicio - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv contiene la consigna especifica del servicio elemenxium seguridad privada." />  
+
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Consigna_servicio">
+    <meta property="og:title" content="Consigna Específica del Servicio - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv contiene la consigna especifica del servicio elemenxium seguridad privada.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Consigna_servicio">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Consigna Específica del Servicio - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Consigna_servicio">
+    <meta name="twitter:title" content="Consigna Específica del Servicio - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv contiene la consigna especifica del servicio elemenxium seguridad privada.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+<div class="container">
+  <!-- Encabezado -->
+  <header class="header-card">
+    <div class="brand">
+      <img src="https://elemsegpriv.com" alt="Logo DADIRUGES ELEMSEGPRIV" onerror="this.style.display='none'">
+      <div class="brand-info">
+        <h1>CONSIGNA ESPECÍFICA DEL SERVICIO — ELEMSEGPRIV</h1>
+        <p>DADIRUGES S.A. DE C.V. &bull; Manual Operativo de Caseta &bull; CDMX</p>
+      </div>
+    </div>
+    <div style="text-align: right;">
+      <span id="badgeModo" style="background:#e0f2fe; color:#0369a1; padding:5px 12px; border-radius:999px; font-weight:700; font-size:0.8rem;">
+        ✏ Modo Edición
+      </span>
+    </div>
+  </header>
+
+  <!-- Barra de Control -->
+  <div class="toolbar no-print">
+    <div class="btn-group">
+      <select id="selectorConsignas" style="width: 230px; font-weight:600;" onchange="cargarConsignaSeleccionada()">
+        <option value="">-- Consignas Guardadas --</option>
+      </select>
+      <button type="button" class="btn-success" onclick="guardarConsigna()">💾 Guardar Servicio</button>
+      <button type="button" class="btn-secondary" onclick="nuevaConsigna()">➕ Nuevo</button>
+      <button type="button" class="btn-danger btn-sm" onclick="eliminarConsignaActual()">🗑</button>
+    </div>
+
+    <div class="btn-group">
+      <button type="button" class="btn-secondary" id="btnToggleModo" onclick="alternarModoConsulta()">👁 Modo Consulta Caseta</button>
+      <button type="button" class="btn-primary" onclick="window.print()">🖨 Imprimir / PDF</button>
+    </div>
+  </div>
+
+  <form id="formConsigna">
+    <input type="hidden" id="consignaId">
+
+    <!-- 1. IDENTIFICACIÓN DEL SERVICIO -->
+    <section class="card">
+      <div class="section-title">
+        <span>1. Identificación del Servicio y Esquema Operativo</span>
+        <span style="font-size:0.78rem;">Uso obligatorio en caseta</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="field span-2">
+          <label for="nombreServicio">Nombre del Residencial / Condominio *</label>
+          <input type="text" id="nombreServicio" required placeholder="Ej. Residencial Los Pinos / Condominio Reforma 240">
+        </div>
+        <div class="field">
+          <label for="alcaldiaColonia">Alcaldía / Colonia (CDMX)</label>
+          <input type="text" id="alcaldiaColonia" placeholder="Ej. Benito Juárez, Col. Del Valle">
+        </div>
+
+        <div class="field span-2">
+          <label for="direccionServicio">Dirección Completa</label>
+          <input type="text" id="direccionServicio" placeholder="Calle, número exterior, referencias de acceso">
+        </div>
+        <div class="field">
+          <label for="esquemaGuardias">Estado de Fuerza y Turnos</label>
+          <input type="text" id="esquemaGuardias" placeholder="Ej. 2 elementos por turno (12×12)">
+        </div>
+
+        <div class="field">
+          <label for="nombreAdmin">Administrador / Comité de Vigilancia</label>
+          <input type="text" id="nombreAdmin" placeholder="Nombre del contacto principal">
+        </div>
+        <div class="field">
+          <label for="telAdmin">Teléfono Administración</label>
+          <input type="tel" id="telAdmin" placeholder="55 0000 0000">
+        </div>
+        <div class="field">
+          <label for="supervisorAsignado">Supervisor DADIRUGES Asignado</label>
+          <input type="text" id="supervisorAsignado" placeholder="Nombre del supervisor operativo">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. REGLAS INTERNAS Y PROTOCOLOS -->
+    <section class="card">
+      <div class="section-title">
+        <span>2. Reglas Internas y Protocolos de Control</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Accesos -->
+        <div class="rule-box">
+          <div class="rule-header">🚪 Control de Accesos (Visitantes y Vehículos)</div>
+          <div class="field">
+            <label for="reglaAccesos">Protocolo de autorización y registro</label>
+            <textarea id="reglaAccesos" rows="3" placeholder="Ej. Anunciar toda visita vía interfon/teléfono. Solicitar identificación vigente para ingreso vehicular sin tag. Prohibido permitir acceso a vendedores ambulantes."></textarea>
+          </div>
+        </div>
+
+        <!-- Mudanzas -->
+        <div class="rule-box">
+          <div class="rule-header">🚚 Mudanzas, Fletes y Remodelaciones</div>
+          <div class="field">
+            <label for="horarioMudanzas">Días y horarios permitidos</label>
+            <input type="text" id="horarioMudanzas" placeholder="Ej. Lunes a viernes 09:00 a 17:00 hrs; sábados 09:00 a 14:00 hrs. Domingos prohibido.">
+          </div>
+          <div class="field">
+            <label for="reglaMudanzas">Requisitos obligatorios</label>
+            <textarea id="reglaMudanzas" rows="2" placeholder="Ej. Carta autorización firmada por Administración con 48 hrs de anticipación y depósito en garantía cubierto."></textarea>
+          </div>
+        </div>
+
+        <!-- Proveedores y Paquetería -->
+        <div class="rule-box">
+          <div class="rule-header">📦 Proveedores, Servicios y Paquetería</div>
+          <div class="field">
+            <label for="horarioProveedores">Horarios de proveedores / delivery</label>
+            <input type="text" id="horarioProveedores" placeholder="Ej. Gas, agua y mantenimiento 08:00 a 18:00 hrs. Repartidores de apps reciben en caseta.">
+          </div>
+          <div class="field">
+            <label for="reglaPaqueteria">Manejo de paquetería</label>
+            <textarea id="reglaPaqueteria" rows="2" placeholder="Ej. Recibir únicamente paquetes pagados previa autorización del residente; registrar en bitácora y recabar firma al entregar."></textarea>
+          </div>
+        </div>
+
+        <!-- Mascotas -->
+        <div class="rule-box">
+          <div class="rule-header">🐾 Reglamento de Mascotas</div>
+          <div class="field">
+            <label for="reglaMascotas">Tránsito en áreas comunes</label>
+            <textarea id="reglaMascotas" rows="4" placeholder="Ej. Mascotas siempre con correa en pasillos, elevadores y estacionamiento. Prohibido su ingreso a gimnasio o salón de usos múltiples. Dueño debe recoger heces de inmediato."></textarea>
+          </div>
+        </div>
+
+        <!-- Áreas comunes -->
+        <div class="rule-box">
+          <div class="rule-header">🏊 Áreas Comunes, Amenidades y Estacionamiento</div>
+          <div class="field">
+            <label for="reglaAreas">Horarios de cierre y uso de cajones</label>
+            <textarea id="reglaAreas" rows="3" placeholder="Ej. Gimnasio y roof garden cierran a las 22:00 hrs. Verificar que vehículos ocupen únicamente su cajón asignado sin invadir pasillos ni cajones de visita sin permiso."></textarea>
+          </div>
+        </div>
+
+        <!-- Rondines y Ruido -->
+        <div class="rule-box">
+          <div class="rule-header">🔦 Rondines, Ruido y Consignas Especiales</div>
+          <div class="field">
+            <label for="reglaRondines">Frecuencia de rondines y horario de silencio</label>
+            <textarea id="reglaRondines" rows="3" placeholder="Ej. Rondín perimetral cada 60 minutos (revisión de azotea, cuartos de máquinas y accesos). Horario de silencio a partir de las 22:00 hrs."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DIRECTORIO DE EMERGENCIA -->
+    <section class="card">
+      <div class="section-title emergency">
+        <span>3. Directorio de Emergencia (CDMX e Internos)</span>
+        <button type="button" class="btn-secondary btn-sm no-print" onclick="agregarFilaTelefono()">+ Agregar Teléfono</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Dependencia / Contacto</th>
+              <th style="width: 190px;">Teléfono</th>
+              <th>Cuándo llamar / Observaciones</th>
+              <th class="no-print" style="width: 120px; text-align:center;">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tablaTelefonos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. FIRMAS DE CONFORMIDAD -->
+    <section class="card">
+      <div class="section-title">
+        <span>4. Autorización y Conocimiento de Consigna</span>
+      </div>
+      <p style="font-size:0.84rem; color:#475569;">
+        El personal operativo de <strong>DADIRUGES S.A. DE C.V. • ELEMSEGPRIV</strong> asignado a este servicio declara conocer y aplicar estrictamente las consignas descritas en este documento.
+      </p>
+
+      <div class="sig-grid">
+        <div>
+          <div class="sig-line">OPERACIONES / SUPERVISIÓN</div>
+          <div class="sig-sub">DADIRUGES S.A. DE C.V.</div>
+        </div>
+        <div>
+          <div class="sig-line">ADMINISTRACIÓN / COMITÉ</div>
+          <div class="sig-sub">Vo.Bo. del Residencial</div>
+        </div>
+      </div>
+    </section>
+    <!-- 5. HISTORIAL DE CONSIGNAS GUARDADAS -->
+<section class="card no-print" style="margin-top: 24px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
+    <h2 style="margin: 0; font-size: 1.15rem; color: #0f2342;">5. Historial de Consignas Guardadas</h2>
+    <button type="button" class="btn-danger btn-sm" onclick="vaciarHistorialConsignas()">
+      🗑️ Vaciar Historial
+    </button>
+  </div>
+
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left;">
+      <thead>
+        <tr>
+          <th>Última Modificación</th>
+          <th>Residencial / Condominio</th>
+          <th>Alcaldía / Colonia</th>
+          <th>Esquema / Turnos</th>
+          <th>Supervisor Asignado</th>
+          <th style="text-align: center;">Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-historial-consignas">
+        <tr>
+          <td colspan="6" style="padding: 16px; text-align: center; color: #64748b;">
+            No hay consignas guardadas aún.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+  </form>
+</div>
+
+  <style>
+    :root {
+      --primary: #0f2342;
+      --primary-light: #1e3a6d;
+      --gold: #c59b27;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --ok-bg: #dcfce7;
+      --ok-text: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.45;
+      zoom:75%;
+    }
+
+    .container { max-width: 1050px; margin: 0 auto; }
+
+    /* Encabezado */
+    .header-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 18px 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--gold);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { height: 60px; width: auto; object-fit: contain; }
+    .brand-info h1 { font-size: 1.18rem; color: var(--primary); font-weight: 700; }
+    .brand-info p { font-size: 0.85rem; color: #64748b; }
+
+    /* Barra de acciones */
+    .toolbar {
+      background: var(--card);
+      padding: 12px 18px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    button {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-success { background: #15803d; color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-secondary { background: #e2e8f0; color: #334155; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    /* Tarjetas */
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 5px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-title.emergency {
+      background: var(--danger);
+    }
+
+    /* Grids y Campos */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.span-2 { grid-column: span 2; }
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    /* Bloques de Reglas Operativas */
+    .rule-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #fcfcfc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rule-header {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* Tabla de Teléfonos de Emergencia */
+    .table-wrapper { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th {
+      background: #f1f5f9;
+      color: var(--primary);
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--border);
+    }
+    td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+
+    .call-btn {
+      display: inline-block;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+    }
+
+    /* Firmas */
+    .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 25px; text-align: center; }
+    .sig-line { border-top: 1px solid #334155; padding-top: 6px; margin-top: 40px; font-weight: 700; font-size: 0.84rem; color: var(--primary); }
+    .sig-sub { font-size: 0.78rem; color: #64748b; }
+
+    /* Modo Consulta Rápida (Bloquea edición para evitar cambios accidentales en caseta) */
+    body.modo-consulta input,
+    body.modo-consulta textarea,
+    body.modo-consulta select:not(#selectorConsignas) {
+      background: transparent;
+      border-color: transparent;
+      border-bottom: 1px dashed #cbd5e1;
+      pointer-events: none;
+      font-weight: 500;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print, .toolbar { display: none !important; }
+      .card, .header-card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        padding: 12px;
+        margin-bottom: 10px;
+        break-inside: avoid;
+      }
+      .section-title, .section-title.emergency {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      input, textarea, select {
+        border: none !important;
+        background: transparent !important;
+        padding: 2px 0 !important;
+        resize: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .grid-3, .grid-2, .sig-grid { grid-template-columns: 1fr; }
+      .field.span-2 { grid-column: 1; }
+    }
+  </style>
+<script>
+  const STORAGE_KEY = 'elemsegpriv_consignas_v1';
+  let consignas = [];
+  let telefonosActuales = [];
+
+  const TELEFONOS_BASE_CDMX = [
+    { nombre: 'Emergencias Nacionales (Policía / Ambulancia / Bomberos)', tel: 'emergency services', nota: 'Urgencias médicas, delitos en curso o incendios' },
+    { nombre: 'SSC CDMX / Cuadrante Policial Local', tel: '55 5208 9898', nota: 'Contacto directo Secretaría de Seguridad Ciudadana CDMX' },
+    { nombre: 'Heroico Cuerpo de Bomberos CDMX', tel: '55 5768 3700', nota: 'Fugas de gas, cortocircuitos, caída de árboles o fuego' },
+    { nombre: 'Locatel CDMX / Protección Civil', tel: '55 5658 1111', nota: 'Orientación ciudadana, emergencias urbanas y protección civil' },
+    { nombre: 'Central de Operaciones DADIRUGES / Supervisor', tel: '', nota: 'Reportar cualquier incidencia relevante de inmediato' },
+    { nombre: 'Administración del Residencial', tel: '', nota: 'Autorizaciones extraordinarias y fallas de instalaciones' }
+  ];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    cargarConsignasStorage();
+    if (consignas.length > 0) {
+      document.getElementById('selectorConsignas').value = consignas[0].id;
+      cargarConsignaSeleccionada();
+    } else {
+      telefonosActuales = JSON.parse(JSON.stringify(TELEFONOS_BASE_CDMX));
+      renderizarTelefonos();
+    }
+  });
+
+  function renderizarTelefonos() {
+    const tbody = document.getElementById('tablaTelefonos');
+    tbody.innerHTML = '';
+
+    telefonosActuales.forEach((item, idx) => {
+      const telLimpio = (item.tel || '').replace(/[^0-9+]/g, '');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          <input type="text" value="${esc(item.nombre)}" onchange="actualizarTel(${idx}, 'nombre', this.value)" placeholder="Nombre contacto">
+        </td>
+        <td>
+          <input type="tel" value="${esc(item.tel)}" onchange="actualizarTel(${idx}, 'tel', this.value)" placeholder="55 0000 0000">
+        </td>
+        <td>
+          <input type="text" value="${esc(item.nota)}" onchange="actualizarTel(${idx}, 'nota', this.value)" placeholder="Motivo de llamada">
+        </td>
+        <td class="no-print" style="text-align:center; white-space:nowrap;">
+          ${telLimpio ? `<a href="tel:${telLimpio}" class="call-btn" title="Llamar ahora">📞 Llamar</a> ` : ''}
+          <button type="button" class="btn-danger btn-sm" onclick="eliminarTelefono(${idx})" title="Eliminar fila">✕</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function actualizarTel(idx, campo, valor) {
+    telefonosActuales[idx][campo] = valor;
+    if (campo === 'tel') renderizarTelefonos();
+  }
+
+  function agregarFilaTelefono() {
+    telefonosActuales.push({ nombre: '', tel: '', nota: '' });
+    renderizarTelefonos();
+  }
+
+  function eliminarTelefono(idx) {
+    telefonosActuales.splice(idx, 1);
+    renderizarTelefonos();
+  }
+
+  function guardarConsigna() {
+    const nombre = document.getElementById('nombreServicio').value.trim();
+    if (!nombre) {
+      alert('Por favor ingresa el Nombre del Residencial / Condominio.');
+      return;
+    }
+
+    const idExistente = document.getElementById('consignaId').value;
+    const id = idExistente ? Number(idExistente) : Date.now();
+
+    const data = {
+      id,
+      nombreServicio: nombre,
+      alcaldiaColonia: document.getElementById('alcaldiaColonia').value.trim(),
+      direccionServicio: document.getElementById('direccionServicio').value.trim(),
+      esquemaGuardias: document.getElementById('esquemaGuardias').value.trim(),
+      nombreAdmin: document.getElementById('nombreAdmin').value.trim(),
+      telAdmin: document.getElementById('telAdmin').value.trim(),
+      supervisorAsignado: document.getElementById('supervisorAsignado').value.trim(),
+      reglaAccesos: document.getElementById('reglaAccesos').value.trim(),
+      horarioMudanzas: document.getElementById('horarioMudanzas').value.trim(),
+      reglaMudanzas: document.getElementById('reglaMudanzas').value.trim(),
+      horarioProveedores: document.getElementById('horarioProveedores').value.trim(),
+      reglaPaqueteria: document.getElementById('reglaPaqueteria').value.trim(),
+      reglaMascotas: document.getElementById('reglaMascotas').value.trim(),
+      reglaAreas: document.getElementById('reglaAreas').value.trim(),
+      reglaRondines: document.getElementById('reglaRondines').value.trim(),
+      telefonos: telefonosActuales
+    };
+
+    const idx = consignas.findIndex(c => c.id === id);
+    if (idx >= 0) {
+      consignas[idx] = data;
+    } else {
+      consignas.unshift(data);
+    }
+
+    document.getElementById('consignaId').value = id;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(consignas));
+    actualizarSelector();
+    document.getElementById('selectorConsignas').value = id;
+    alert('✔ Consigna del servicio guardada correctamente.');
+  }
+
+  function cargarConsignaSeleccionada() {
+    const id = Number(document.getElementById('selectorConsignas').value);
+    if (!id) return;
+    const c = consignas.find(x => x.id === id);
+    if (!c) return;
+
+    document.getElementById('consignaId').value = c.id;
+    const campos = [
+      'nombreServicio', 'alcaldiaColonia', 'direccionServicio', 'esquemaGuardias',
+      'nombreAdmin', 'telAdmin', 'supervisorAsignado', 'reglaAccesos',
+      'horarioMudanzas', 'reglaMudanzas', 'horarioProveedores', 'reglaPaqueteria',
+      'reglaMascotas', 'reglaAreas', 'reglaRondines'
+    ];
+    campos.forEach(campo => {
+      document.getElementById(campo).value = c[campo] || '';
+    });
+
+    telefonosActuales = Array.isArray(c.telefonos) ? c.telefonos : JSON.parse(JSON.stringify(TELEFONOS_BASE_CDMX));
+    renderizarTelefonos();
+  }
+
+  function nuevaConsigna() {
+    document.getElementById('formConsigna').reset();
+    document.getElementById('consignaId').value = '';
+    document.getElementById('selectorConsignas').value = '';
+    telefonosActuales = JSON.parse(JSON.stringify(TELEFONOS_BASE_CDMX));
+    renderizarTelefonos();
+    if (document.body.classList.contains('modo-consulta')) alternarModoConsulta();
+  }
+
+  function eliminarConsignaActual() {
+    const id = Number(document.getElementById('consignaId').value);
+    if (!id) return alert('Selecciona una consigna guardada para eliminar.');
+    if (!confirm('¿Eliminar permanentemente esta consigna de servicio?')) return;
+    consignas = consignas.filter(c => c.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(consignas));
+    actualizarSelector();
+    nuevaConsigna();
+  }
+
+  function cargarConsignasStorage() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try { consignas = JSON.parse(raw) || []; } catch (e) {}
+    }
+    actualizarSelector();
+  }
+
+  function actualizarSelector() {
+    const sel = document.getElementById('selectorConsignas');
+    sel.innerHTML = '<option value="">-- Consignas Guardadas --</option>';
+    consignas.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = c.nombreServicio;
+      sel.appendChild(opt);
+    });
+  }
+
+  function alternarModoConsulta() {
+    const activo = document.body.classList.toggle('modo-consulta');
+    const btn = document.getElementById('btnToggleModo');
+    const badge = document.getElementById('badgeModo');
+    if (activo) {
+      btn.textContent = '✏ Volver a Editar';
+      badge.textContent = '🔒 Modo Consulta Caseta';
+      badge.style.background = '#dcfce7';
+      badge.style.color = '#15803d';
+    } else {
+      btn.textContent = '👁 Modo Consulta Caseta';
+      badge.textContent = '✏ Modo Edición';
+      badge.style.background = '#e0f2fe';
+      badge.style.color = '#0369a1';
+    }
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>'"]/g, t => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[t]));
+  }
+    // ==========================================
+  // 5. HISTORIAL DE CONSIGNAS GUARDADAS
+  // ==========================================
+  const HISTORIAL_CONSIGNAS_KEY = 'elemsegpriv_historial_consignas_v1';
+  let consignaEditandoId = null;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarHistorialConsignas);
+  } else {
+    iniciarHistorialConsignas();
+  }
+
+  function iniciarHistorialConsignas() {
+    renderizarHistorialConsignas();
+
+    const botones = Array.from(document.querySelectorAll('button'));
+    const btnGuardar = botones.find(b => b.textContent.includes('Guardar Servicio'));
+    const btnNuevo = botones.find(b => b.textContent.includes('Nuevo'));
+
+    if (btnGuardar && !btnGuardar.dataset.histConectado) {
+      btnGuardar.dataset.histConectado = 'true';
+      btnGuardar.addEventListener('click', () => {
+        setTimeout(guardarConsignaEnHistorial, 200);
+      });
+    }
+
+    if (btnNuevo && !btnNuevo.dataset.histConectado) {
+      btnNuevo.dataset.histConectado = 'true';
+      btnNuevo.addEventListener('click', () => {
+        consignaEditandoId = null;
+        renderizarHistorialConsignas();
+      });
+    }
+  }
+
+  function obtenerCamposConsigna() {
+    return Array.from(document.querySelectorAll('input, select, textarea')).filter(el => {
+      if (el.closest('.no-print')) return false;
+      if (['button', 'submit', 'hidden'].includes(el.type)) return false;
+      return true;
+    });
+  }
+
+  function guardarConsignaEnHistorial() {
+    const campos = obtenerCamposConsigna();
+    const textos = campos.filter(el => el.tagName === 'INPUT' && el.type === 'text');
+
+    const snapshot = campos.map((el, idx) => ({
+      idx,
+      id: el.id || '',
+      value: el.value
+    }));
+
+    const registro = {
+      id: consignaEditandoId || Date.now(),
+      fechaGuardado: new Date().toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }),
+      residencial: textos[0]?.value?.trim() || 'Servicio sin nombre',
+      alcaldia: textos[1]?.value?.trim() || 'CDMX',
+      turnos: textos[3]?.value?.trim() || 'No especificado',
+      supervisor: textos[6]?.value?.trim() || 'Sin asignar',
+      totalCampos: campos.length,
+      snapshot
+    };
+
+    let historial = JSON.parse(localStorage.getItem(HISTORIAL_CONSIGNAS_KEY)) || [];
+
+    if (consignaEditandoId) {
+      const idx = historial.findIndex(c => c.id === consignaEditandoId);
+      if (idx !== -1) historial[idx] = registro;
+      consignaEditandoId = null;
+    } else {
+      // Si ya existe un servicio con exactamente el mismo nombre, lo actualiza
+      const existenteIdx = historial.findIndex(
+        c => c.residencial.toLowerCase() === registro.residencial.toLowerCase()
+      );
+      if (existenteIdx !== -1) {
+        registro.id = historial[existenteIdx].id;
+        historial[existenteIdx] = registro;
+      } else {
+        historial.unshift(registro);
+      }
+    }
+
+    localStorage.setItem(HISTORIAL_CONSIGNAS_KEY, JSON.stringify(historial));
+    renderizarHistorialConsignas();
+  }
+
+  function renderizarHistorialConsignas() {
+    const tbody = document.getElementById('tbody-historial-consignas');
+    if (!tbody) return;
+
+    const historial = JSON.parse(localStorage.getItem(HISTORIAL_CONSIGNAS_KEY)) || [];
+
+    if (historial.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="6" style="padding: 16px; text-align: center; color: #64748b;">
+            No hay consignas guardadas aún.
+          </td>
+        </tr>`;
+      return;
+    }
+
+    tbody.innerHTML = historial.map(reg => `
+      <tr style="border-bottom: 1px solid #e2e8f0; background: ${consignaEditandoId === reg.id ? '#fef9c3' : 'transparent'};">
+        <td style="padding: 10px;">${reg.fechaGuardado}</td>
+        <td style="padding: 10px; font-weight: 600;">${reg.residencial}</td>
+        <td style="padding: 10px;">${reg.alcaldia}</td>
+        <td style="padding: 10px;">${reg.turnos}</td>
+        <td style="padding: 10px;">${reg.supervisor}</td>
+        <td style="padding: 10px; text-align: center; white-space: nowrap;">
+          <button type="button" onclick="cargarConsignaHistorial(${reg.id})" style="background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-right: 4px; font-weight: 500;">
+            ✏️ Editar / Ver
+          </button>
+          <button type="button" onclick="eliminarConsignaHistorial(${reg.id})" style="background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-weight: 500;">
+            🗑️ Eliminar
+          </button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function cargarConsignaHistorial(id) {
+    const historial = JSON.parse(localStorage.getItem(HISTORIAL_CONSIGNAS_KEY)) || [];
+    const reg = historial.find(c => c.id === id);
+    if (!reg || !reg.snapshot) return;
+
+    consignaEditandoId = reg.id;
+
+    // Ajusta filas del directorio de emergencia si se agregaron teléfonos extra
+    const btnAgregarTel = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Agregar Teléfono'));
+    let intentos = 0;
+    while (obtenerCamposConsigna().length < reg.totalCampos && btnAgregarTel && intentos < 30) {
+      btnAgregarTel.click();
+      intentos++;
+    }
+
+    const camposActuales = obtenerCamposConsigna();
+    reg.snapshot.forEach((dato, idx) => {
+      if (camposActuales[idx]) {
+        camposActuales[idx].value = dato.value;
+        camposActuales[idx].dispatchEvent(new Event('input', { bubbles: true }));
+        camposActuales[idx].dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+
+    renderizarHistorialConsignas();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    alert(`✏️ Consigna de "${reg.residencial}" cargada. Presiona "💾 Guardar Servicio" para actualizar cambios.`);
+  }
+
+  function eliminarConsignaHistorial(id) {
+    if (!confirm('¿Deseas eliminar esta consigna del historial?')) return;
+    let historial = JSON.parse(localStorage.getItem(HISTORIAL_CONSIGNAS_KEY)) || [];
+    historial = historial.filter(c => c.id !== id);
+    localStorage.setItem(HISTORIAL_CONSIGNAS_KEY, JSON.stringify(historial));
+    if (consignaEditandoId === id) consignaEditandoId = null;
+    renderizarHistorialConsignas();
+  }
+
+  function vaciarHistorialConsignas() {
+    if (!confirm('¿Estás seguro de eliminar TODO el historial de consignas?')) return;
+    localStorage.removeItem(HISTORIAL_CONSIGNAS_KEY);
+    consignaEditandoId = null;
+    renderizarHistorialConsignas();
+  }
+
+</script>
+</body>
+</html>

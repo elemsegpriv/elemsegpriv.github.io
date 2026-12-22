@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Reporte de Incidencias - Elemenxium Seguridad Privada</title>
+<meta name="description" content="Elemsegpriv registra un reporte de incidencias."/>  
+
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+<!--Generador pdf-->
+    <script src="https://cloudflare.com"></script>
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Reporte_incidencias">
+    <meta property="og:title" content="Reporte de Incidencias - Elemenxium Seguridad Privada">
+    <meta property="og:description" content="Elemsegpriv registra un reporte de incidencias.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Reporte_incidencias">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Reporte de Incidencias - Elemenxium Seguridad Privada">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Reporte_incidencias">
+    <meta name="twitter:title" content="Reporte de Incidencias - Elemenxium Seguridad Privada">
+    <meta name="twitter:description" content="Elemsegpriv registra un reporte de incidencias.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="subtitle">Reporte de Incidencias - Residencial</div>
+        <img src="https://www.elemsegpriv.com/Imagenes/Logos.webp" style="width: 50px;height: 50px;">
+ <img src="https://www.elemsegpriv.com/Imagenes/letras.webp" style="width: 250px;height: 50px;">
+        <h1>Elemenxium Seguridad Privada</h1>
+      </div>
+      <span class="badge-local">Guardado Local en Dispositivo</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- FORMULARIO -->
+    <section class="card">
+      <h2 class="card-title">Nuevo Reporte Oficial</h2>
+
+      <form id="reporteForm">
+        <div class="grid-4">
+          <div class="field">
+            <label for="folio">Folio N° *</label>
+            <input type="text" id="folio" required />
+          </div>
+          <div class="field">
+            <label for="fecha">Fecha del Reporte *</label>
+            <input type="date" id="fecha" required />
+          </div>
+          <div class="field">
+            <label for="hora">Hora del Suceso (hrs.) *</label>
+            <input type="time" id="hora" required />
+          </div>
+          <div class="field">
+            <label for="lugar">Lugar Exacto *</label>
+            <input type="text" id="lugar" placeholder="Ej. Caseta Norte / Torre B" required />
+          </div>
+        </div>
+
+        <!-- Datos de los Involucrados -->
+        <div class="section-box">
+          <h3>Datos de los Involucrados</h3>
+          <div class="grid-3">
+            <div class="field">
+              <label for="involucradoNombre">Nombre Completo</label>
+              <input type="text" id="involucradoNombre" placeholder="Nombre del involucrado o N/A" />
+            </div>
+            <div class="field">
+              <label for="involucradoTelefono">Teléfono de Contacto</label>
+              <input type="tel" id="involucradoTelefono" placeholder="Ej. 55 1234 5678" />
+            </div>
+            <div class="field">
+              <label for="involucradoCasa">Casa / Depto</label>
+              <input type="text" id="involucradoCasa" placeholder="Ej. Casa 14 / Depto 302" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 0.75rem; margin-bottom: 0;">
+            <label>Tipo de Involucrado:</label>
+            <div class="options-row">
+              <label class="check-label"><input type="radio" name="tipoInvolucrado" value="Condómino" /> Condómino</label>
+              <label class="check-label"><input type="radio" name="tipoInvolucrado" value="Visitante" /> Visitante</label>
+              <label class="check-label"><input type="radio" name="tipoInvolucrado" value="Empleado" /> Empleado</label>
+              <label class="check-label"><input type="radio" name="tipoInvolucrado" value="Proveedor" /> Proveedor</label>
+              <label class="check-label"><input type="radio" name="tipoInvolucrado" value="Otro" /> Otro</label>
+              <label class="check-label"><input type="radio" name="tipoInvolucrado" value="N/A" checked /> N/A</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Descripción y Daños -->
+        <div class="field">
+          <label for="hechos">Descripción Detallada de los Hechos *</label>
+          <textarea id="hechos" rows="4" placeholder="Relate de manera cronológica y objetiva lo sucedido..." required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="danos">Daños Materiales o Consecuencias</label>
+          <textarea id="danos" rows="2" placeholder="Indique si hubo afectaciones materiales, lesiones o sin daños..."></textarea>
+        </div>
+
+        <!-- Acciones Tomadas -->
+        <div class="section-box">
+          <h3>Acciones Tomadas / Autoridades Notificadas</h3>
+          <div class="grid-2">
+            <label class="check-label">
+              <input type="checkbox" name="acciones" value="Se notificó a la Administración del Residencial" />
+              Se notificó a la Administración del Residencial
+            </label>
+            <label class="check-label">
+              <input type="checkbox" name="acciones" value="Se llamó a Policía Municipal / Estatal" />
+              Se llamó a Policía Municipal / Estatal
+            </label>
+            <label class="check-label">
+              <input type="checkbox" name="acciones" value="Se dio aviso al supervisor de la agencia de seguridad" />
+              Se dio aviso al supervisor de la agencia de seguridad
+            </label>
+            <label class="check-label">
+              <input type="checkbox" name="acciones" value="Se usó equipo de primeros auxilios / servicios médicos" />
+              Se usó equipo de primeros auxilios / servicios médicos
+            </label>
+            <label class="check-label">
+              <input type="checkbox" name="acciones" value="Se controló la situación internamente sin novedades" />
+              Se controló la situación internamente sin novedades
+            </label>
+          </div>
+          <div class="field" style="margin-top: 0.75rem; margin-bottom: 0;">
+            <label for="otraAccion">Otro:</label>
+            <input type="text" id="otraAccion" placeholder="Especifique otra acción o autoridad..." />
+          </div>
+        </div>
+
+        <!-- Registro Fotográfico -->
+        <div class="section-box">
+          <h3>Registro Fotográfico y Validación</h3>
+          <label>¿Se anexan fotografías / evidencias digitales? (Máximo 10 fotos - Compresión automática)</label>
+          <div class="photo-bar">
+            <label class="btn btn-primary" style="color: #fff;">
+              Seleccionar Fotografías
+              <input type="file" id="fotosInput" accept="image/*" multiple class="hidden" />
+            </label>
+            <span id="fotosContador" class="text-muted">Cantidad: 0 fotos seleccionadas</span>
+          </div>
+          <div id="fotosPreview" class="photo-grid"></div>
+        </div>
+
+        <!-- Firmas y Sello -->
+        <div class="grid-3">
+          <div>
+            <div class="sig-header">
+              <label>Firma del Guardia Reportante *</label>
+              <button type="button" class="btn-link-danger" onclick="limpiarFirma('padGuardia')">Borrar Firma</button>
+            </div>
+            <canvas id="padGuardia" width="320" height="120" class="signature-pad"></canvas>
+            <div class="field">
+              <label for="nombreGuardia">Nombre *</label>
+              <input type="text" id="nombreGuardia" placeholder="Nombre del guardia" required />
+            </div>
+          </div>
+
+          <div>
+            <div class="sig-header">
+              <label>Firma de la Administración / Afectado</label>
+              <button type="button" class="btn-link-danger" onclick="limpiarFirma('padAdmin')">Borrar Firma</button>
+            </div>
+            <canvas id="padAdmin" width="320" height="120" class="signature-pad"></canvas>
+            <div class="field">
+              <label for="nombreAdmin">Nombre</label>
+              <input type="text" id="nombreAdmin" placeholder="Nombre (opcional)" />
+            </div>
+          </div>
+
+          <div>
+            <div class="sig-header">
+              <label>Sello</label>
+            </div>
+            <div class="seal-box">(Espacio reservado en PDF)</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+          <button type="submit" class="btn btn-success">Guardar Reporte Oficial</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- HISTORIAL DE REPORTES -->
+    <section class="card">
+      <div class="history-header">
+        <div>
+          <h2 class="card-title" style="border: none; padding: 0; margin: 0;">Historial de Reportes</h2>
+          <p class="text-muted">Consulta local de reportes guardados, evidencias fotográficas y descarga en PDF.</p>
+        </div>
+        <div class="filter-controls">
+          <select id="filtroTipo" onchange="renderizarHistorial()">
+            <option value="Todos">Todos los involucrados</option>
+            <option value="Condómino">Condómino</option>
+            <option value="Visitante">Visitante</option>
+            <option value="Empleado">Empleado</option>
+            <option value="Proveedor">Proveedor</option>
+            <option value="Otro">Otro</option>
+            <option value="N/A">N/A</option>
+          </select>
+          <button type="button" class="btn btn-light" onclick="limpiarFiltro()">Limpiar</button>
+          <button type="button" class="btn btn-primary" onclick="renderizarHistorial()">Actualizar</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Folio / Fecha</th>
+              <th>Lugar Exacto</th>
+              <th>Involucrado</th>
+              <th>Hechos</th>
+              <th>Guardia</th>
+              <th class="text-center">Fotos</th>
+              <th class="text-center">Formato PDF</th>
+              <th class="text-center">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tablaHistorial">
+            <tr>
+              <td colspan="8" class="text-center text-muted">Cargando reportes...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL EVIDENCIA FOTOGRÁFICA -->
+  <div id="modalFotos" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="modalFotosTitulo">Evidencia Fotográfica</strong>
+        <button type="button" class="btn btn-light btn-sm" onclick="cerrarModalFotos()">&times;</button>
+      </div>
+      <div id="modalFotosGaleria" class="modal-body"></div>
+    </div>
+  </div>
+
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --accent: #d97706;
+      --success: #059669;
+      --success-hover: #047857;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background-color: var(--primary);
+      color: #fff;
+      padding: 1.25rem 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .header-inner, main {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .subtitle {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fbbf24;
+      font-weight: 700;
+    }
+    h1 { font-size: 1.4rem; font-weight: 700; }
+    .badge-local {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      font-size: 0.75rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+    main {
+      padding: 1.5rem 1rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .section-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .section-box h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--primary);
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.65rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
+    .grid-4 .field, .grid-3 .field { margin-bottom: 0; }
+    label { font-size: 0.85rem; font-weight: 600; color: #334155; }
+    input[type="text"], input[type="tel"], input[type="date"], input[type="time"], textarea, select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.15);
+    }
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.35rem;
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 400;
+      cursor: pointer;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; padding: 0.75rem 1.5rem; font-size: 0.95rem; }
+    .btn-success:hover { background: var(--success-hover); }
+    .btn-light { background: #e2e8f0; color: var(--text); }
+    .btn-light:hover { background: #cbd5e1; }
+    .btn-amber { background: #fef3c7; color: #92400e; font-size: 0.78rem; padding: 0.35rem 0.65rem; }
+    .btn-amber:hover { background: #fde68a; }
+    .btn-sm { font-size: 0.78rem; padding: 0.35rem 0.65rem; }
+    .btn-link-danger {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-link-danger:hover { text-decoration: underline; }
+    .photo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin: 0.5rem 0;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .photo-thumb {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background: #f1f5f9;
+    }
+    .photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-thumb span {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      background: rgba(0,0,0,0.75);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .sig-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+    canvas.signature-pad {
+      width: 100%;
+      height: 120px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .seal-box {
+      width: 100%;
+      max-width: 260px;
+      height: 160px;
+      aspect-ratio: 52 / 32;
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 0.75rem;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .filter-controls select { width: auto; min-width: 190px; }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 0.7rem 0.6rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    td {
+      padding: 0.7rem 0.6rem;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    tr:hover td { background: #f8fafc; }
+    .badge-type {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.25rem;
+    }
+    .text-muted { color: var(--muted); font-size: 0.78rem; }
+    .text-center { text-align: center; }
+    .hechos-cell { max-width: 240px; word-break: break-word; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .modal-img-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .modal-img-card img { width: 100%; display: block; }
+    .modal-img-card div { padding: 0.4rem 0.75rem; font-size: 0.8rem; background: #f8fafc; }
+    .hidden { display: none; }
+  </style>
+  <!-- Librería jsPDF para descarga en PDF -->
+<script src="https://cloudflare.com"></script>
+
+  <script>
+    const STORAGE_KEY = 'elemenxium_reportes_v1';
+    let fotosComprimidas = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      inicializarFormulario();
+      inicializarFirma('padGuardia');
+      inicializarFirma('padAdmin');
+      renderizarHistorial();
+    });
+
+    function inicializarFormulario() {
+      const ahora = new Date();
+      document.getElementById('fecha').value = ahora.toISOString().split('T')[0];
+      document.getElementById('hora').value = ahora.toTimeString().slice(0, 5);
+      const reportes = obtenerReportes();
+      const num = String(reportes.length + 1).padStart(4, '0');
+      document.getElementById('folio').value = `ELE-${ahora.getFullYear()}-${num}`;
+    }
+
+    function obtenerReportes() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function guardarReportes(lista) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+    }
+
+    function inicializarFirma(id) {
+      const canvas = document.getElementById(id);
+      const ctx = canvas.getContext('2d');
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#0f172a';
+      let dibujando = false;
+
+      const pos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (cx - r.left) * (canvas.width / r.width),
+          y: (cy - r.top) * (canvas.height / r.height)
+        };
+      };
+
+      const start = (e) => {
+        dibujando = true;
+        const p = pos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+
+      const move = (e) => {
+        if (!dibujando) return;
+        e.preventDefault();
+        const p = pos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+
+      const end = () => {
+        dibujando = false;
+      };
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', end);
+    }
+
+    function limpiarFirma(id) {
+      const c = document.getElementById(id);
+      c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    }
+
+    function canvasVacio(id) {
+      const c = document.getElementById(id);
+      const b = document.createElement('canvas');
+      b.width = c.width;
+      b.height = c.height;
+      return c.toDataURL() === b.toDataURL();
+    }
+
+    document.getElementById('fotosInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files).slice(0, 10);
+      if (e.target.files.length > 10) {
+        alert('Máximo 10 fotografías por reporte.');
+      }
+      fotosComprimidas = [];
+      const prev = document.getElementById('fotosPreview');
+      prev.innerHTML = '<span class="text-muted">Comprimiendo imágenes...</span>';
+
+      for (const f of files) {
+        fotosComprimidas.push(await comprimir(f, 800, 0.65));
+      }
+
+      document.getElementById('fotosContador').textContent = `Cantidad: ${fotosComprimidas.length} fotos seleccionadas`;
+      prev.innerHTML = fotosComprimidas.map((s, i) => `
+        <div class="photo-thumb">
+          <img src="${s}" alt="Foto ${i + 1}" />
+          <span>#${i + 1}</span>
+        </div>
+      `).join('');
+    });
+
+    function comprimir(file, maxW, q) {
+      return new Promise((res) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            res(c.toDataURL('image/jpeg', q));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('reporteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (canvasVacio('padGuardia')) {
+        alert('Ingrese la firma del Guardia Reportante.');
+        return;
+      }
+
+      const acciones = Array.from(document.querySelectorAll('input[name="acciones"]:checked')).map(x => x.value);
+      const otra = document.getElementById('otraAccion').value.trim();
+      if (otra) {
+        acciones.push('Otro: ' + otra);
+      }
+
+      const rep = {
+        id: Date.now(),
+        folio: document.getElementById('folio').value.trim(),
+        fecha: document.getElementById('fecha').value,
+        hora: document.getElementById('hora').value,
+        lugar: document.getElementById('lugar').value.trim(),
+        involucradoNombre: document.getElementById('involucradoNombre').value.trim() || 'N/A',
+        involucradoTelefono: document.getElementById('involucradoTelefono').value.trim() || 'N/A',
+        involucradoCasa: document.getElementById('involucradoCasa').value.trim() || 'N/A',
+        tipoInvolucrado: document.querySelector('input[name="tipoInvolucrado"]:checked')?.value || 'N/A',
+        hechos: document.getElementById('hechos').value.trim(),
+        danos: document.getElementById('danos').value.trim() || 'Sin daños reportados',
+        acciones,
+        fotos: [...fotosComprimidas],
+        firmaGuardia: document.getElementById('padGuardia').toDataURL('image/png'),
+        nombreGuardia: document.getElementById('nombreGuardia').value.trim(),
+        firmaAdmin: canvasVacio('padAdmin') ? null : document.getElementById('padAdmin').toDataURL('image/png'),
+        nombreAdmin: document.getElementById('nombreAdmin').value.trim()
+      };
+
+      const lista = obtenerReportes();
+      lista.unshift(rep);
+      try {
+        guardarReportes(lista);
+      } catch (err) {
+        alert('Almacenamiento local lleno. Elimine reportes antiguos o adjunte menos fotos.');
+        return;
+      }
+
+      e.target.reset();
+      limpiarFirma('padGuardia');
+      limpiarFirma('padAdmin');
+      fotosComprimidas = [];
+      document.getElementById('fotosContador').textContent = 'Cantidad: 0 fotos seleccionadas';
+      document.getElementById('fotosPreview').innerHTML = '';
+      inicializarFormulario();
+      renderizarHistorial();
+      alert(`Reporte ${rep.folio} guardado correctamente.`);
+    });
+
+    function renderizarHistorial() {
+      const filtro = document.getElementById('filtroTipo').value;
+      const tbody = document.getElementById('tablaHistorial');
+      let lista = obtenerReportes();
+
+      if (filtro !== 'Todos') {
+        lista = lista.filter(r => r.tipoInvolucrado === filtro);
+      }
+
+      if (!lista.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted">No hay reportes registrados.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = lista.map(r => `
+        <tr>
+          <td>
+            <strong>${esc(r.folio)}</strong>
+            <div class="text-muted">${esc(r.fecha)} · ${esc(r.hora)} hrs.</div>
+          </td>
+          <td>${esc(r.lugar)}</td>
+          <td>
+            <span class="badge-type">${esc(r.tipoInvolucrado)}</span>
+            <div>${esc(r.involucradoNombre)}</div>
+            ${r.involucradoCasa !== 'N/A' ? `<div class="text-muted">Casa/Depto: ${esc(r.involucradoCasa)}</div>` : ''}
+          </td>
+          <td class="hechos-cell">${esc(r.hechos)}</td>
+          <td><strong>${esc(r.nombreGuardia)}</strong></td>
+          <td class="text-center">
+            ${r.fotos && r.fotos.length
+              ? `<button type="button" class="btn btn-amber" onclick="verFotos(${r.id})">Ver (${r.fotos.length})</button>`
+              : '<span class="text-muted">0 fotos</span>'}
+          </td>
+          <td class="text-center">
+            <button type="button" class="btn btn-primary btn-sm" onclick="descargarPDF(${r.id})">Descargar PDF</button>
+          </td>
+          <td class="text-center">
+            <button type="button" class="btn-link-danger" onclick="eliminarReporte(${r.id})">Eliminar</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function limpiarFiltro() {
+      document.getElementById('filtroTipo').value = 'Todos';
+      renderizarHistorial();
+    }
+
+    function eliminarReporte(id) {
+      if (!confirm('¿Eliminar este reporte del historial?')) return;
+      guardarReportes(obtenerReportes().filter(r => r.id !== id));
+      renderizarHistorial();
+    }
+
+    function verFotos(id) {
+      const r = obtenerReportes().find(x => x.id === id);
+      if (!r || !r.fotos) return;
+      document.getElementById('modalFotosTitulo').textContent = `Evidencia Fotográfica - ${r.folio}`;
+      document.getElementById('modalFotosGaleria').innerHTML = r.fotos.map((s, i) => `
+        <div class="modal-img-card">
+          <img src="${s}" alt="Foto ${i + 1}" />
+          <div>Fotografía #${i + 1}</div>
+        </div>
+      `).join('');
+      document.getElementById('modalFotos').classList.add('active');
+    }
+
+    function cerrarModalFotos() {
+      document.getElementById('modalFotos').classList.remove('active');
+    }
+    function descargarPDF(id) {
+      const r = obtenerReportes().find(x => x.id === id);
+      if (!r) {
+        alert('No se encontró el reporte seleccionado.');
+        return;
+      }
+
+      // Respaldo automático si no hay conexión a internet para cargar jsPDF
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        imprimirReporteNativo(r);
+        return;
+      }
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'mm', format: 'letter' });
+
+        doc.setFillColor(15, 23, 42);
+        doc.rect(14, 12, 188, 18, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(13);
+        doc.setFont('helvetica', 'bold');
+        doc.text('ELEMENXIUM SEGURIDAD PRIVADA', 18, 20);
+        doc.setFontSize(9);
+        doc.setFont('helvetica', 'normal');
+        doc.text('REPORTE OFICIAL DE INCIDENCIAS - RESIDENCIAL', 18, 26);
+        doc.setFont('helvetica', 'bold');
+        doc.text(`FOLIO: ${r.folio}`, 198, 22, { align: 'right' });
+
+        let y = 38;
+        doc.setTextColor(30, 41, 59);
+        doc.setFontSize(10);
+        doc.text(`Fecha: ${r.fecha}     |     Hora del Suceso: ${r.hora} hrs.`, 14, y);
+        y += 6;
+        doc.text(`Lugar Exacto: ${r.lugar}`, 14, y);
+        y += 9;
+
+        const bloque = (titulo) => {
+          doc.setFillColor(241, 245, 249);
+          doc.rect(14, y - 4, 188, 7, 'F');
+          doc.setFont('helvetica', 'bold');
+          doc.text(titulo, 16, y + 1);
+          y += 8;
+          doc.setFont('helvetica', 'normal');
+        };
+
+        bloque('DATOS DE LOS INVOLUCRADOS');
+        doc.text(`Nombre: ${r.involucradoNombre}   |   Tipo: ${r.tipoInvolucrado}`, 14, y);
+        y += 6;
+        doc.text(`Teléfono: ${r.involucradoTelefono}   |   Casa / Depto: ${r.involucradoCasa}`, 14, y);
+        y += 9;
+
+        bloque('DESCRIPCIÓN DETALLADA DE LOS HECHOS');
+        const lHechos = doc.splitTextToSize(r.hechos, 184);
+        doc.text(lHechos, 14, y);
+        y += lHechos.length * 5 + 5;
+
+        bloque('DAÑOS MATERIALES O CONSECUENCIAS');
+        const lDanos = doc.splitTextToSize(r.danos, 184);
+        doc.text(lDanos, 14, y);
+        y += lDanos.length * 5 + 5;
+
+        bloque('ACCIONES TOMADAS / AUTORIDADES NOTIFICADAS');
+        if (r.acciones && r.acciones.length) {
+          r.acciones.forEach(a => {
+            doc.text(`• ${a}`, 16, y);
+            y += 5;
+          });
+        } else {
+          doc.text('• Sin acciones registradas', 16, y);
+          y += 5;
+        }
+        y += 8;
+
+        if (y > 210) {
+          doc.addPage();
+          y = 20;
+        }
+
+        doc.setDrawColor(148, 163, 184);
+        if (r.firmaGuardia) {
+          doc.addImage(r.firmaGuardia, 'PNG', 18, y, 48, 20);
+        }
+        doc.line(16, y + 22, 70, y + 22);
+        doc.setFontSize(8);
+        doc.setFont('helvetica', 'bold');
+        doc.text('Firma del Guardia Reportante', 43, y + 26, { align: 'center' });
+        doc.setFont('helvetica', 'normal');
+        doc.text(r.nombreGuardia, 43, y + 30, { align: 'center' });
+
+        if (r.firmaAdmin) {
+          doc.addImage(r.firmaAdmin, 'PNG', 84, y, 48, 20);
+        }
+        doc.line(82, y + 22, 136, y + 22);
+        doc.setFont('helvetica', 'bold');
+        doc.text('Firma Administración / Afectado', 109, y + 26, { align: 'center' });
+        doc.setFont('helvetica', 'normal');
+        doc.text(r.nombreAdmin || '____________________', 109, y + 30, { align: 'center' });
+
+        doc.rect(148, y - 2, 52, 32);
+        doc.setTextColor(148, 163, 184);
+        doc.text('SELLO', 174, y + 15, { align: 'center' });
+
+        if (r.fotos && r.fotos.length) {
+          doc.addPage();
+          doc.setTextColor(30, 41, 59);
+          doc.setFontSize(11);
+          doc.setFont('helvetica', 'bold');
+          doc.text(`EVIDENCIA FOTOGRÁFICA - FOLIO ${r.folio}`, 14, 18);
+          let fx = 14;
+          let fy = 26;
+          r.fotos.forEach((f, idx) => {
+            if (fy > 210) {
+              doc.addPage();
+              fy = 20;
+            }
+            doc.addImage(f, 'JPEG', fx, fy, 88, 62);
+            doc.setFontSize(8);
+            doc.text(`Evidencia #${idx + 1}`, fx, fy + 66);
+            if (fx === 14) {
+              fx = 110;
+            } else {
+              fx = 14;
+              fy += 74;
+            }
+          });
+        }
+
+        doc.save(`Reporte_${r.folio}.pdf`);
+      } catch (error) {
+        console.error('Error generando PDF con jsPDF:', error);
+        imprimirReporteNativo(r);
+      }
+    }
+
+    function imprimirReporteNativo(r) {
+      const ventana = window.open('', '_blank', 'width=850,height=900');
+      const accionesHTML = (r.acciones && r.acciones.length)
+        ? r.acciones.map(a => `<li>${esc(a)}</li>`).join('')
+        : '<li>Sin acciones registradas</li>';
+      const fotosHTML = (r.fotos && r.fotos.length)
+        ? `<h4 style="margin-top:20px;border-bottom:1px solid #cbd5e1;padding-bottom:4px;">EVIDENCIA FOTOGRÁFICA</h4>
+           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;">
+             ${r.fotos.map((f, i) => `<div><img src="${f}" style="width:100%;border:1px solid #cbd5e1;"><div style="font-size:11px;">Evidencia #${i + 1}</div></div>`).join('')}
+           </div>`
+        : '';
+
+      ventana.document.write(`
+        <!DOCTYPE html>
+        <html lang="es">
+        <head>
+          <meta charset="UTF-8">
+          <title>Reporte_${esc(r.folio)}</title>
+          <style>
+            body { font-family: Arial, sans-serif; color: #1e293b; padding: 24px; font-size: 13px; }
+            .head { background: #0f172a; color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+            .sec { background: #f1f5f9; font-weight: bold; padding: 5px 8px; margin-top: 14px; border-left: 4px solid #0f172a; }
+            .firmas { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 35px; text-align: center; }
+            .linea { border-top: 1px solid #64748b; padding-top: 4px; font-size: 11px; }
+            .sello { border: 1px dashed #94a3b8; height: 85px; display: flex; align-items: center; justify-content: center; color: #94a3b8; }
+          </style>
+        </head>
+        <body>
+          <div class="head">
+            <div><strong>ELEMENXIUM SEGURIDAD PRIVADA</strong><br><small>REPORTE OFICIAL DE INCIDENCIAS - RESIDENCIAL</small></div>
+            <div><strong>FOLIO: ${esc(r.folio)}</strong></div>
+          </div>
+          <p><strong>Fecha:</strong> ${esc(r.fecha)} &nbsp;|&nbsp; <strong>Hora:</strong> ${esc(r.hora)} hrs. &nbsp;|&nbsp; <strong>Lugar:</strong> ${esc(r.lugar)}</p>
+          <div class="sec">DATOS DE LOS INVOLUCRADOS</div>
+          <p><strong>Nombre:</strong> ${esc(r.involucradoNombre)} &nbsp;|&nbsp; <strong>Tipo:</strong> ${esc(r.tipoInvolucrado)}<br>
+             <strong>Teléfono:</strong> ${esc(r.involucradoTelefono)} &nbsp;|&nbsp; <strong>Casa / Depto:</strong> ${esc(r.involucradoCasa)}</p>
+          <div class="sec">DESCRIPCIÓN DETALLADA DE LOS HECHOS</div>
+          <p style="white-space:pre-wrap;">${esc(r.hechos)}</p>
+          <div class="sec">DAÑOS MATERIALES O CONSECUENCIAS</div>
+          <p style="white-space:pre-wrap;">${esc(r.danos)}</p>
+          <div class="sec">ACCIONES TOMADAS / AUTORIDADES NOTIFICADAS</div>
+          <ul>${accionesHTML}</ul>
+          <div class="firmas">
+            <div>
+              ${r.firmaGuardia ? `<img src="${r.firmaGuardia}" style="height:55px;">` : '<div style="height:55px;"></div>'}
+              <div class="linea"><strong>Firma del Guardia Reportante</strong><br>${esc(r.nombreGuardia)}</div>
+            </div>
+            <div>
+              ${r.firmaAdmin ? `<img src="${r.firmaAdmin}" style="height:55px;">` : '<div style="height:55px;"></div>'}
+              <div class="linea"><strong>Firma Administración / Afectado</strong><br>${esc(r.nombreAdmin || '____________________')}</div>
+            </div>
+            <div class="sello">SELLO</div>
+          </div>
+          ${fotosHTML}
+          <script>window.onload = () => { window.print(); };<\/script>
+        </body>
+        </html>
+      `);
+      ventana.document.close();
+    }
+
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
+

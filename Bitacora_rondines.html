@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Bitácora de Rondines y Novedades - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv registra la bitácora control de rondines y novedades." />  
+
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Bitacora_rondines">
+    <meta property="og:title" content="Bitácora de Rondines y Novedades - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv registra la bitácora control de rondines y novedades.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Bitacora_rondines">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Bitácora de Rondines y Novedades - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Bitacora_rondines">
+    <meta name="twitter:title" content="Bitácora de Rondines y Novedades - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv registra la bitácora control de rondines y novedades.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+<div class="container">
+  <!-- Encabezado -->
+  <header class="header-card">
+    <div class="brand">
+      <img src="https://elemsegpriv.com" alt="Logo DADIRUGES ELEMSEGPRIV" onerror="this.style.display='none'">
+      <div class="brand-info">
+        <h1>BITÁCORA DE RONDINES Y NOVEDADES — ELEMSEGPRIV</h1>
+        <p>DADIRUGES S.A. DE C.V. &bull;Elemenxium Seguridad Privada &bull; Ciudad de México</p>
+      </div>
+    </div>
+    <div class="counters">
+      <div class="badge-stat">Total registros: <span id="statTotal">0</span></div>
+      <div class="badge-stat">Sin novedad: <span id="statSin">0</span></div>
+      <div class="badge-stat alert">Con novedad: <span id="statCon">0</span></div>
+    </div>
+  </header>
+
+  <!-- Datos Generales del Turno -->
+  <section class="card">
+    <div class="card-title">
+      <span>📋 Datos del Servicio y Turno</span>
+    </div>
+    <div class="grid-3">
+      <div class="field">
+        <label for="residencial">Residencial / Condominio *</label>
+        <input type="text" id="residencial" placeholder="Nombre del servicio">
+      </div>
+      <div class="field">
+        <label for="fechaTurno">Fecha del Turno *</label>
+        <input type="date" id="fechaTurno">
+      </div>
+      <div class="field">
+        <label for="esquemaTurno">Turno / Horario *</label>
+        <select id="esquemaTurno">
+          <option value="Diurno (07:00 - 19:00)">Diurno (07:00 - 19:00)</option>
+          <option value="Nocturno (19:00 - 07:00)">Nocturno (19:00 - 07:00)</option>
+          <option value="24x24 (08:00 - 08:00)">24×24 (08:00 - 08:00)</option>
+          <option value="Otro">Otro horario</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="guardiaResponsable">Guardia Responsable *</label>
+        <input type="text" id="guardiaResponsable" placeholder="Nombre completo del elemento">
+      </div>
+      <div class="field">
+        <label for="numElemento">No. de Elemento</label>
+        <input type="text" id="numElemento" placeholder="Ej. EMP-0012">
+      </div>
+      <div class="field">
+        <label for="supervisor">Supervisor en Turno</label>
+        <input type="text" id="supervisor" placeholder="Nombre del supervisor">
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulario de Nuevo Rondín / Novedad -->
+  <section class="card no-print">
+    <div class="card-title">
+      <span>⏱ + Registrar Rondín / Revisión / Novedad</span>
+      <button type="button" class="btn-secondary btn-sm" id="btnHoraActual">🕒 Actualizar hora actual</button>
+    </div>
+
+    <form id="formRondin">
+      <div class="grid-3">
+        <div class="field">
+          <label for="horaRegistro">Hora del Registro *</label>
+          <input type="time" id="horaRegistro" required>
+        </div>
+
+        <div class="field">
+          <label for="tipoActividad">Tipo de Actividad *</label>
+          <select id="tipoActividad" required>
+            <option value="Rondín perimetral">Rondín perimetral</option>
+            <option value="Revisión de puertas y accesos">Revisión de puertas y accesos</option>
+            <option value="Revisión de estacionamiento / bodegas">Revisión de estacionamiento / bodegas</option>
+            <option value="Revisión de áreas comunes / azotea">Revisión de áreas comunes / azotea</option>
+            <option value="Revisión de CCTV / iluminación">Revisión de CCTV / iluminación</option>
+            <option value="Supervisión / Consigna">Supervisión / Consigna</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="puntoRevision">Punto / Zona Revisada *</label>
+          <input type="text" id="puntoRevision" placeholder="Ej. Puerta peatonal norte, Torre B, Sótano 1" required>
+        </div>
+
+        <div class="field">
+          <label>Estado del Recorrido *</label>
+          <div class="status-selector">
+            <label class="status-option">
+              <input type="radio" name="estadoNovedad" value="Sin novedad" checked>
+              <span class="status-box">✔ Sin novedad</span>
+            </label>
+            <label class="status-option">
+              <input type="radio" name="estadoNovedad" value="Con novedad">
+              <span class="status-box">⚠ Con novedad</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" style="grid-column: span 2;">
+          <label for="detalleNovedad">Descripción / Observaciones del Rondín *</label>
+          <input type="text" id="detalleNovedad" placeholder="Detalle lo observado o la anomalía detectada" required>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <button type="submit" class="btn-primary">✔ Agregar a la Bitácora</button>
+        <button type="reset" class="btn-secondary" onclick="setTimeout(establecerHoraActual, 10)">✕ Limpiar campos</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Tabla Cronológica -->
+  <section class="card">
+    <div class="card-title">
+      <span>📑 Registro Cronológico del Turno</span>
+      <div class="no-print" style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn-export btn-sm" id="btnExportarCSV">📊 Exportar Excel (CSV)</button>
+        <button type="button" class="btn-primary btn-sm" onclick="window.print()">🖨 Imprimir Bitácora</button>
+        <button type="button" class="btn-danger btn-sm" id="btnNuevoTurno">🔒 Nuevo Turno</button>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 95px;">Hora</th>
+            <th style="width: 175px;">Actividad</th>
+            <th style="width: 180px;">Punto / Zona</th>
+            <th style="width: 120px;">Estado</th>
+            <th>Descripción / Novedad</th>
+            <th style="width: 150px;">Elemento</th>
+            <th class="no-print" style="width: 75px; text-align: center;">Acción</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoTabla">
+          <tr>
+            <td colspan="7" style="text-align: center; color: #64748b; padding: 20px;">
+              Aún no hay rondines o novedades registradas en este turno.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Entrega - Recepción y Relevo de Turno -->
+  <section class="card">
+    <div class="card-title">
+      <span>✍ Entrega - Recepción y Relevo de Turno</span>
+    </div>
+
+    <div class="field" style="margin-bottom: 14px;">
+      <label for="consignasRelevo">Consignas pendientes / Equipo entregado en relevo (Radios, llaves, bitácoras, teléfono)</label>
+      <textarea id="consignasRelevo" rows="2" placeholder="Ej. Se entrega radio Motorola con cargador, teléfono de caseta al 95%, llaves de caseta y bitácoras al corriente."></textarea>
+    </div>
+
+    <div class="signatures-grid">
+      <!-- Guardia Saliente -->
+      <div class="sig-panel">
+        <h3>1. Guardia que Entrega Turno (Saliente)</h3>
+        <input type="text" id="nombreEntrega" placeholder="Nombre completo del guardia saliente">
+        <canvas id="canvasEntrega" class="sig-pad"></canvas>
+        <div class="sig-footer">
+          <span>Firme dentro del recuadro</span>
+          <button type="button" class="btn-secondary btn-sm no-print" onclick="limpiarFirma('canvasEntrega')">Borrar firma</button>
+        </div>
+      </div>
+
+      <!-- Guardia Entrante -->
+      <div class="sig-panel">
+        <h3>2. Guardia que Recibe Turno (Entrante)</h3>
+        <input type="text" id="nombreRecibe" placeholder="Nombre completo del guardia entrante">
+        <canvas id="canvasRecibe" class="sig-pad"></canvas>
+        <div class="sig-footer">
+          <span>Firme dentro del recuadro</span>
+          <button type="button" class="btn-secondary btn-sm no-print" onclick="limpiarFirma('canvasRecibe')">Borrar firma</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+  <style>
+    :root {
+      --primary: #0f2342;
+      --primary-light: #1e3a6d;
+      --gold: #c59b27;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.45;
+      zoom:75%;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    /* Encabezado Institucional */
+    .header-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 18px 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--gold);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      height: 62px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-info h1 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .brand-info p {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    .counters {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge-stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .badge-stat span {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    .badge-stat.alert span {
+      color: var(--danger);
+    }
+
+    /* Tarjetas generales */
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Formularios y Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    /* Selector Estado Sin/Con Novedad */
+    .status-selector {
+      display: flex;
+      gap: 10px;
+    }
+
+    .status-option {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .status-option input {
+      display: none;
+    }
+
+    .status-box {
+      display: block;
+      text-align: center;
+      padding: 9px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: #f8fafc;
+      transition: all 0.2s;
+    }
+
+    .status-option input[value="Sin novedad"]:checked + .status-box {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .status-option input[value="Con novedad"]:checked + .status-box {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Botones */
+    .actions-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-export {
+      background: #15803d;
+      color: #fff;
+    }
+
+    .btn-export:hover {
+      background: #166534;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Tabla de Bitácora */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .pill-ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .pill-alert {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Canvas de Firmas Relevo de Turno */
+    .signatures-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .sig-panel {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fcfcfc;
+    }
+
+    .sig-panel h3 {
+      font-size: 0.88rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    canvas.sig-pad {
+      width: 100%;
+      height: 120px;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 6px;
+      background: #ffffff;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+      margin: 8px 0;
+    }
+
+    .sig-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    /* Estilos de Impresión */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card, .header-card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        padding: 12px;
+        margin-bottom: 12px;
+        break-inside: avoid;
+      }
+      th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .pill-ok, .pill-alert {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      input, select, textarea {
+        border: none;
+        border-bottom: 1px solid #94a3b8;
+        background: transparent;
+        padding: 2px 4px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .grid-3, .grid-2, .signatures-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+<script>
+  const STORAGE_KEY = 'elemsegpriv_bitacora_rondines_v1';
+  let registros = [];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    establecerFechaYHora();
+    cargarDatos();
+    inicializarCanvas('canvasEntrega');
+    inicializarCanvas('canvasRecibe');
+
+    // Sincronizar guardia responsable con quien entrega turno
+    const guardiaInput = document.getElementById('guardiaResponsable');
+    const entregaInput = document.getElementById('nombreEntrega');
+    guardiaInput.addEventListener('input', () => {
+      if (!entregaInput.dataset.editado) {
+        entregaInput.value = guardiaInput.value;
+      }
+      guardarDatos();
+    });
+    entregaInput.addEventListener('input', () => {
+      entregaInput.dataset.editado = 'true';
+      guardarDatos();
+    });
+
+    // Guardar cambios en campos generales
+    ['residencial', 'fechaTurno', 'esquemaTurno', 'numElemento', 'supervisor', 'consignasRelevo', 'nombreRecibe'].forEach(id => {
+      document.getElementById(id).addEventListener('input', guardarDatos);
+    });
+
+    document.getElementById('btnHoraActual').addEventListener('click', establecerHoraActual);
+
+    document.getElementById('formRondin').addEventListener('submit', (e) => {
+      e.preventDefault();
+      agregarRegistro();
+    });
+
+    document.getElementById('btnExportarCSV').addEventListener('click', exportarCSV);
+    document.getElementById('btnNuevoTurno').addEventListener('click', iniciarNuevoTurno);
+  });
+
+  function establecerFechaYHora() {
+    const hoy = new Date();
+    const yyyy = hoy.getFullYear();
+    const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dd = String(hoy.getDate()).padStart(2, '0');
+    const fechaInput = document.getElementById('fechaTurno');
+    if (!fechaInput.value) fechaInput.value = `${yyyy}-${mm}-${dd}`;
+    establecerHoraActual();
+  }
+
+  function establecerHoraActual() {
+    const ahora = new Date();
+    const hh = String(ahora.getHours()).padStart(2, '0');
+    const min = String(ahora.getMinutes()).padStart(2, '0');
+    document.getElementById('horaRegistro').value = `${hh}:${min}`;
+  }
+
+  function agregarRegistro() {
+    const hora = document.getElementById('horaRegistro').value;
+    const actividad = document.getElementById('tipoActividad').value;
+    const punto = document.getElementById('puntoRevision').value.trim();
+    const estado = document.querySelector('input[name="estadoNovedad"]:checked').value;
+    const detalle = document.getElementById('detalleNovedad').value.trim();
+    const elemento = document.getElementById('guardiaResponsable').value.trim() || 'Guardia en turno';
+
+    const nuevo = {
+      id: Date.now(),
+      hora,
+      actividad,
+      punto,
+      estado,
+      detalle,
+      elemento
+    };
+
+    registros.push(nuevo);
+    registros.sort((a, b) => a.hora.localeCompare(b.hora));
+
+    renderizarTabla();
+    guardarDatos();
+
+    document.getElementById('puntoRevision').value = '';
+    document.getElementById('detalleNovedad').value = '';
+    document.querySelector('input[name="estadoNovedad"][value="Sin novedad"]').checked = true;
+    establecerHoraActual();
+  }
+
+  function eliminarRegistro(id) {
+    if (confirm('¿Eliminar este registro de la bitácora?')) {
+      registros = registros.filter(r => r.id !== id);
+      renderizarTabla();
+      guardarDatos();
+    }
+  }
+
+  function renderizarTabla() {
+    const tbody = document.getElementById('cuerpoTabla');
+    tbody.innerHTML = '';
+
+    if (registros.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="7" style="text-align: center; color: #64748b; padding: 20px;">
+            Aún no hay rondines o novedades registradas en este turno.
+          </td>
+        </tr>`;
+    } else {
+      registros.forEach(r => {
+        const tr = document.createElement('tr');
+        const pillClass = r.estado === 'Sin novedad' ? 'pill-ok' : 'pill-alert';
+        tr.innerHTML = `
+          <td><strong>${r.hora} hrs</strong></td>
+          <td>${escapeHTML(r.actividad)}</td>
+          <td>${escapeHTML(r.punto)}</td>
+          <td><span class="pill ${pillClass}">${r.estado}</span></td>
+          <td>${escapeHTML(r.detalle)}</td>
+          <td>${escapeHTML(r.elemento)}</td>
+          <td class="no-print" style="text-align: center;">
+            <button type="button" class="btn-danger btn-sm" onclick="eliminarRegistro(${r.id})" title="Eliminar registro">✕</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    const sinNovedad = registros.filter(r => r.estado === 'Sin novedad').length;
+    const conNovedad = registros.filter(r => r.estado === 'Con novedad').length;
+    document.getElementById('statTotal').textContent = registros.length;
+    document.getElementById('statSin').textContent = sinNovedad;
+    document.getElementById('statCon').textContent = conNovedad;
+  }
+
+  function exportarCSV() {
+    if (registros.length === 0) {
+      alert('No hay registros para exportar.');
+      return;
+    }
+
+    const residencial = document.getElementById('residencial').value || 'Sin especificar';
+    const fecha = document.getElementById('fechaTurno').value || '';
+    const turno = document.getElementById('esquemaTurno').value || '';
+
+    let csv = '\uFEFF';
+    csv += `BITÁCORA DE RONDINES Y NOVEDADES - DADIRUGES S.A. DE C.V. / ELEMSEGPRIV\n`;
+    csv += `Residencial:,"${residencial}",Fecha:,"${fecha}",Turno:,"${turno}"\n\n`;
+    csv += `Hora,Tipo de Actividad,Punto / Zona,Estado,Descripción / Novedad,Guardia Responsable\n`;
+
+    registros.forEach(r => {
+      csv += `"${r.hora}","${r.actividad}","${r.punto.replace(/"/g, '""')}","${r.estado}","${r.detalle.replace(/"/g, '""')}","${r.elemento.replace(/"/g, '""')}"\n`;
+    });
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `Bitacora_Rondines_${fecha || 'turno'}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function iniciarNuevoTurno() {
+    if (confirm('¿Deseas cerrar este turno y limpiar todos los registros y firmas para iniciar uno nuevo?')) {
+      registros = [];
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById('consignasRelevo').value = '';
+      document.getElementById('nombreEntrega').value = '';
+      delete document.getElementById('nombreEntrega').dataset.editado;
+      document.getElementById('nombreRecibe').value = '';
+      limpiarFirma('canvasEntrega');
+      limpiarFirma('canvasRecibe');
+      establecerFechaYHora();
+      renderizarTabla();
+    }
+  }
+
+  function guardarDatos() {
+    const estado = {
+      residencial: document.getElementById('residencial').value,
+      fechaTurno: document.getElementById('fechaTurno').value,
+      esquemaTurno: document.getElementById('esquemaTurno').value,
+      guardiaResponsable: document.getElementById('guardiaResponsable').value,
+      numElemento: document.getElementById('numElemento').value,
+      supervisor: document.getElementById('supervisor').value,
+      consignasRelevo: document.getElementById('consignasRelevo').value,
+      nombreEntrega: document.getElementById('nombreEntrega').value,
+      nombreRecibe: document.getElementById('nombreRecibe').value,
+      registros
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+  }
+
+  function cargarDatos() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    try {
+      const data = JSON.parse(raw);
+      document.getElementById('residencial').value = data.residencial || '';
+      if (data.fechaTurno) document.getElementById('fechaTurno').value = data.fechaTurno;
+      if (data.esquemaTurno) document.getElementById('esquemaTurno').value = data.esquemaTurno;
+      document.getElementById('guardiaResponsable').value = data.guardiaResponsable || '';
+      document.getElementById('numElemento').value = data.numElemento || '';
+      document.getElementById('supervisor').value = data.supervisor || '';
+      document.getElementById('consignasRelevo').value = data.consignasRelevo || '';
+      document.getElementById('nombreEntrega').value = data.nombreEntrega || '';
+      document.getElementById('nombreRecibe').value = data.nombreRecibe || '';
+      registros = Array.isArray(data.registros) ? data.registros : [];
+      renderizarTabla();
+    } catch (e) {
+      console.error('Error al cargar bitácora guardada', e);
+    }
+  }
+
+  function escapeHTML(str) {
+    return str.replace(/[&<>'"]/g, tag => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[tag]));
+  }
+
+  function inicializarCanvas(canvasId) {
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext('2d');
+    let dibujando = false;
+
+    function ajustarResolucion() {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width || 400;
+      canvas.height = rect.height || 120;
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#0f2342';
+    }
+    ajustarResolucion();
+    window.addEventListener('resize', ajustarResolucion);
+
+    function obtenerPosicion(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function iniciar(e) {
+      dibujando = true;
+      const pos = obtenerPosicion(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+      e.preventDefault();
+    }
+
+    function mover(e) {
+      if (!dibujando) return;
+      const pos = obtenerPosicion(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+      e.preventDefault();
+    }
+
+    function terminar() {
+      dibujando = false;
+    }
+
+    canvas.addEventListener('mousedown', iniciar);
+    canvas.addEventListener('mousemove', mover);
+    window.addEventListener('mouseup', terminar);
+
+    canvas.addEventListener('touchstart', iniciar, { passive: false });
+    canvas.addEventListener('touchmove', mover, { passive: false });
+    canvas.addEventListener('touchend', terminar);
+  }
+
+  function limpiarFirma(canvasId) {
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+</script>
+</body>
+</html>

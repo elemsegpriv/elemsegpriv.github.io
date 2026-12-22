@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+    <title>Control de acceso vehicular - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv registra la bitácora de control de acceso vehicular." />  
+
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Bitacora_Control_de_Accesos_vehicular">
+    <meta property="og:title" content="Control de acceso vehicular - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv registra la bitácora de control de acceso vehicular.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Bitacora_Control_de_Accesos_vehicular">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Control de acceso vehicular - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Bitacora_Control_de_Accesos_vehicular">
+    <meta name="twitter:title" content="Control de acceso vehicular - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv registra la bitácora de control de acceso vehicular.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+    <div class="control-panel no-print">
+        <div class="panel-header">
+            <h2>🚗 BITÁCORA DE CONTROL DE ACCESOS VEHICULAR — ELEMSEGPRIV</h2>
+            <span id="statusCounter" class="counter-badge">Vehículos en sitio: 0 | Total turno: 0</span>
+        </div>
+
+        <form id="vehicleForm" class="capture-box">
+            <h3 id="formTitle">+ Nuevo Ingreso Vehicular</h3>
+            <input type="hidden" id="editId" value="">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="conductor">NOMBRE DEL CONDUCTOR *</label>
+                    <input type="text" id="conductor" required placeholder="Ej. Carlos Mendoza Ruiz">
+                </div>
+                <div class="form-group">
+                    <label for="placa">PLACA *</label>
+                    <input type="text" id="placa" required placeholder="Ej. ABC-123-D" style="text-transform: uppercase;">
+                </div>
+                <div class="form-group">
+                    <label for="vehiculo">MARCA / MODELO / COLOR *</label>
+                    <input type="text" id="vehiculo" required placeholder="Ej. Nissan / Versa / Blanco">
+                </div>
+                <div class="form-group">
+                    <label for="depto">DEPTO. TORRE *</label>
+                    <input type="text" id="depto" required placeholder="Ej. 402 - Torre A">
+                </div>
+                <div class="form-group">
+                    <label for="motivo">MOTIVO DE LA VISITA *</label>
+                    <input type="text" id="motivo" required placeholder="Ej. Entrega de papelería (Factura #402)">
+                </div>
+                <div class="form-group">
+                    <label for="observaciones">OBSERVACIONES (Opcional)</label>
+                    <input type="text" id="observaciones" placeholder="Gafete / Cajuela revisada / Tarjetón">
+                </div>
+                <div class="sig-wrapper">
+                    <div class="sig-header">
+                        <label>FIRMA CONDUCTOR</label>
+                        <button type="button" class="btn-link" onclick="limpiarFirma()">Borrar firma</button>
+                    </div>
+                    <canvas id="sigCanvas" width="190" height="52"></canvas>
+                </div>
+                <div class="form-group btn-group-inline">
+                    <button type="submit" id="btnSubmit" class="btn btn-primary">✔ Registrar Entrada</button>
+                    <button type="button" id="btnCancelEdit" class="btn btn-secondary" style="display:none;" onclick="cancelarEdicion()" title="Cancelar edición">✕</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="toolbar">
+            <input type="text" id="searchInput" placeholder="🔍 Buscar por placa, conductor, vehículo o depto...">
+            <div class="toolbar-buttons">
+                <button type="button" class="btn btn-success" onclick="exportarCSV()">📊 Exportar Excel (CSV)</button>
+                <button type="button" class="btn btn-print" onclick="window.print()">🖨️ Imprimir Formato</button>
+                <button type="button" class="btn btn-danger" onclick="nuevoTurno()">🔒 Nuevo Turno</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pagesContainer"></div>
+<style>
+  :root {
+    --navy: #1b2a4a;
+    --title-blue: #163078;
+    --gold: #c59b27;
+    --bg-gray: #eef2f6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: var(--bg-gray);
+    padding: 20px;
+    color: #111;
+  zoom:75%;
+}
+
+/* Panel Operativo */
+.control-panel {
+    max-width: 1200px;
+    margin: 0 auto 20px auto;
+    background: #fff;
+    padding: 18px 24px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-top: 4px solid var(--navy);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.panel-header h2 {
+    font-size: 16px;
+    color: var(--navy);
+}
+
+.counter-badge {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.capture-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 14px;
+    border-radius: 5px;
+}
+
+.capture-box h3 {
+    font-size: 12.5px;
+    color: var(--title-blue);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.form-group input {
+    padding: 8px 10px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    font-size: 13px;
+    background: #fff;
+}
+
+.sig-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sig-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sig-header label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #334155;
+}
+
+canvas#sigCanvas {
+    border: 1.5px dashed #64748b;
+    border-radius: 4px;
+    background: #fff;
+    cursor: crosshair;
+    touch-action: none;
+    width: 100%;
+    height: 52px;
+}
+
+.btn-group-inline {
+    flex-direction: row;
+    gap: 6px;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.toolbar input {
+    padding: 7px 12px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    width: 310px;
+    font-size: 12.5px;
+}
+
+.toolbar-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Botones */
+.btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    color: #fff;
+}
+
+.btn-primary { background: var(--navy); }
+.btn-success { background: #1e8449; }
+.btn-warning { background: #d68910; }
+.btn-info { background: #2874a6; }
+.btn-print { background: #d35400; }
+.btn-danger { background: #c0392b; }
+.btn-secondary { background: #64748b; }
+.btn-sm { padding: 3px 6px; font-size: 10.5px; }
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #c0392b;
+    text-decoration: underline;
+    font-size: 10.5px;
+    cursor: pointer;
+}
+
+/* Hoja Oficial Formato DADIRUGES / ELEMSEGPRIV */
+.sheet {
+    max-width: 1200px;
+    margin: 0 auto 25px auto;
+    background: #fff;
+    padding: 22px 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.top-meta {
+    text-align: center;
+    font-size: 10.5px;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.header-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+      flex-wrap: wrap;
+}
+
+/*
+.brand-box {
+    text-align: center;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 4px;
+    min-width: 245px;
+}
+*/
+
+.brand-logo {
+    font-size: 20px;
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.brand-title {
+    font-size: 10.5px;
+    font-weight: bold;
+    color: var(--navy);
+    margin-top: 2px;
+}
+
+.brand-sub {
+    font-size: 9px;
+    font-style: italic;
+    color: #444;
+}
+
+.doc-title {
+    flex-grow: 1;
+    text-align: center;
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+    padding-right: 120px;
+}
+
+/* Campos de Turno (Solo Página 1) */
+.shift-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+    font-weight: bold;
+}
+
+.shift-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.field-inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  flex-wrap: wrap;
+}
+
+.field-inline input[type="text"] {
+    border: none;
+    border-bottom: 1.5px solid #222;
+    padding: 2px 5px;
+    font-size: 12.5px;
+    outline: none;
+    background: transparent;
+}
+
+.w-lg { width: 290px; }
+.w-md { width: 170px; }
+.w-sm { width: 110px; }
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+/* Tabla de 8 Columnas Exactas */
+table.vehicular-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+}
+
+table.vehicular-table th {
+    background-color: #1f2d3d;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    padding: 7px 6px;
+    border: 1px solid #222;
+    font-size: 11px;
+    line-height: 1.25;
+}
+
+table.vehicular-table td {
+    border: 1px solid #222;
+    padding: 5px 7px;
+    height: 34px;
+    vertical-align: middle;
+}
+
+.col-fecha { width: 9%; font-size: 11px; }
+.col-conductor { width: 17%; }
+.col-placa { width: 11%; font-weight: bold; }
+.col-vehiculo { width: 15%; }
+.col-depto { width: 11%; }
+.col-motivo { width: 17%; }
+.col-salida { width: 7%; text-align: center; font-weight: bold; }
+.col-firma { width: 13%; text-align: center; }
+
+.row-editing {
+    background-color: #fef9e7 !important;
+}
+
+.sig-img {
+    max-height: 26px;
+    max-width: 85px;
+    display: block;
+    margin: 0 auto;
+}
+
+.row-actions {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    margin-top: 3px;
+}
+/* Contenedor que crea la barra horizontal exclusiva para esta tabla */
+.table-scroll-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* Deslizamiento suave en celulares y tablets */
+    padding-bottom: 6px;
+}
+
+/* Fuerza el ancho mínimo de la tabla para que aparezca la barra en pantallas chicas */
+.vehicular-table {
+    width: 100%;
+    min-width: 1050px; /* Ajusta este valor si quieres la tabla más ancha */
+    border-collapse: collapse;
+}
+
+/* Evita que el texto de las filas se apile y aplaste las columnas */
+.vehicular-table td {
+    white-space: nowrap;
+}
+
+/* Barra de desplazamiento más visible y fácil de arrastrar */
+.table-scroll-wrapper::-webkit-scrollbar {
+    height: 9px;
+}
+.table-scroll-wrapper::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 4px;
+}
+.table-scroll-wrapper::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 4px;
+}
+
+
+
+.footer-note {
+    margin-top: 10px;
+    font-size: 10px;
+    color: #333;
+}
+
+/* Impresión */
+@media print {
+    body {
+        background: #fff;
+        padding: 0;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .sheet {
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+        page-break-after: always;
+    }
+    .sheet:last-child {
+        page-break-after: auto;
+    }
+    table.vehicular-table th {
+        background-color: #1f2d3d !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .table-scroll-wrapper {
+        overflow-x: visible !important;
+    }
+    .vehicular-table {
+        min-width: 100% !important;
+    }
+    .vehicular-table td {
+        white-space: normal !important;
+    }
+}
+
+  </style>
+    <script>
+  let vehiculos = JSON.parse(localStorage.getItem('elemsegpriv_vehicular')) || [];
+let metaTurno = JSON.parse(localStorage.getItem('elemsegpriv_veh_meta')) || {
+    condominio: '',
+    fecha: obtenerFechaCorta(),
+    turno12: false,
+    turno24: false,
+    guardia: '',
+    numElemento: '',
+    horario: ''
+};
+
+const ROWS_PER_PAGE = 18;
+
+function obtenerFechaCorta() {
+    const hoy = new Date();
+    const d = String(hoy.getDate()).padStart(2, '0');
+    const m = String(hoy.getMonth() + 1).padStart(2, '0');
+    const y = String(hoy.getFullYear()).slice(-2);
+    return `${d} / ${m} / 20${y}`;
+}
+
+function obtenerFechaHoraEntrada() {
+    const ahora = new Date();
+    const d = String(ahora.getDate()).padStart(2, '0');
+    const m = String(ahora.getMonth() + 1).padStart(2, '0');
+    const y = String(ahora.getFullYear()).slice(-2);
+    const hr = String(ahora.getHours()).padStart(2, '0');
+    const min = String(ahora.getMinutes()).padStart(2, '0');
+    return `${d}/${m}/${y}<br>${hr}:${min}`;
+}
+
+function obtenerHoraActual() {
+    const ahora = new Date();
+    const hr = String(ahora.getHours()).padStart(2, '0');
+    const min = String(ahora.getMinutes()).padStart(2, '0');
+    return `${hr}:${min}`;
+}
+
+function guardarTodo() {
+    localStorage.setItem('elemsegpriv_vehicular', JSON.stringify(vehiculos));
+    localStorage.setItem('elemsegpriv_veh_meta', JSON.stringify(metaTurno));
+}
+
+// --- RENDERIZADO CON PAGINACIÓN AUTOMÁTICA ---
+function renderizarHojas(filtro = '') {
+    const container = document.getElementById('pagesContainer');
+    container.innerHTML = '';
+    const q = filtro.toLowerCase();
+    const editIdActual = document.getElementById('editId').value;
+
+    const filtrados = vehiculos.filter(v =>
+        v.conductor.toLowerCase().includes(q) ||
+        v.placa.toLowerCase().includes(q) ||
+        v.vehiculo.toLowerCase().includes(q) ||
+        v.depto.toLowerCase().includes(q) ||
+        v.motivo.toLowerCase().includes(q)
+    );
+
+    const totalHojas = Math.max(1, Math.ceil(filtrados.length / ROWS_PER_PAGE));
+
+    for (let pageIdx = 0; pageIdx < totalHojas; pageIdx++) {
+        const slice = filtrados.slice(pageIdx * ROWS_PER_PAGE, (pageIdx + 1) * ROWS_PER_PAGE);
+        const sheet = document.createElement('div');
+        sheet.className = 'sheet';
+
+        // Datos del turno solo en la Página 1 (igual al formato oficial)
+        const shiftHtml = pageIdx === 0 ? `
+            <div class="shift-info">
+                <div class="shift-row">
+                    <div class="field-inline">
+                        <span>Residencial / Condominio:</span>
+                        <input type="text" class="w-lg meta-input" data-key="condominio" value="${metaTurno.condominio}">
+                    </div>
+                    <div class="field-inline">
+                        <span>Fecha:</span>
+                        <input type="text" class="w-sm meta-input" data-key="fecha" value="${metaTurno.fecha}">
+                    </div>
+                    <div class="checkbox-group">
+                        <span>Turno:</span>
+                        <label><input type="checkbox" id="chk12" ${metaTurno.turno12 ? 'checked' : ''}> 12x12</label>
+                        <label><input type="checkbox" id="chk24" ${metaTurno.turno24 ? 'checked' : ''}> 24x24</label>
+                    </div>
+                </div>
+                <div class="shift-row">
+                    <div class="field-inline">
+                        <span>Guardia en turno:</span>
+                        <input type="text" class="w-lg meta-input" data-key="guardia" value="${metaTurno.guardia}">
+                    </div>
+                    <div class="field-inline">
+                        <span>No. de elemento:</span>
+                        <input type="text" class="w-sm meta-input" data-key="numElemento" value="${metaTurno.numElemento}">
+                    </div>
+                    <div class="field-inline">
+                        <span>Horario:</span>
+                        <input type="text" class="w-md meta-input" data-key="horario" value="${metaTurno.horario}" placeholder="__:__ a __:__">
+                    </div>
+                </div>
+            </div>
+        ` : '';
+
+        let rowsHtml = '';
+        slice.forEach(item => {
+            const isEditing = String(item.id) === editIdActual ? 'class="row-editing"' : '';
+            let contenidoFirma = '';
+            if (item.observaciones) {
+                contenidoFirma += `<div style="font-size:10px;">${item.observaciones}</div>`;
+            }
+            if (item.firma) {
+                contenidoFirma += `<img src="${item.firma}" class="sig-img" alt="Firma">`;
+            }
+
+            rowsHtml += `
+                <tr ${isEditing}>
+                    <td class="col-fecha">${item.fechaEntrada}</td>
+                    <td class="col-conductor">${item.conductor}</td>
+                    <td class="col-placa">${item.placa}</td>
+                    <td class="col-vehiculo">${item.vehiculo}</td>
+                    <td class="col-depto">${item.depto}</td>
+                    <td class="col-motivo">${item.motivo}</td>
+                    <td class="col-salida">
+                        ${item.horaSalida 
+                            ? item.horaSalida 
+                            : `<button type="button" class="btn btn-primary btn-sm no-print" onclick="marcarSalida(${item.id})">Salida</button>`}
+                    </td>
+                    <td class="col-firma">
+                        ${contenidoFirma}
+                        <div class="row-actions no-print">
+                            <button type="button" class="btn btn-warning btn-sm" onclick="editarVehiculo(${item.id})" title="Editar datos">✏️</button>
+                            ${item.horaSalida ? `<button type="button" class="btn btn-info btn-sm" onclick="reingresarVehiculo(${item.id})" title="Reingreso rápido">🔄</button>` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `;
+        });
+
+        const emptyCount = ROWS_PER_PAGE - slice.length;
+        for (let i = 0; i < emptyCount; i++) {
+            rowsHtml += `<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
+        }
+
+        sheet.innerHTML = `
+            <div class="top-meta">ELEMSEGPRIV | Bitácora de Control de Accesos Vehicular | Página ${pageIdx + 1}</div>
+            <div class="header-banner">
+                <div class="brand-box">
+                    <div class="brand-logo"><img src="https://www.elemsegpriv.com/Imagenes/Logos.webp" style="width: 50px;height: 50px;"> 
+      <img src="https://www.elemsegpriv.com/Imagenes/letras.webp" style="width: 250px;height: 50px;"> 
+      </div>
+                    <div class="brand-title">DADIRUGES S.A. DE C.V. • ELEMSEGPRIV</div>
+                    <div class="brand-sub">Elemenxium Seguridad Privada • Ciudad de México</div>
+                </div>
+                <div class="doc-title">CONTROL DE ACCESOS VEHICULAR</div>
+            </div>
+            ${shiftHtml}
+         <div class="table-scroll-wrapper">
+    <table class="vehicular-table">
+        <thead>
+            <tr>
+                <th class="col-fecha">FECHA Y<br>HORA<br>ENTRADA</th>
+                <th class="col-conductor">NOMBRE DEL CONDUCTOR</th>
+                <th class="col-placa">PLACA</th>
+                <th class="col-vehiculo">MARCA / MODELO /<br>COLOR</th>
+                <th class="col-depto">DEPTO.<br>TORRE</th>
+                <th class="col-motivo">MOTIVO DE LA VISITA</th>
+                <th class="col-salida">HORA<br>SALIDA</th>
+                <th class="col-firma">OBSERVACIONES / FIRMA</th>
+            </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+    </table>
+</div>
+
+            <div class="footer-note">
+                <strong>Nota:</strong> Registrar todo tipo de vehículo para entrar a residencial. En caso de duda, contactar a la administración antes de autorizar el ingreso.
+            </div>
+        `;
+
+        container.appendChild(sheet);
+    }
+
+    vincularEventosTurno();
+    actualizarContador();
+}
+
+function vincularEventosTurno() {
+    document.querySelectorAll('.meta-input').forEach(input => {
+        input.addEventListener('input', (e) => {
+            metaTurno[e.target.dataset.key] = e.target.value;
+            guardarTodo();
+        });
+    });
+
+    const chk12 = document.getElementById('chk12');
+    const chk24 = document.getElementById('chk24');
+    if (chk12 && chk24) {
+        chk12.addEventListener('change', (e) => {
+            metaTurno.turno12 = e.target.checked;
+            if (e.target.checked) { metaTurno.turno24 = false; chk24.checked = false; }
+            guardarTodo();
+        });
+        chk24.addEventListener('change', (e) => {
+            metaTurno.turno24 = e.target.checked;
+            if (e.target.checked) { metaTurno.turno12 = false; chk12.checked = false; }
+            guardarTodo();
+        });
+    }
+}
+
+function actualizarContador() {
+    const enSitio = vehiculos.filter(v => !v.horaSalida).length;
+    const badge = document.getElementById('statusCounter');
+    badge.textContent = `🚗 Vehículos en sitio: ${enSitio} | Total turno: ${vehiculos.length}`;
+    badge.style.color = enSitio > 0 ? '#d35400' : '#1e8449';
+}
+
+// --- PAD DE FIRMA CALIBRADO ---
+const canvas = document.getElementById('sigCanvas');
+const ctx = canvas.getContext('2d');
+let dibujando = false;
+let tieneFirma = false;
+let firmaExistenteTemp = null;
+
+function ajustarCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+    }
+    ctx.strokeStyle = '#111';
+    ctx.lineWidth = 1.8;
+    ctx.lineCap = 'round';
+}
+
+window.addEventListener('load', ajustarCanvas);
+window.addEventListener('resize', ajustarCanvas);
+
+function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+    };
+}
+
+function startDraw(e) {
+    dibujando = true;
+    tieneFirma = true;
+    firmaExistenteTemp = null;
+    const pos = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+}
+
+function moveDraw(e) {
+    if (!dibujando) return;
+    e.preventDefault();
+    const pos = getPos(e);
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+}
+
+function endDraw() {
+    dibujando = false;
+}
+
+canvas.addEventListener('mousedown', startDraw);
+canvas.addEventListener('mousemove', moveDraw);
+canvas.addEventListener('mouseup', endDraw);
+canvas.addEventListener('mouseleave', endDraw);
+canvas.addEventListener('touchstart', startDraw, { passive: false });
+canvas.addEventListener('touchmove', moveDraw, { passive: false });
+canvas.addEventListener('touchend', endDraw);
+
+function limpiarFirma() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    tieneFirma = false;
+    firmaExistenteTemp = null;
+}
+
+function cargarFirmaEnCanvas(dataUrl) {
+    limpiarFirma();
+    if (!dataUrl) return;
+    const img = new Image();
+    img.onload = function() {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        firmaExistenteTemp = dataUrl;
+    };
+    img.src = dataUrl;
+}
+
+// --- ALTA, EDICIÓN, SALIDA Y REINGRESO ---
+const vehicleForm = document.getElementById('vehicleForm');
+
+vehicleForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const editId = document.getElementById('editId').value;
+    const firmaFinal = tieneFirma ? canvas.toDataURL('image/png') : firmaExistenteTemp;
+
+    if (editId) {
+        const idx = vehiculos.findIndex(v => String(v.id) === editId);
+        if (idx !== -1) {
+            vehiculos[idx].conductor = document.getElementById('conductor').value.trim();
+            vehiculos[idx].placa = document.getElementById('placa').value.trim().toUpperCase();
+            vehiculos[idx].vehiculo = document.getElementById('vehiculo').value.trim();
+            vehiculos[idx].depto = document.getElementById('depto').value.trim();
+            vehiculos[idx].motivo = document.getElementById('motivo').value.trim();
+            vehiculos[idx].observaciones = document.getElementById('observaciones').value.trim();
+            vehiculos[idx].firma = firmaFinal;
+        }
+        cancelarEdicion();
+    } else {
+        vehiculos.unshift({
+            id: Date.now(),
+            fechaEntrada: obtenerFechaHoraEntrada(),
+            conductor: document.getElementById('conductor').value.trim(),
+            placa: document.getElementById('placa').value.trim().toUpperCase(),
+            vehiculo: document.getElementById('vehiculo').value.trim(),
+            depto: document.getElementById('depto').value.trim(),
+            motivo: document.getElementById('motivo').value.trim(),
+            observaciones: document.getElementById('observaciones').value.trim(),
+            firma: firmaFinal,
+            horaSalida: null
+        });
+        vehicleForm.reset();
+        limpiarFirma();
+    }
+
+    guardarTodo();
+    renderizarHojas(document.getElementById('searchInput').value);
+});
+
+function marcarSalida(id) {
+    const idx = vehiculos.findIndex(v => v.id === id);
+    if (idx !== -1) {
+        vehiculos[idx].horaSalida = obtenerHoraActual();
+        guardarTodo();
+        renderizarHojas(document.getElementById('searchInput').value);
+    }
+}
+
+function editarVehiculo(id) {
+    const item = vehiculos.find(v => v.id === id);
+    if (!item) return;
+
+    document.getElementById('editId').value = item.id;
+    document.getElementById('conductor').value = item.conductor;
+    document.getElementById('placa').value = item.placa;
+    document.getElementById('vehiculo').value = item.vehiculo;
+    document.getElementById('depto').value = item.depto;
+    document.getElementById('motivo').value = item.motivo;
+    document.getElementById('observaciones').value = item.observaciones || '';
+    cargarFirmaEnCanvas(item.firma);
+
+    document.getElementById('formTitle').textContent = '✏️ Editando Registro Vehicular';
+    document.getElementById('btnSubmit').textContent = '💾 Guardar Cambios';
+    document.getElementById('btnSubmit').className = 'btn btn-warning';
+    document.getElementById('btnCancelEdit').style.display = 'inline-block';
+
+    renderizarHojas(document.getElementById('searchInput').value);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function cancelarEdicion() {
+    document.getElementById('editId').value = '';
+    vehicleForm.reset();
+    limpiarFirma();
+    document.getElementById('formTitle').textContent = '+ Nuevo Ingreso Vehicular';
+    document.getElementById('btnSubmit').textContent = '✔ Registrar Entrada';
+    document.getElementById('btnSubmit').className = 'btn btn-primary';
+    document.getElementById('btnCancelEdit').style.display = 'none';
+    renderizarHojas(document.getElementById('searchInput').value);
+}
+
+function reingresarVehiculo(id) {
+    const item = vehiculos.find(v => v.id === id);
+    if (!item) return;
+
+    if (!confirm(`¿Registrar nuevo ingreso del vehículo "${item.placa}" (${item.conductor}) hacia "${item.depto}"?`)) {
+        return;
+    }
+
+    vehiculos.unshift({
+        id: Date.now(),
+        fechaEntrada: obtenerFechaHoraEntrada(),
+        conductor: item.conductor,
+        placa: item.placa,
+        vehiculo: item.vehiculo,
+        depto: item.depto,
+        motivo: item.motivo,
+        observaciones: item.observaciones ? `${item.observaciones} (Reingreso)` : 'Reingreso',
+        firma: item.firma,
+        horaSalida: null
+    });
+
+    guardarTodo();
+    renderizarHojas(document.getElementById('searchInput').value);
+}
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+    renderizarHojas(e.target.value);
+});
+
+function nuevoTurno() {
+    const enSitio = vehiculos.filter(v => !v.horaSalida);
+    if (enSitio.length > 0) {
+        const lista = enSitio.map(v => `• ${v.placa} - ${v.vehiculo} (${v.depto})`).join('\n');
+        alert(`⛔ NO SE PUEDE CERRAR EL TURNO\n\nAún hay ${enSitio.length} vehículo(s) dentro del residencial sin hora de salida:\n\n${lista}\n\nRegistra su salida antes de iniciar un nuevo turno.`);
+        return;
+    }
+
+    const CONTRASENA = "2026"; // <-- Cambia aquí tu contraseña o NIP
+    const clave = prompt("🔒 CIERRE DE TURNO\nIngresa la contraseña para descargar el Excel y limpiar la bitácora:");
+
+    if (clave === null) return; // Si el usuario presiona Cancelar
+
+    if (clave !== CONTRASENA) {
+        alert("❌ Contraseña incorrecta. No se realizaron cambios en la bitácora.");
+        return;
+    }
+
+    // Descarga el archivo Excel (CSV) automáticamente antes de borrar
+    if (vehiculos.length > 0) {
+        exportarCSV();
+    }
+
+    vehiculos = [];
+    guardarTodo();
+    cancelarEdicion();
+    renderizarHojas();
+    alert("✅ Excel descargado y bitácora lista para el nuevo turno.");
+}
+
+
+function exportarCSV() {
+    if (vehiculos.length === 0) {
+        alert('No hay registros vehiculares para exportar.');
+        return;
+    }
+    const headers = ['Fecha y Hora Entrada', 'Nombre del Conductor', 'Placa', 'Marca / Modelo / Color', 'Depto. Torre', 'Motivo de la Visita', 'Hora Salida', 'Observaciones'];
+    const rows = vehiculos.map(v => [
+        `"${v.fechaEntrada.replace('<br>', ' ')}"`,
+        `"${v.conductor}"`,
+        `"${v.placa}"`,
+        `"${v.vehiculo}"`,
+        `"${v.depto}"`,
+        `"${v.motivo}"`,
+        `"${v.horaSalida || 'En sitio'}"`,
+        `"${v.observaciones || ''}"`
+    ]);
+    const csv = "\uFEFF" + headers.join(",") + "\n" + rows.map(e => e.join(",")).join("\n");
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `Control_Vehicular_ELEMSEGPRIV_${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+}
+
+renderizarHojas();
+
+  </script>
+</body>
+</html>

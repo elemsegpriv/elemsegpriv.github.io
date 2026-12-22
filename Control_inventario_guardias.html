@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Control de Resguardos - Elemenxium Seguridad Privada</title>
+<meta name="description" content="Elemsegpriv registra un control inventario del guardia en uniforme, radio y telefono." />  
+
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Control_inventario_guardias">
+    <meta property="og:title" content="Control de Resguardos - Elemenxium Seguridad Privada">
+    <meta property="og:description" content="Elemsegpriv registra un control inventario del guardia en uniforme, radio y telefono.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Control_inventario_guardias">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Control de Resguardos - Elemenxium Seguridad Privada">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Control_inventario_guardias">
+    <meta name="twitter:title" content="Control de Resguardos - Elemenxium Seguridad Privada">
+    <meta name="twitter:description" content="Elemsegpriv registra un control inventario del guardia en uniforme, radio y telefono.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+  <header>
+    <div class="section_0">
+    <img src="https://www.elemsegpriv.com/Imagenes/Logos.webp" style="width: 50px;height: 50px;">
+             <img src="https://www.elemsegpriv.com/Imagenes/letras.webp" style="width: 250px;height: 50px;"> 
+    </div>
+    <h1> Control inventario de guardia</h1>
+    <div class="header-actions">
+      <button id="btnExportar" class="btn-export" onclick="exportarCSV()">📥 Exportar Excel</button>
+      <button id="btnToggleAdmin" class="btn-lock" onclick="abrirModalClave()">🔒 Acceso Admin</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Estadísticas (Ocultas hasta entrar con clave) -->
+    <div id="panelStats" class="stats-grid">
+      <div class="stat-card"><span>Pendientes</span><strong id="statPendientes">0</strong></div>
+      <div class="stat-card"><span>En Proceso</span><strong id="statProceso" style="color: var(--accent);">0</strong></div>
+      <div class="stat-card"><span>Completados</span><strong id="statCompletados" style="color: var(--success);">0</strong></div>
+      <div class="stat-card"><span>Finalizados</span><strong id="statFinalizados" style="color: var(--muted);">0</strong></div>
+    </div>
+
+    <div id="mainGrid" class="main-grid">
+      <!-- Formulario Público para el Guardia -->
+      <div class="card">
+        <h2>Registro de Resguardo</h2>
+        <form id="formResguardo">
+          <div class="form-group">
+            <label for="guardia">Nombre Completo del Guardia *</label>
+            <input type="text" id="guardia" placeholder="Ej. Juan Pérez López" required />
+          </div>
+
+          <div class="form-group">
+            <label for="puesto">Servicio / Caseta Asignada *</label>
+            <input type="text" id="puesto" placeholder="Ej. Residencial Los Pinos - Caseta 1" required />
+          </div>
+
+          <!-- 1. UNIFORME -->
+          <div class="item-box">
+            <div class="item-box-title">
+              <span>1. Uniforme</span>
+              <span class="photo-counter" id="countUniforme">0 / 10 fotos</span>
+            </div>
+            <div class="item-controls">
+              <select id="estadoUniforme">
+                <option value="Buen estado">🟢 Buen estado</option>
+                <option value="Medio">🟡 Medio</option>
+                <option value="Grave">🔴 Grave</option>
+                <option value="No asignado">⚪ No asignado</option>
+              </select>
+              <label for="fotoUniforme" class="file-label">📷 Agregar Fotos</label>
+              <input type="file" id="fotoUniforme" accept="image/*" multiple onchange="procesarMultiplesFotos(this, 'Uniforme')" />
+            </div>
+            <div id="galUniforme" class="gallery-preview"></div>
+          </div>
+
+          <!-- 2. RADIO -->
+          <div class="item-box">
+            <div class="item-box-title">
+              <span>2. Radio</span>
+              <span class="photo-counter" id="countRadio">0 / 10 fotos</span>
+            </div>
+            <div class="item-controls">
+              <select id="estadoRadio">
+                <option value="Buen estado">🟢 Buen estado</option>
+                <option value="Medio">🟡 Medio</option>
+                <option value="Grave">🔴 Grave</option>
+                <option value="No asignado">⚪ No asignado</option>
+              </select>
+              <label for="fotoRadio" class="file-label">📷 Agregar Fotos</label>
+              <input type="file" id="fotoRadio" accept="image/*" multiple onchange="procesarMultiplesFotos(this, 'Radio')" />
+            </div>
+            <div id="galRadio" class="gallery-preview"></div>
+          </div>
+
+          <!-- 3. TELÉFONO -->
+          <div class="item-box">
+            <div class="item-box-title">
+              <span>3. Teléfono</span>
+              <span class="photo-counter" id="countTelefono">0 / 10 fotos</span>
+            </div>
+            <div class="item-controls">
+              <select id="estadoTelefono">
+                <option value="Buen estado">🟢 Buen estado</option>
+                <option value="Medio">🟡 Medio</option>
+                <option value="Grave">🔴 Grave</option>
+                <option value="No asignado">⚪ No asignado</option>
+              </select>
+              <label for="fotoTelefono" class="file-label">📷 Agregar Fotos</label>
+              <input type="file" id="fotoTelefono" accept="image/*" multiple onchange="procesarMultiplesFotos(this, 'Telefono')" />
+            </div>
+            <div id="galTelefono" class="gallery-preview"></div>
+          </div>
+
+          <!-- OBSERVACIONES -->
+          <div class="form-group">
+            <label for="notas">Observaciones</label>
+            <textarea id="notas" rows="2" placeholder="Detalles de tallas, números de serie o comentarios..."></textarea>
+          </div>
+
+          <!-- FIRMA -->
+          <div class="form-group">
+            <label>Firma de Conformidad del Guardia *</label>
+            <div class="signature-box">
+              <canvas id="canvasFirma"></canvas>
+              <div class="sig-actions">
+                <button type="button" class="btn-secondary" onclick="limpiarFirma()">Borrar firma</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Guardar Resguardo</button>
+        </form>
+      </div>
+
+      <!-- Panel de Inventario (Oculto hasta ingresar clave) -->
+      <div id="panelInventario" class="card">
+        <div class="toolbar">
+          <h2>Inventario Asignado (Modo Admin)</h2>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <select id="filtroEstado" onchange="renderTabla()" style="width: auto;">
+              <option value="TODOS">Todos los estatus</option>
+              <option value="PENDIENTE" selected>🟡 Pendiente</option>
+              <option value="EN PROCESO">🔵 En Proceso</option>
+              <option value="COMPLETADO">🟢 Completado</option>
+              <option value="FINALIZADO">⚪ Finalizado</option>
+            </select>
+            <input type="text" id="buscador" placeholder="Buscar guardia, puesto..." onkeyup="renderTabla()" />
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Guardia / Puesto</th>
+                <th>1. Uniforme / 2. Radio / 3. Teléfono</th>
+                <th>Firma</th>
+                <th>Estatus</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state" style="display: none;">
+            No hay registros en esta categoría.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Clave Administrador -->
+  <div id="modalClave" class="modal">
+    <div class="modal-box">
+      <h3>🔐 Acceso al Inventario</h3>
+      <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">Ingresa la clave de supervisor para ver y gestionar los resguardos.</p>
+      <input type="password" id="inputClave" placeholder="Clave de acceso" onkeydown="if(event.key==='Enter') verificarClave()" />
+      <div style="display: flex; gap: 8px; margin-top: 14px;">
+        <button type="button" class="btn-secondary" style="flex:1;" onclick="cerrarModalClave()">Cancelar</button>
+        <button type="button" class="btn-primary" style="flex:1; margin-top:0;" onclick="verificarClave()">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ampliar Foto -->
+  <div id="modalFoto" class="modal" onclick="this.style.display='none'">
+    <img id="modalImg" src="" alt="Foto ampliada" />
+  </div>
+
+  <!-- Plantilla oculta para PDF / Impresión -->
+  <div id="areaImpresion"></div>
+  
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px;zoom:75%; }
+
+    header {
+      background-color: var(--primary); color: white; padding: 16px 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    header h1 { font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+
+    .container { max-width: 1280px; margin: 24px auto; padding: 0 16px; display: grid; gap: 24px; }
+
+    /* Tarjetas de resumen (ocultas hasta entrar con clave) */
+    .stats-grid { display: none; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .stat-card { background: var(--card); padding: 18px; border-radius: 10px; border: 1px solid var(--border); }
+    .stat-card span { font-size: 0.82rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .stat-card strong { display: block; font-size: 1.8rem; color: var(--primary); margin-top: 4px; }
+
+    /* Diseño adaptable: centrado cuando el inventario está oculto, 2 columnas al desbloquear */
+    .main-grid { display: grid; grid-template-columns: minmax(320px, 520px); justify-content: center; gap: 24px; align-items: start; }
+    .main-grid.admin-unlocked { grid-template-columns: 410px 1fr; justify-content: stretch; }
+    @media (max-width: 980px) { .main-grid.admin-unlocked { grid-template-columns: 1fr; } }
+
+    .card { background: var(--card); border-radius: 10px; border: 1px solid var(--border); padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .card h2 { font-size: 1.1rem; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); color: var(--primary); }
+
+    #panelInventario { display: none; }
+
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.92rem; background: #fff;
+    }
+
+    /* Bloque de artículo Multi-Foto */
+    .item-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 14px; }
+    .item-box-title { font-size: 0.9rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .photo-counter { font-size: 0.78rem; color: var(--accent); font-weight: 600; }
+    .item-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
+
+    .file-label {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      background: #e2e8f0; color: var(--text); padding: 9px 10px; border-radius: 6px;
+      font-size: 0.84rem; font-weight: 600; cursor: pointer; text-align: center;
+    }
+    .file-label:hover { background: #cbd5e1; }
+    input[type="file"] { display: none; }
+
+    .gallery-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .thumb-wrapper { position: relative; width: 54px; height: 54px; }
+    .thumb-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+    .btn-remove-thumb {
+      position: absolute; top: -5px; right: -5px; background: var(--danger); color: white;
+      width: 18px; height: 18px; border-radius: 50%; font-size: 11px; line-height: 1;
+      display: flex; align-items: center; justify-content: center; padding: 0;
+    }
+
+    /* Firma digital */
+    .signature-box { border: 1px dashed var(--muted); border-radius: 6px; background: #f8fafc; text-align: center; padding: 6px; }
+    canvas { width: 100%; height: 110px; background: #ffffff; border-radius: 4px; cursor: crosshair; touch-action: none; }
+    .sig-actions { display: flex; justify-content: flex-end; margin-top: 4px; }
+
+    button { cursor: pointer; border: none; border-radius: 6px; font-weight: 600; font-size: 0.9rem; padding: 10px 16px; transition: background 0.2s; }
+    .btn-primary { background: var(--accent); color: white; width: 100%; margin-top: 10px; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); padding: 6px 12px; font-size: 0.82rem; }
+    .btn-export { background: var(--success); color: white; padding: 8px 14px; font-size: 0.85rem; display: none; }
+
+    /* Botón discreto de acceso admin */
+    .btn-lock { background: rgba(255,255,255,0.12); color: #cbd5e1; padding: 7px 12px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.2); }
+    .btn-lock:hover { background: rgba(255,255,255,0.22); color: white; }
+
+    /* Tabla */
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .toolbar input { max-width: 220px; }
+    .table-responsive { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f8fafc; color: var(--muted); font-weight: 700; text-transform: uppercase; font-size: 0.78rem; }
+
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .est-bueno { background: #dcfce7; color: #166534; }
+    .est-medio { background: #fef3c7; color: #92400e; }
+    .est-grave { background: #fee2e2; color: #991b1b; }
+    .est-na { background: #e2e8f0; color: #475569; }
+
+    /* Colores por Estatus de Resguardo */
+    .status-select { padding: 5px 8px; font-size: 0.8rem; font-weight: 700; border-radius: 6px; width: 130px; cursor: pointer; }
+    .st-pendiente { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .st-proceso { background: #dbeafe; color: #1e40af; border-color: #3b82f6; }
+    .st-completado { background: #dcfce7; color: #166534; border-color: #22c55e; }
+    .st-finalizado { background: #e2e8f0; color: #334155; border-color: #94a3b8; }
+
+    .equip-block { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed #e2e8f0; }
+    .equip-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .mini-gallery { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    .equip-thumb { width: 38px; height: 38px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; }
+    .sig-thumb { max-width: 90px; max-height: 40px; border: 1px solid #e2e8f0; border-radius: 4px; background: #fff; }
+
+    .action-btns { display: flex; flex-direction: column; gap: 6px; min-width: 115px; }
+    .btn-pdf { background: #e0e7ff; color: #1e40af; padding: 6px 8px; font-size: 0.78rem; }
+    .btn-pdf:hover { background: #c7d2fe; }
+    .btn-delete { background: #fee2e2; color: #991b1b; padding: 6px 8px; font-size: 0.78rem; }
+    .empty-state { text-align: center; padding: 30px; color: var(--muted); }
+
+    /* Modales */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
+    .modal img { max-width: 92%; max-height: 88vh; border-radius: 8px; }
+    .modal-box { background: white; padding: 24px; border-radius: 10px; width: 100%; max-width: 340px; text-align: center; }
+    .modal-box h3 { margin-bottom: 12px; color: var(--primary); }
+
+    /* IMPRESIÓN / PDF INDIVIDUAL */
+    #areaImpresion { display: none; }
+    @media print {
+      body * { visibility: hidden; }
+      #areaImpresion, #areaImpresion * { visibility: visible; }
+      #areaImpresion {
+        display: block !important; position: absolute; left: 0; top: 0; width: 100%;
+        background: white; color: black; padding: 20px; font-size: 12pt;
+      }
+      .print-header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 16px; }
+      .print-info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; background: #f8fafc; padding: 12px; border: 1px solid #cbd5e1; }
+      .print-section { margin-bottom: 14px; border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px; page-break-inside: avoid; }
+      .print-photos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+      .print-photos img { width: 105px; height: 105px; object-fit: cover; border: 1px solid #94a3b8; border-radius: 4px; }
+      .print-legal { font-size: 9.5pt; text-align: justify; margin: 16px 0; color: #334155; }
+      .print-signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; text-align: center; page-break-inside: avoid; }
+      .sig-line { border-top: 1px solid #000; padding-top: 6px; margin-top: 10px; }
+    }
+  </style>
+    <script>
+    const CLAVE_ADMIN = 'admin123'; // <-- Cambia aquí tu clave secreta
+    let adminActivo = false;
+
+    function abrirModalClave() {
+      if (adminActivo) {
+        adminActivo = false;
+        document.getElementById('panelInventario').style.display = 'none';
+        document.getElementById('panelStats').style.display = 'none';
+        document.getElementById('btnExportar').style.display = 'none';
+        document.getElementById('mainGrid').classList.remove('admin-unlocked');
+        document.getElementById('btnToggleAdmin').textContent = '🔒 Acceso Admin';
+        ajustarCanvas();
+        return;
+      }
+      document.getElementById('inputClave').value = '';
+      document.getElementById('modalClave').style.display = 'flex';
+      setTimeout(() => document.getElementById('inputClave').focus(), 100);
+    }
+
+    function cerrarModalClave() {
+      document.getElementById('modalClave').style.display = 'none';
+    }
+
+    function verificarClave() {
+      const claveIngresada = document.getElementById('inputClave').value;
+      if (claveIngresada === CLAVE_ADMIN) {
+        adminActivo = true;
+        cerrarModalClave();
+        document.getElementById('panelInventario').style.display = 'block';
+        document.getElementById('panelStats').style.display = 'grid';
+        document.getElementById('btnExportar').style.display = 'inline-block';
+        document.getElementById('mainGrid').classList.add('admin-unlocked');
+        document.getElementById('btnToggleAdmin').textContent = '🔓 Ocultar Inventario';
+        ajustarCanvas();
+        actualizarEstadisticas();
+        renderTabla();
+      } else {
+        alert('Clave incorrecta.');
+        document.getElementById('inputClave').value = '';
+      }
+    }
+
+    const MAX_FOTOS = 10;
+    const fotosActuales = { Uniforme: [], Radio: [], Telefono: [] };
+
+    function comprimirImagen(archivo) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const img = new Image();
+          img.onload = function() {
+            const maxLado = 450;
+            let ancho = img.width;
+            let alto = img.height;
+
+            if (ancho > alto && ancho > maxLado) {
+              alto = Math.round((alto * maxLado) / ancho);
+              ancho = maxLado;
+            } else if (alto > maxLado) {
+              ancho = Math.round((ancho * maxLado) / alto);
+              alto = maxLado;
+            }
+
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = ancho;
+            tempCanvas.height = alto;
+            tempCanvas.getContext('2d').drawImage(img, 0, 0, ancho, alto);
+            resolve(tempCanvas.toDataURL('image/jpeg', 0.65));
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(archivo);
+      });
+    }
+
+    async function procesarMultiplesFotos(input, tipo) {
+      const archivos = Array.from(input.files);
+      if (!archivos.length) return;
+
+      const espacio = MAX_FOTOS - fotosActuales[tipo].length;
+      if (espacio <= 0) {
+        alert(`Límite de ${MAX_FOTOS} fotos alcanzado en ${tipo}.`);
+        input.value = '';
+        return;
+      }
+
+      const aProcesar = archivos.slice(0, espacio);
+      for (const archivo of aProcesar) {
+        const comprimida = await comprimirImagen(archivo);
+        fotosActuales[tipo].push(comprimida);
+      }
+
+      input.value = '';
+      renderGaleriaForm(tipo);
+    }
+
+    function eliminarFotoIndividual(tipo, index) {
+      fotosActuales[tipo].splice(index, 1);
+      renderGaleriaForm(tipo);
+    }
+
+    function renderGaleriaForm(tipo) {
+      const gal = document.getElementById('gal' + tipo);
+      const count = document.getElementById('count' + tipo);
+      const lista = fotosActuales[tipo];
+
+      count.textContent = `${lista.length} / ${MAX_FOTOS} fotos`;
+      gal.innerHTML = '';
+
+      lista.forEach((src, idx) => {
+        const div = document.createElement('div');
+        div.className = 'thumb-wrapper';
+        div.innerHTML = `
+          <img src="${src}" onclick="verFotoGrande('${src}')" />
+          <button type="button" class="btn-remove-thumb" onclick="eliminarFotoIndividual('${tipo}', ${idx})">×</button>
+        `;
+        gal.appendChild(div);
+      });
+    }
+
+    function verFotoGrande(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('modalFoto').style.display = 'flex';
+    }
+
+    const canvas = document.getElementById('canvasFirma');
+    const ctx = canvas.getContext('2d');
+    let dibujando = false;
+    let firmaVacia = true;
+
+    function ajustarCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#0f172a';
+    }
+    window.addEventListener('resize', ajustarCanvas);
+    ajustarCanvas();
+
+    function obtenerPosicion(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function iniciarTrazo(e) {
+      dibujando = true;
+      firmaVacia = false;
+      const pos = obtenerPosicion(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function trazar(e) {
+      if (!dibujando) return;
+      e.preventDefault();
+      const pos = obtenerPosicion(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+
+    function terminarTrazo() { dibujando = false; }
+
+    canvas.addEventListener('mousedown', iniciarTrazo);
+    canvas.addEventListener('mousemove', trazar);
+    canvas.addEventListener('mouseup', terminarTrazo);
+    canvas.addEventListener('mouseleave', terminarTrazo);
+    canvas.addEventListener('touchstart', iniciarTrazo, { passive: false });
+    canvas.addEventListener('touchmove', trazar, { passive: false });
+    canvas.addEventListener('touchend', terminarTrazo);
+
+    function limpiarFirma() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      firmaVacia = true;
+    }
+
+    let resguardos = JSON.parse(localStorage.getItem('resguardos_admin_v1')) || [];
+
+    function guardarStorage() {
+      try {
+        localStorage.setItem('resguardos_admin_v1', JSON.stringify(resguardos));
+        if (adminActivo) {
+          actualizarEstadisticas();
+          renderTabla();
+        }
+      } catch (e) {
+        alert('Memoria llena. Exporta o elimina registros finalizados antiguos.');
+      }
+    }
+
+    document.getElementById('formResguardo').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const guardia = document.getElementById('guardia').value.trim();
+      const puesto = document.getElementById('puesto').value.trim();
+      const estUniforme = document.getElementById('estadoUniforme').value;
+      const estRadio = document.getElementById('estadoRadio').value;
+      const estTelefono = document.getElementById('estadoTelefono').value;
+      const notas = document.getElementById('notas').value.trim();
+
+      if (firmaVacia) {
+        alert('Por favor, solicita la firma del guardia antes de guardar.');
+        return;
+      }
+
+      const nuevoRegistro = {
+        id: Date.now(),
+        fechaEntrega: new Date().toLocaleDateString('es-MX'),
+        fechaActualizacion: null,
+        guardia,
+        puesto,
+        uniforme: { estado: estUniforme, fotos: [...fotosActuales.Uniforme] },
+        radio: { estado: estRadio, fotos: [...fotosActuales.Radio] },
+        telefono: { estado: estTelefono, fotos: [...fotosActuales.Telefono] },
+        notas,
+        firma: canvas.toDataURL(),
+        estatus: 'PENDIENTE'
+      };
+
+      resguardos.unshift(nuevoRegistro);
+      guardarStorage();
+
+      alert('✅ Resguardo guardado correctamente con estatus PENDIENTE.');
+
+      this.reset();
+      fotosActuales.Uniforme = [];
+      fotosActuales.Radio = [];
+      fotosActuales.Telefono = [];
+      renderGaleriaForm('Uniforme');
+      renderGaleriaForm('Radio');
+      renderGaleriaForm('Telefono');
+      limpiarFirma();
+    });
+
+    function cambiarEstatus(id, nuevoEstatus) {
+      const item = resguardos.find(r => r.id === id);
+      if (!item) return;
+      item.estatus = nuevoEstatus;
+      item.fechaActualizacion = new Date().toLocaleDateString('es-MX');
+      guardarStorage();
+    }
+
+    function eliminarRegistro(id) {
+      if (confirm('¿Eliminar este registro permanentemente?')) {
+        resguardos = resguardos.filter(r => r.id !== id);
+        guardarStorage();
+      }
+    }
+
+    function claseEstatusSelect(estatus) {
+      if (estatus === 'PENDIENTE') return 'st-pendiente';
+      if (estatus === 'EN PROCESO') return 'st-proceso';
+      if (estatus === 'COMPLETADO') return 'st-completado';
+      return 'st-finalizado';
+    }
+
+    function claseEstadoItem(estado) {
+      if (estado === 'Buen estado') return 'est-bueno';
+      if (estado === 'Medio') return 'est-medio';
+      if (estado === 'Grave') return 'est-grave';
+      return 'est-na';
+    }
+
+    function actualizarEstadisticas() {
+      document.getElementById('statPendientes').textContent = resguardos.filter(r => r.estatus === 'PENDIENTE').length;
+      document.getElementById('statProceso').textContent = resguardos.filter(r => r.estatus === 'EN PROCESO').length;
+      document.getElementById('statCompletados').textContent = resguardos.filter(r => r.estatus === 'COMPLETADO').length;
+      document.getElementById('statFinalizados').textContent = resguardos.filter(r => r.estatus === 'FINALIZADO').length;
+    }
+
+    function renderArticuloTabla(nombre, item) {
+      const fotos = item.fotos || [];
+      const galeriaHtml = fotos.length > 0
+        ? `<div class="mini-gallery">${fotos.map(f => `<img src="${f}" class="equip-thumb" title="Clic para ampliar" onclick="verFotoGrande('${f}')" />`).join('')}</div>`
+        : `<small style="color:#94a3b8; display:block; margin-top:2px;">Sin fotos</small>`;
+
+      return `
+        <div class="equip-block">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <strong style="font-size:0.83rem;">${nombre} (${fotos.length})</strong>
+            <span class="badge ${claseEstadoItem(item.estado)}">${item.estado}</span>
+          </div>
+          ${galeriaHtml}
+        </div>
+      `;
+    }
+
+    function renderTabla() {
+      const tbody = document.getElementById('tablaBody');
+      const emptyState = document.getElementById('emptyState');
+      const filtro = document.getElementById('filtroEstado').value;
+      const texto = document.getElementById('buscador').value.toLowerCase();
+
+      const filtrados = resguardos.filter(r => {
+        const coincideEstado = filtro === 'TODOS' || r.estatus === filtro;
+        const coincideTexto =
+          r.guardia.toLowerCase().includes(texto) ||
+          r.puesto.toLowerCase().includes(texto) ||
+          (r.notas && r.notas.toLowerCase().includes(texto));
+        return coincideEstado && coincideTexto;
+      });
+
+      tbody.innerHTML = '';
+      if (filtrados.length === 0) {
+        emptyState.style.display = 'block';
+        return;
+      }
+      emptyState.style.display = 'none';
+
+      filtrados.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <strong>${r.guardia}</strong><br>
+            <small style="color: var(--muted)">📍 ${r.puesto}</small><br>
+            <small style="color: var(--muted)">📅 Registro: ${r.fechaEntrega}</small>
+            ${r.fechaActualizacion ? `<br><small style="color: var(--accent)">🔄 Act.: ${r.fechaActualizacion}</small>` : ''}
+            ${r.notas ? `<div style="margin-top:6px; font-size:0.8rem; color:#475569; background:#f8fafc; padding:6px; border-radius:4px;">📝 ${r.notas}</div>` : ''}
+          </td>
+          <td>
+            ${renderArticuloTabla('1. Uniforme', r.uniforme)}
+            ${renderArticuloTabla('2. Radio', r.radio)}
+            ${renderArticuloTabla('3. Teléfono', r.telefono)}
+          </td>
+          <td>
+            <img src="${r.firma}" alt="Firma" class="sig-thumb" />
+          </td>
+          <td>
+            <select class="status-select ${claseEstatusSelect(r.estatus)}" onchange="cambiarEstatus(${r.id}, this.value)">
+              <option value="PENDIENTE" ${r.estatus === 'PENDIENTE' ? 'selected' : ''}>🟡 Pendiente</option>
+              <option value="EN PROCESO" ${r.estatus === 'EN PROCESO' ? 'selected' : ''}>🔵 En Proceso</option>
+              <option value="COMPLETADO" ${r.estatus === 'COMPLETADO' ? 'selected' : ''}>🟢 Completado</option>
+              <option value="FINALIZADO" ${r.estatus === 'FINALIZADO' ? 'selected' : ''}>⚪ Finalizado</option>
+            </select>
+          </td>
+          <td>
+            <div class="action-btns">
+              <button class="btn-pdf" onclick="imprimirPDF(${r.id})">🖨️ PDF / Imprimir</button>
+              <button class="btn-delete" onclick="eliminarRegistro(${r.id})">🗑 Eliminar</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ==========================================
+    // GENERAR PDF / IMPRIMIR INDIVIDUAL
+    // ==========================================
+    function imprimirPDF(id) {
+      const r = resguardos.find(item => item.id === id);
+      if (!r) return;
+
+      const renderFotosPrint = (fotos) => {
+        if (!fotos || fotos.length === 0) return '<small style="color:#64748b;">Sin evidencia fotográfica adjunta.</small>';
+        return `<div class="print-photos">${fotos.map(f => `<img src="${f}" />`).join('')}</div>`;
+      };
+
+           const area = document.getElementById('areaImpresion');
+      area.innerHTML = `
+        <div class="print-header">
+          <h2>CARTA RESPONSIVA Y RESGUARDO DE EQUIPO</h2>
+          <p style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px;">
+            <img src="https://www.elemsegpriv.com/Imagenes/Logo.webp" alt="Logo Elemenxium" style="height: 36px; width: auto;" />
+            <span>Elemenxium Seguridad Privada - Control Operativo e Inventario</span>
+          </p>
+        </div>
+
+        <div class="print-info">
+          <div><strong>Nombre del Guardia:</strong> ${r.guardia}</div>
+          <div><strong>Fecha de Registro:</strong> ${r.fechaEntrega}</div>
+          <div><strong>Servicio / Caseta:</strong> ${r.puesto}</div>
+          <div><strong>Estatus del Trámite:</strong> ${r.estatus}</div>
+        </div>
+
+        <div class="print-section">
+          <strong>1. UNIFORME</strong> — Estado físico: <strong>${r.uniforme.estado}</strong> (${r.uniforme.fotos.length} foto/s)
+          ${renderFotosPrint(r.uniforme.fotos)}
+        </div>
+
+        <div class="print-section">
+          <strong>2. RADIO DE COMUNICACIÓN</strong> — Estado físico: <strong>${r.radio.estado}</strong> (${r.radio.fotos.length} foto/s)
+          ${renderFotosPrint(r.radio.fotos)}
+        </div>
+
+        <div class="print-section">
+          <strong>3. TELÉFONO CELULAR</strong> — Estado físico: <strong>${r.telefono.estado}</strong> (${r.telefono.fotos.length} foto/s)
+          ${renderFotosPrint(r.telefono.fotos)}
+        </div>
+
+        ${r.notas ? `<div class="print-section"><strong>Observaciones:</strong> ${r.notas}</div>` : ''}
+
+        <p class="print-legal">
+          Por medio de la presente hago constar que recibo de conformidad el equipo y prendas detalladas en este documento, en las condiciones físicas mostradas en la evidencia fotográfica adjunta. Me comprometo a utilizarlo exclusivamente para el desempeño de mis funciones de vigilancia, mantenerlo en buen estado y devolverlo íntegramente al término de mi turno o relación laboral.
+        </p>
+
+        <div class="print-signatures">
+          <div>
+            <img src="${r.firma}" style="max-height: 70px; display: block; margin: 0 auto;" />
+            <div class="sig-line">
+              <strong>${r.guardia}</strong><br>
+              <small>Firma de Conformidad del Guardia</small>
+            </div>
+          </div>
+          <div>
+            <div style="height: 70px;"></div>
+            <div class="sig-line">
+              <strong>Supervisión / Control</strong><br>
+              <small>Nombre y Firma de quien recibe/entrega</small>
+            </div>
+          </div>
+        </div>
+      `;
+
+      setTimeout(() => { window.print(); }, 250);
+    }
+
+    // ==========================================
+    // EXPORTAR A CSV (EXCEL)
+    // ==========================================
+    function exportarCSV() {
+      if (resguardos.length === 0) {
+        alert('No hay registros para exportar.');
+        return;
+      }
+
+      const encabezados = ['Fecha Registro', 'Ultima Actualizacion', 'Estatus', 'Guardia', 'Puesto', 'Estado Uniforme', 'Fotos Uniforme', 'Estado Radio', 'Fotos Radio', 'Estado Telefono', 'Fotos Telefono', 'Observaciones'];
+      const filas = resguardos.map(r => [
+        r.fechaEntrega,
+        r.fechaActualizacion || '',
+        r.estatus,
+        `"${r.guardia.replace(/"/g, '""')}"`,
+        `"${r.puesto.replace(/"/g, '""')}"`,
+        r.uniforme.estado,
+        (r.uniforme.fotos || []).length,
+        r.radio.estado,
+        (r.radio.fotos || []).length,
+        r.telefono.estado,
+        (r.telefono.fotos || []).length,
+        `"${(r.notas || '').replace(/"/g, '""')}"`
+      ]);
+
+      const csvContent = '\uFEFF' + [encabezados.join(','), ...filas.map(e => e.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', `resguardos_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>

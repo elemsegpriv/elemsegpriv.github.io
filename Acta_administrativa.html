@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Acta Administrativa / Reporte Disciplinario - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv contiene la acta administrativa y reporte disciplinario del elemento en elemenxium seguridad privada." />  
+
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Acta_administrativa">
+    <meta property="og:title" content="Acta Administrativa / Reporte Disciplinario - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv contiene la acta administrativa y reporte disciplinario del elemento en elemenxium seguridad privada.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Acta_administrativa">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Acta Administrativa / Reporte Disciplinario - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Acta_administrativa">
+    <meta name="twitter:title" content="Acta Administrativa / Reporte Disciplinario - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv contiene la acta administrativa y reporte disciplinario del elemento en elemenxium seguridad privada.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+<div class="container">
+  <!-- Barra de Herramientas -->
+  <div class="toolbar no-print">
+    <div class="btn-group">
+      <a href="index.html" style="text-decoration:none;"><button type="button" class="btn-secondary">&larr; Panel</button></a>
+      <button type="button" class="btn-success" onclick="guardarActa()">💾 Guardar Acta</button>
+      <button type="button" class="btn-primary" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+      <button type="button" class="btn-secondary" onclick="nuevaActa()">➕ Nueva Acta</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn-secondary" onclick="exportarActasCSV()">📊 Exportar Historial CSV</button>
+    </div>
+  </div>
+
+  <!-- Documento Principal -->
+  <main class="doc-page">
+    <header class="doc-header">
+      <div class="brand">
+        <img src="https://elemsegpriv.com" alt="Logo DADIRUGES ELEMSEGPRIV" onerror="this.style.display='none'">
+        <div class="brand-info">
+          <h1>ACTA ADMINISTRATIVA Y REPORTE DISCIPLINARIO</h1>
+          <p>DADIRUGES S.A. DE C.V. &bull; ELEMSEGPRIV &bull; Elemenxium Seguridad Privada &bull; CDMX</p>
+        </div>
+      </div>
+
+      <div class="folio-box">
+        <label for="folioActa">Folio Disciplinario</label>
+        <input type="text" id="folioActa" value="ACT-0001">
+      </div>
+    </header>
+
+    <p class="legal-preamble">
+      En la <strong>Ciudad de México</strong>, siendo las <input type="time" id="horaActa" style="width:105px; display:inline-block;"> horas del día <input type="date" id="fechaActa" style="width:140px; display:inline-block;">, se levanta la presente <strong>ACTA ADMINISTRATIVA</strong> en las instalaciones del servicio denominado <input type="text" id="servicioActa" placeholder="Nombre del residencial / centro de trabajo" style="width:280px; display:inline-block;">, con fundamento en la Ley Federal del Trabajo y el Reglamento Interior de Trabajo de <strong>DADIRUGES S.A. DE C.V.</strong>
+    </p>
+
+    <!-- 1. DATOS DEL ELEMENTO REPORTADO -->
+    <div class="section-banner">1. Datos del Elemento Reportado y Autoridad Operativa</div>
+    <div class="grid-3">
+      <div class="field span-2">
+        <label for="nombreElemento">Nombre Completo del Elemento Reportado *</label>
+        <input type="text" id="nombreElemento" placeholder="Apellido paterno, materno y nombre(s)">
+      </div>
+      <div class="field">
+        <label for="numEmpleado">No. de Empleado</label>
+        <input type="text" id="numEmpleado" placeholder="EMP-0001">
+      </div>
+
+      <div class="field">
+        <label for="puestoElemento">Puesto / Categoría</label>
+        <input type="text" id="puestoElemento" value="Guardia de Seguridad Intramuros">
+      </div>
+
+      <div class="field">
+        <label for="turnoElemento">Turno Asignado</label>
+        <select id="turnoElemento">
+          <option value="12x12 Diurno">12×12 Diurno</option>
+          <option value="12x12 Nocturno">12×12 Nocturno</option>
+          <option value="24x24">24×24</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="quienLevanta">Representante Patronal / Supervisor que Levanta *</label>
+        <input type="text" id="quienLevanta" placeholder="Nombre y cargo">
+      </div>
+    </div>
+
+    <!-- 2. MOTIVO Y HECHOS -->
+    <div class="section-banner">2. Motivo de la Falta y Descripción Circunstanciada de los Hechos</div>
+
+    <label style="display:block; margin-bottom:6px;">Seleccione la(s) causal(es) detectada(s):</label>
+    <div class="motivos-grid" id="listaMotivos">
+      <label class="motivo-item"><input type="checkbox" value="Dormir en turno / Falta de atención"> Dormir en turno / Falta de atención</label>
+      <label class="motivo-item"><input type="checkbox" value="Abandono de servicio / Puesto"> Abandono de servicio / Puesto</label>
+      <label class="motivo-item"><input type="checkbox" value="Uso indebido de celular / Distracción"> Uso indebido de celular / Distracción</label>
+      <label class="motivo-item"><input type="checkbox" value="Aliento alcohólico / Estado inconveniente"> Aliento alcohólico / Estado inconveniente</label>
+      <label class="motivo-item"><input type="checkbox" value="Falta injustificada / Retardo reiterado"> Falta injustificada / Retardo reiterado</label>
+      <label class="motivo-item"><input type="checkbox" value="Desobediencia / Incumplimiento de consigna"> Incumplimiento de consigna / Desacato</label>
+      <label class="motivo-item"><input type="checkbox" value="Falta de respeto a residentes o compañeros"> Falta de respeto a residentes / personal</label>
+      <label class="motivo-item"><input type="checkbox" value="Mala presentación / Uniforme incompleto"> Mala presentación / Uniforme incompleto</label>
+      <label class="motivo-item"><input type="checkbox" value="Daño o extravío de equipo asignado"> Daño o extravío de equipo asignado</label>
+    </div>
+
+    <div class="field full">
+      <label for="narracionHechos">Narración Detallada de los Hechos (Modo, Tiempo y Lugar) *</label>
+      <textarea id="narracionHechos" rows="4" placeholder="Describa con precisión qué ocurrió, a qué hora exacta se detectó, en qué punto del servicio y cómo se constató la falta..."></textarea>
+    </div>
+
+    <!-- 3. DECLARACIÓN DEL TRABAJADOR -->
+    <div class="section-banner">3. Derecho de Audiencia — Manifestación / Declaración del Elemento</div>
+    <div class="field full">
+      <label for="declaracionElemento">Lo que el elemento manifiesta en su defensa respecto a los hechos imputados:</label>
+      <textarea id="declaracionElemento" rows="3" placeholder="Espacio para que el trabajador exprese lo que a su derecho convenga respecto al reporte..."></textarea>
+    </div>
+
+    <!-- 4. RESOLUCIÓN DISCIPLINARIA -->
+    <div class="section-banner">4. Determinación / Medida Disciplinaria Aplicada</div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="sancionAplicada">Resolución Administrativa *</label>
+        <select id="sancionAplicada">
+          <option value="Amonestación Escrita (Se anexa a expediente)">Amonestación Escrita (Se anexa a expediente)</option>
+          <option value="Suspensión de 1 día sin goce de sueldo">Suspensión de 1 día sin goce de sueldo</option>
+          <option value="Suspensión de 2 a 3 días sin goce de sueldo">Suspensión de 2 a 3 días sin goce de sueldo</option>
+          <option value="Suspensión hasta 8 días sin goce de sueldo (Art. 423 LFT)">Suspensión hasta 8 días sin goce de sueldo (Art. 423 LFT)</option>
+          <option value="Cambio de servicio / Reasignación operativa">Cambio de servicio / Reasignación operativa</option>
+          <option value="Turnado a RH para Rescisión Laboral (Art. 47 LFT)">Turnado a RH para Rescisión Laboral (Art. 47 LFT)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fechasSancion">Días de aplicación / Compromiso de mejora</label>
+        <input type="text" id="fechasSancion" placeholder="Ej. Aplica los días 10 y 11 del mes en curso">
+      </div>
+    </div>
+
+    <!-- 5. FIRMAS Y TESTIGOS -->
+    <div class="section-banner">5. Firmas de los Intervinientes y Testigos</div>
+    <div class="sig-grid">
+      <div class="sig-box">
+        <label>Supervisor / Representante Patronal</label>
+        <input type="text" id="firmaNombreSup" placeholder="Nombre completo">
+        <canvas id="canvasSup" class="sig-pad"></canvas>
+        <button type="button" class="btn-secondary btn-sm no-print" onclick="limpiarCanvas('canvasSup')">Borrar firma</button>
+      </div>
+
+      <div class="sig-box">
+        <label>Elemento Reportado (Enterado y Recibí Copia)</label>
+        <input type="text" id="firmaNombreEmp" placeholder="Nombre completo del guardia">
+        <canvas id="canvasEmp" class="sig-pad"></canvas>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <label class="negativa-check">
+            <input type="checkbox" id="chkNegoFirmar"> Se negó a firmar ante testigos
+          </label>
+          <button type="button" class="btn-secondary btn-sm no-print" onclick="limpiarCanvas('canvasEmp')">Borrar</button>
+        </div>
+      </div>
+
+      <div class="sig-box">
+        <label>Testigo de Asistencia 1</label>
+        <input type="text" id="firmaNombreT1" placeholder="Nombre completo del testigo 1">
+        <canvas id="canvasT1" class="sig-pad"></canvas>
+        <button type="button" class="btn-secondary btn-sm no-print" onclick="limpiarCanvas('canvasT1')">Borrar firma</button>
+      </div>
+
+      <div class="sig-box">
+        <label>Testigo de Asistencia 2</label>
+        <input type="text" id="firmaNombreT2" placeholder="Nombre completo del testigo 2">
+        <canvas id="canvasT2" class="sig-pad"></canvas>
+        <button type="button" class="btn-secondary btn-sm no-print" onclick="limpiarCanvas('canvasT2')">Borrar firma</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Historial -->
+  <section class="history-card no-print">
+    <div class="section-banner" style="margin-top:0;">
+      Historial de Actas Administrativas Guardadas (<span id="conteoActas">0</span>)
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Folio</th>
+            <th>Fecha</th>
+            <th>Elemento Reportado</th>
+            <th>Servicio</th>
+            <th>Resolución</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaActas">
+          <tr>
+            <td colspan="6" style="text-align:center; color:#64748b; padding:14px;">
+              No hay actas administrativas registradas aún.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+  <style>
+    :root {
+      --primary: #0f2342;
+      --primary-light: #1e3a6d;
+      --gold: #c59b27;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+      --danger: #b91c1c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.48;
+      zoom:75%;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    /* Barra superior */
+    .toolbar {
+      background: var(--card);
+      padding: 12px 18px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    button {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-success { background: #15803d; color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-secondary { background: #e2e8f0; color: #334155; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-sm { padding: 4px 9px; font-size: 0.76rem; }
+
+    /* Hoja del Acta */
+    .doc-page {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 32px 38px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { height: 62px; width: auto; object-fit: contain; }
+    .brand-info h1 { font-size: 1.15rem; color: var(--primary); font-weight: 700; }
+    .brand-info p { font-size: 0.84rem; color: #64748b; }
+
+    .folio-box {
+      text-align: right;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 8px 14px;
+      border-radius: 6px;
+    }
+
+    .folio-box label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--danger);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .folio-box input {
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      color: var(--danger);
+      text-align: right;
+      font-size: 0.95rem;
+      width: 135px;
+    }
+
+    .section-banner {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 4px;
+      margin: 16px 0 12px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.span-2 { grid-column: span 2; }
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 0.89rem;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .legal-preamble {
+      font-size: 0.88rem;
+      text-align: justify;
+      color: #334155;
+      margin-bottom: 12px;
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-left: 3px solid var(--gold);
+      border-radius: 4px;
+    }
+
+    /* Checklist rápido de motivos */
+    .motivos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .motivo-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.83rem;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: #fcfcfc;
+      cursor: pointer;
+    }
+
+    .motivo-item input[type="checkbox"] {
+      accent-color: var(--danger);
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Firmas 2x2 */
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .sig-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      background: #fcfcfc;
+      text-align: center;
+    }
+
+    .sig-box input {
+      margin-bottom: 6px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    canvas.sig-pad {
+      width: 100%;
+      height: 95px;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 5px;
+      background: #ffffff;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .negativa-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      color: var(--danger);
+      font-weight: 700;
+      margin-top: 4px;
+      cursor: pointer;
+    }
+
+    /* Historial */
+    .history-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .table-wrapper { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th { background: #e2e8f0; color: var(--primary); text-align: left; padding: 8px 10px; font-size: 0.76rem; text-transform: uppercase; }
+    td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print, .toolbar, .history-card { display: none !important; }
+      .doc-page { box-shadow: none; border: 1px solid #cbd5e1; padding: 14px 20px; }
+      .section-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      input, select, textarea {
+        border: none !important;
+        border-bottom: 1px solid #94a3b8 !important;
+        background: transparent !important;
+        padding: 2px 3px !important;
+        resize: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .doc-page { padding: 20px 16px; }
+      .grid-3, .grid-2, .motivos-grid, .sig-grid { grid-template-columns: 1fr; }
+      .field.span-2 { grid-column: 1; }
+    }
+  </style>
+<script>
+  const STORAGE_KEY = 'elemsegpriv_actas_disciplinarias_v1';
+  let actas = [];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const ahora = new Date();
+    document.getElementById('fechaActa').value = ahora.toISOString().split('T')[0];
+    document.getElementById('horaActa').value = `${String(ahora.getHours()).padStart(2, '0')}:${String(ahora.getMinutes()).padStart(2, '0')}`;
+
+    ['canvasSup', 'canvasEmp', 'canvasT1', 'canvasT2'].forEach(inicializarCanvas);
+    cargarActas();
+
+    document.getElementById('nombreElemento').addEventListener('input', (e) => {
+      document.getElementById('firmaNombreEmp').value = e.target.value;
+    });
+    document.getElementById('quienLevanta').addEventListener('input', (e) => {
+      document.getElementById('firmaNombreSup').value = e.target.value;
+    });
+  });
+
+  function guardarActa() {
+    const nombre = document.getElementById('nombreElemento').value.trim();
+    const hechos = document.getElementById('narracionHechos').value.trim();
+    if (!nombre || !hechos) {
+      alert('Por favor captura al menos el Nombre del Elemento Reportado y la Narración de los Hechos.');
+      return;
+    }
+
+    const motivos = Array.from(document.querySelectorAll('#listaMotivos input:checked')).map(c => c.value);
+
+    const registro = {
+      id: Date.now(),
+      folio: document.getElementById('folioActa').value.trim(),
+      fechaActa: document.getElementById('fechaActa').value,
+      horaActa: document.getElementById('horaActa').value,
+      servicioActa: document.getElementById('servicioActa').value.trim(),
+      nombreElemento: nombre,
+      numEmpleado: document.getElementById('numEmpleado').value.trim(),
+      puestoElemento: document.getElementById('puestoElemento').value.trim(),
+      turnoElemento: document.getElementById('turnoElemento').value,
+      quienLevanta: document.getElementById('quienLevanta').value.trim(),
+      motivos,
+      narracionHechos: hechos,
+      declaracionElemento: document.getElementById('declaracionElemento').value.trim(),
+      sancionAplicada: document.getElementById('sancionAplicada').value,
+      fechasSancion: document.getElementById('fechasSancion').value.trim(),
+      negoFirmar: document.getElementById('chkNegoFirmar').checked,
+      firmaNombreSup: document.getElementById('firmaNombreSup').value.trim(),
+      firmaNombreEmp: document.getElementById('firmaNombreEmp').value.trim(),
+      firmaNombreT1: document.getElementById('firmaNombreT1').value.trim(),
+      firmaNombreT2: document.getElementById('firmaNombreT2').value.trim(),
+      firmaSup: document.getElementById('canvasSup').toDataURL('image/png'),
+      firmaEmp: document.getElementById('canvasEmp').toDataURL('image/png'),
+      firmaT1: document.getElementById('canvasT1').toDataURL('image/png'),
+      firmaT2: document.getElementById('canvasT2').toDataURL('image/png')
+    };
+
+    actas.unshift(registro);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(actas));
+    renderizarHistorial();
+    alert('✔ Acta Administrativa guardada en el historial.');
+  }
+
+  function cargarActa(id) {
+    const a = actas.find(x => x.id === id);
+    if (!a) return;
+
+    document.getElementById('folioActa').value = a.folio || '';
+    document.getElementById('fechaActa').value = a.fechaActa || '';
+    document.getElementById('horaActa').value = a.horaActa || '';
+    document.getElementById('servicioActa').value = a.servicioActa || '';
+    document.getElementById('nombreElemento').value = a.nombreElemento || '';
+    document.getElementById('numEmpleado').value = a.numEmpleado || '';
+    document.getElementById('puestoElemento').value = a.puestoElemento || '';
+    document.getElementById('turnoElemento').value = a.turnoElemento || '12x12 Diurno';
+    document.getElementById('quienLevanta').value = a.quienLevanta || '';
+    document.getElementById('narracionHechos').value = a.narracionHechos || '';
+    document.getElementById('declaracionElemento').value = a.declaracionElemento || '';
+    document.getElementById('sancionAplicada').value = a.sancionAplicada || '';
+    document.getElementById('fechasSancion').value = a.fechasSancion || '';
+    document.getElementById('chkNegoFirmar').checked = !!a.negoFirmar;
+
+    document.getElementById('firmaNombreSup').value = a.firmaNombreSup || '';
+    document.getElementById('firmaNombreEmp').value = a.firmaNombreEmp || '';
+    document.getElementById('firmaNombreT1').value = a.firmaNombreT1 || '';
+    document.getElementById('firmaNombreT2').value = a.firmaNombreT2 || '';
+
+    document.querySelectorAll('#listaMotivos input[type="checkbox"]').forEach(chk => {
+      chk.checked = (a.motivos || []).includes(chk.value);
+    });
+
+    cargarImagenCanvas('canvasSup', a.firmaSup);
+    cargarImagenCanvas('canvasEmp', a.firmaEmp);
+    cargarImagenCanvas('canvasT1', a.firmaT1);
+    cargarImagenCanvas('canvasT2', a.firmaT2);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function eliminarActa(id) {
+    if (!confirm('¿Eliminar permanentemente esta acta administrativa?')) return;
+    actas = actas.filter(x => x.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(actas));
+    renderizarHistorial();
+  }
+
+  function nuevaActa() {
+    document.getElementById('folioActa').value = `ACT-${String(actas.length + 1).padStart(4, '0')}`;
+    ['servicioActa', 'nombreElemento', 'numEmpleado', 'quienLevanta', 'narracionHechos', 'declaracionElemento', 'fechasSancion', 'firmaNombreSup', 'firmaNombreEmp', 'firmaNombreT1', 'firmaNombreT2'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('chkNegoFirmar').checked = false;
+    document.querySelectorAll('#listaMotivos input[type="checkbox"]').forEach(c => c.checked = false);
+    ['canvasSup', 'canvasEmp', 'canvasT1', 'canvasT2'].forEach(limpiarCanvas);
+  }
+
+  function cargarActas() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try { actas = JSON.parse(raw) || []; } catch (e) {}
+    }
+    if (actas.length > 0) {
+      document.getElementById('folioActa').value = `ACT-${String(actas.length + 1).padStart(4, '0')}`;
+    }
+    renderizarHistorial();
+  }
+
+  function renderizarHistorial() {
+    const tbody = document.getElementById('tablaActas');
+    document.getElementById('conteoActas').textContent = actas.length;
+    tbody.innerHTML = '';
+
+    if (!actas.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:14px;">No hay actas administrativas registradas aún.</td></tr>';
+      return;
+    }
+
+    actas.forEach(a => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${esc(a.folio)}</strong></td>
+        <td>${a.fechaActa}</td>
+        <td>${esc(a.nombreElemento)}<br><small style="color:#64748b">${esc(a.numEmpleado)}</small></td>
+        <td>${esc(a.servicioActa)}</td>
+        <td><small>${esc(a.sancionAplicada)}</small></td>
+        <td>
+          <div style="display:flex; gap:5px;">
+            <button type="button" class="btn-primary btn-sm" onclick="cargarActa(${a.id})">Abrir</button>
+            <button type="button" class="btn-danger btn-sm" onclick="eliminarActa(${a.id})">✕</button>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function exportarActasCSV() {
+    if (!actas.length) return alert('No hay actas guardadas para exportar.');
+    let csv = '\uFEFFFolio,Fecha,Hora,Servicio,No. Empleado,Elemento Reportado,Turno,Supervisor,Causales,Resolución,Se Negó a Firmar\n';
+    actas.forEach(a => {
+      csv += `"${a.folio}","${a.fechaActa}","${a.horaActa}","${a.servicioActa}","${a.numEmpleado}","${a.nombreElemento}","${a.turnoElemento}","${a.quienLevanta}","${(a.motivos || []).join(' | ')}","${a.sancionAplicada}","${a.negoFirmar ? 'Sí' : 'No'}"\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Actas_Administrativas_ELEMSEGPRIV.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>'"]/g, t => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[t]));
+  }
+
+  function inicializarCanvas(id) {
+    const c = document.getElementById(id);
+    const ctx = c.getContext('2d');
+    let pintando = false;
+
+    const ajustar = () => {
+      const r = c.getBoundingClientRect();
+      c.width = r.width || 380;
+      c.height = r.height || 95;
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#0f2342';
+    };
+    ajustar();
+
+    const pos = (e) => {
+      const r = c.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: cx - r.left, y: cy - r.top };
+    };
+
+    const start = (e) => { pintando = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+    const move = (e) => { if (!pintando) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
+    const stop = () => { pintando = false; };
+
+    c.addEventListener('mousedown', start);
+    c.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', stop);
+    c.addEventListener('touchstart', start, { passive: false });
+    c.addEventListener('touchmove', move, { passive: false });
+    c.addEventListener('touchend', stop);
+  }
+
+  function limpiarCanvas(id) {
+    const c = document.getElementById(id);
+    c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  }
+
+  function cargarImagenCanvas(id, dataUrl) {
+    limpiarCanvas(id);
+    if (!dataUrl) return;
+    const c = document.getElementById(id);
+    const img = new Image();
+    img.onload = () => c.getContext('2d').drawImage(img, 0, 0);
+    img.src = dataUrl;
+  }
+</script>
+</body>
+</html>

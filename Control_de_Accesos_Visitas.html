@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+    <title>Control de acceso de visitantes - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv registra la bitácora de Control de Accesos de los visitantes quien entra y sale." />  
+
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Control_de_Accesos_Visitas">
+    <meta property="og:title" content="Control de acceso de visitantes - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv registra la bitácora de Control de Accesos de los visitantes quien entra y sale.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Control_de_Accesos_Visitas">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Control de acceso de visitantes - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Control_de_Accesos_Visitas">
+    <meta name="twitter:title" content="Control de acceso de visitantes - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv registra la bitácora de Control de Accesos de los visitantes quien entra y sale.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+<div class="sheet">
+    <div class="top-meta">ELEMSEGPRIV | Bitácora de Control de Accesos | Página 1</div>
+
+    <!-- Encabezado con Logo y Título -->
+    <div class="header-banner">
+        <div class="brand-box">
+            <div class="brand-logo-placeholder">
+              <img src="https://www.elemsegpriv.com/Imagenes/Logos.webp" style="width: 50px;height: 50px;">
+ <img src="https://www.elemsegpriv.com/Imagenes/letras.webp" style="width: 250px;height: 50px;">
+          </div>
+            <div class="brand-title">DADIRUGES S.A. DE C.V. • ELEMSEGPRIV</div>
+            <div class="brand-sub">Elemenxium Seguridad Privada • Ciudad de México</div>
+        </div>
+        <div class="doc-title">CONTROL DE ACCESOS DE VISITANTES</div>
+    </div>
+
+    <!-- Panel de Registro Rápido (Oculto al imprimir) -->
+    <div class="capture-panel no-print">
+        <div class="capture-header">
+            <h3 id="formTitle">+ Nuevo Registro de Acceso</h3>
+            <span id="editBadge" class="edit-badge">✏️ MODO EDICIÓN ACTIVO</span>
+        </div>
+
+        <form id="accessForm">
+            <input type="hidden" id="editId" value="">
+            <div class="capture-grid">
+                <div class="form-control">
+                    <label for="nombre">NOMBRE COMPLETO *</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Carlos Alberto Ramírez">
+                </div>
+                <div class="form-control">
+                    <label for="tipo">TIPO *</label>
+                    <select id="tipo" required>
+                        <option value="Visita">Visita</option>
+                        <option value="Proveedor">Proveedor</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-control">
+                    <label for="depto">DEPTO / CASA *</label>
+                    <input type="text" id="depto" required placeholder="Ej. 402 - Torre A">
+                </div>
+                <div class="form-control">
+                    <label for="motivo">MOTIVO DE LA VISITA *</label>
+                    <input type="text" id="motivo" required placeholder="Ej. Instalación de equipo">
+                </div>
+                <div class="form-control">
+                    <label for="autoriza">QUIÉN AUTORIZA *</label>
+                    <input type="text" id="autoriza" required placeholder="Ej. Sofía Méndez">
+                </div>
+                <div class="form-control">
+                    <label for="observaciones">OBSERVACIONES (Opcional)</label>
+                    <input type="text" id="observaciones" placeholder="Gafete / Placas / Notas">
+                </div>
+                <div class="sig-wrapper">
+                    <label style="font-size: 11px; font-weight: bold; color: #333;">FIRMA VISITANTE</label>
+                    <canvas id="sigCanvas" width="180" height="50"></canvas>
+                    <div class="sig-actions">
+                        <span style="color: #666;">Dibuje firma aquí</span>
+                        <button type="button" class="btn-clear-sig" onclick="limpiarFirma()">Borrar firma</button>
+                    </div>
+                </div>
+                <div class="form-control" style="flex-direction: row; gap: 6px; align-items: flex-end;">
+                    <button type="submit" id="btnSubmit" class="btn btn-primary" style="flex: 1; height: 36px;">✔ Registrar</button>
+                    <button type="button" id="btnCancelEdit" class="btn btn-secondary" style="display: none; height: 36px;" onclick="cancelarEdicion()" title="Cancelar edición">✕</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="toolbar">
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <input type="text" id="searchInput" placeholder="🔍 Buscar por nombre, depto o motivo..." style="padding: 6px 10px; border: 1px solid #94a3b8; border-radius: 4px; width: 250px; font-size: 12px;">
+                <span id="statusCounter" style="font-size: 12px; font-weight: bold;">👥 En sitio: 0 | Total turno: 0</span>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-success" onclick="exportarCSV()">📥 Exportar Excel (CSV)</button>
+                <button type="button" class="btn btn-print" onclick="window.print()">🖨️ Imprimir Formato</button>
+                <button type="button" class="btn btn-danger" onclick="limpiarTodo()">🔒 Nuevo Turno</button>
+            </div>
+        </div>
+    </div>
+ <!-- Campos del Turno -->
+    <div class="shift-info">
+        <div class="shift-row">
+            <div class="field-inline">
+                <span>Residencial / Condominio:</span>
+                <input type="text" id="metaCondominio" class="w-lg" placeholder="Nombre del residencial">
+            </div>
+            <div class="field-inline">
+                <span>Fecha:</span>
+                <input type="text" id="metaFecha" class="w-sm" placeholder="DD / MM / 20AA">
+            </div>
+            <div class="checkbox-group">
+                <span>Turno:</span>
+                <label><input type="checkbox" id="turno12"> 12x12</label>
+                <label><input type="checkbox" id="turno24"> 24x24</label>
+            </div>
+        </div>
+        <div class="shift-row">
+            <div class="field-inline">
+                <span>Guardia en turno:</span>
+                <input type="text" id="metaGuardia" class="w-lg" placeholder="Nombre completo del elemento">
+            </div>
+            <div class="field-inline">
+                <span>No. de elemento:</span>
+                <input type="text" id="metaNumElemento" class="w-sm" placeholder="Ej. 014">
+            </div>
+            <div class="field-inline">
+                <span>Horario:</span>
+                <input type="text" id="metaHorario" class="w-md" placeholder="07:00 a 19:00">
+            </div>
+        </div>
+    </div>
+    <!-- Tabla Oficial de 8 Columnas -->
+  <div class="bitacora-scroll-wrapper">
+    <table class="bitacora-table">
+        <thead>
+            <tr>
+                <th class="col-fecha">FECHA Y<br>HORA<br>ENTRADA</th>
+                <th class="col-nombre">NOMBRE COMPLETO</th>
+                <th class="col-tipo">TIPO<br>(Visit/Prov/Otro)</th>
+                <th class="col-depto">DEPTO / CASA</th>
+                <th class="col-motivo">MOTIVO DE LA VISITA</th>
+                <th class="col-autoriza">QUIÉN<br>AUTORIZA</th>
+                <th class="col-salida">HORA<br>SALIDA</th>
+                <th class="col-firma">OBSERVACIONES /<br>FIRMA</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            <!-- Filas generadas dinámicamente -->
+        </tbody>
+    </table>
+</div>
+
+
+    <div class="footer-note">
+        <strong>Nota:</strong> Registrar a todo visitante, proveedor, contratista o persona ajena al residencial. En caso de duda, contactar a la administración antes de autorizar el ingreso.
+    </div>
+</div>
+
+    <style>
+        :root {
+            --navy: #1b2a4a;
+            --gold: #c59b27;
+            --border-dark: #2c3e50;
+            --bg-light: #f4f6f9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            padding: 20px;
+            color: #111;
+          zoom:75%;
+        }
+
+        .sheet {
+            max-width: 1180px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 25px 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 4px;
+        }
+
+        /* Encabezado Institucional */
+        .top-meta {
+            text-align: center;
+            font-size: 11px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .header-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+              flex-wrap: wrap;
+        }
+
+        .brand-box {
+            text-align: center;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 4px;
+            min-width: 240px;
+        }
+
+/*
+        .brand-logo-placeholder {
+            font-size: 22px;
+            color: var(--gold);
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+*/
+
+        .brand-title {
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--navy);
+            margin-top: 2px;
+        }
+
+        .brand-sub {
+            font-size: 9px;
+            font-style: italic;
+            color: #444;
+        }
+
+        .doc-title {
+            flex-grow: 1;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--navy);
+            letter-spacing: 0.5px;
+        }
+
+        /* Datos de Turno */
+        .shift-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .shift-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+            justify-content: space-between;
+        }
+
+        .field-inline {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+          flex-wrap: wrap;
+        }
+
+        .field-inline input[type="text"] {
+            border: none;
+            border-bottom: 1.5px solid #333;
+            padding: 2px 6px;
+            font-size: 13px;
+            outline: none;
+            background: transparent;
+            color: #000;
+        }
+
+        .w-lg { width: 280px; }
+        .w-md { width: 180px; }
+        .w-sm { width: 100px; }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        /* Panel de Captura */
+        .capture-panel {
+            background: #eef2f7;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .capture-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .capture-header h3 {
+            font-size: 13px;
+            color: var(--navy);
+            text-transform: uppercase;
+        }
+
+        .edit-badge {
+            display: none;
+            background: #f39c12;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .capture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            align-items: end;
+        }
+
+        .form-control {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-control label {
+            font-size: 11px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-control input, .form-control select {
+            padding: 7px 9px;
+            border: 1px solid #94a3b8;
+            border-radius: 4px;
+            font-size: 13px;
+            background: #fff;
+        }
+
+        /* Pad de Firma */
+        .sig-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        canvas#sigCanvas {
+            background: #fff;
+            border: 1px dashed #64748b;
+            border-radius: 4px;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .sig-actions {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+        }
+
+        .btn-clear-sig {
+            background: none;
+            border: none;
+            color: #c0392b;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 10px;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #cbd5e1;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        .btn-primary { background: var(--navy); }
+        .btn-warning { background: #d68910; }
+        .btn-info { background: #2874a6; }
+        .btn-success { background: #1e8449; }
+        .btn-print { background: #d35400; }
+        .btn-danger { background: #c0392b; }
+        .btn-secondary { background: #64748b; }
+        .btn-sm { padding: 3px 6px; font-size: 10.5px; }
+
+        /* Tabla Oficial */
+        table.bitacora-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        table.bitacora-table th {
+            background-color: var(--navy);
+            color: #fff;
+            font-weight: bold;
+            text-align: center;
+            padding: 8px 6px;
+            border: 1px solid var(--navy);
+            font-size: 11px;
+            line-height: 1.2;
+        }
+
+        table.bitacora-table td {
+            border: 1px solid #333;
+            padding: 5px 7px;
+            height: 36px;
+            vertical-align: middle;
+        }
+
+        .col-fecha { width: 10%; text-align: center; font-size: 11px; }
+        .col-nombre { width: 18%; }
+        .col-tipo { width: 10%; text-align: center; }
+        .col-depto { width: 12%; }
+        .col-motivo { width: 15%; }
+        .col-autoriza { width: 12%; }
+        .col-salida { width: 9%; text-align: center; font-weight: bold; }
+        .col-firma { width: 14%; text-align: center; }
+
+        .row-editing {
+            background-color: #fef9e7 !important;
+        }
+
+        .row-actions {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin-top: 3px;
+        }
+
+        .sig-img {
+            max-height: 26px;
+            max-width: 85px;
+            display: block;
+            margin: 0 auto;
+        }
+/* Contenedor que habilita la barra horizontal para la bitácora */
+.bitacora-scroll-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* Deslizamiento suave en celulares y tablets */
+    padding-bottom: 6px;
+}
+
+/* Ancho mínimo para asegurar espacio cómodo en las 8 columnas */
+.bitacora-table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+}
+
+/* Evita que las columnas se aplasten */
+.bitacora-table td {
+    white-space: nowrap;
+}
+
+/* Permite que motivos largos hagan salto de línea controlado sin deformar la tabla */
+.bitacora-table td.col-motivo {
+    white-space: normal;
+    min-width: 190px;
+}
+
+/* Estilo visible y fácil de arrastrar para la barra horizontal */
+.bitacora-scroll-wrapper::-webkit-scrollbar {
+    height: 9px;
+}
+.bitacora-scroll-wrapper::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 4px;
+}
+.bitacora-scroll-wrapper::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 4px;
+}
+
+/* Ajuste limpio al imprimir el formato */
+@media print {
+    .bitacora-scroll-wrapper {
+        overflow-x: visible !important;
+    }
+    .bitacora-table {
+        min-width: 100% !important;
+    }
+    .bitacora-table td {
+        white-space: normal !important;
+    }
+}
+
+        .footer-note {
+            margin-top: 12px;
+            font-size: 10.5px;
+            color: #333;
+        }
+
+        /* Estilos Exclusivos de Impresión */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .sheet {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            .no-print {
+                display: none !important;
+            }
+            table.bitacora-table th {
+                background-color: #1b2a4a !important;
+                color: #fff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+<script>
+    // --- 1. PERSISTENCIA DE DATOS DEL TURNO ---
+    const metaFields = ['metaCondominio', 'metaFecha', 'metaGuardia', 'metaNumElemento', 'metaHorario'];
+
+    function cargarMeta() {
+        const savedMeta = JSON.parse(localStorage.getItem('elemsegpriv_meta')) || {};
+        metaFields.forEach(id => {
+            if (savedMeta[id]) document.getElementById(id).value = savedMeta[id];
+        });
+        if (!savedMeta.metaFecha) {
+            const hoy = new Date();
+            const d = String(hoy.getDate()).padStart(2, '0');
+            const m = String(hoy.getMonth() + 1).padStart(2, '0');
+            const y = String(hoy.getFullYear()).slice(-2);
+            document.getElementById('metaFecha').value = `${d} / ${m} / 20${y}`;
+        }
+        document.getElementById('turno12').checked = savedMeta.turno12 || false;
+        document.getElementById('turno24').checked = savedMeta.turno24 || false;
+    }
+
+    function guardarMeta() {
+        const meta = {
+            turno12: document.getElementById('turno12').checked,
+            turno24: document.getElementById('turno24').checked
+        };
+        metaFields.forEach(id => meta[id] = document.getElementById(id).value);
+        localStorage.setItem('elemsegpriv_meta', JSON.stringify(meta));
+    }
+
+    metaFields.forEach(id => document.getElementById(id).addEventListener('input', guardarMeta));
+    document.getElementById('turno12').addEventListener('change', (e) => {
+        if (e.target.checked) document.getElementById('turno24').checked = false;
+        guardarMeta();
+    });
+    document.getElementById('turno24').addEventListener('change', (e) => {
+        if (e.target.checked) document.getElementById('turno12').checked = false;
+        guardarMeta();
+    });
+
+    // --- 2. PAD DE FIRMA DIGITAL ---
+    const canvas = document.getElementById('sigCanvas');
+    const ctx = canvas.getContext('2d');
+    let dibujando = false;
+    let tieneFirma = false;
+    let firmaExistenteTemp = null;
+
+    ctx.strokeStyle = '#111';
+    ctx.lineWidth = 1.8;
+    ctx.lineCap = 'round';
+
+    function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function iniciarTrazo(e) {
+        dibujando = true;
+        tieneFirma = true;
+        firmaExistenteTemp = null;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+    }
+
+    function moverTrazo(e) {
+        if (!dibujando) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+    }
+
+    function terminarTrazo() {
+        dibujando = false;
+    }
+
+    canvas.addEventListener('mousedown', iniciarTrazo);
+    canvas.addEventListener('mousemove', moverTrazo);
+    canvas.addEventListener('mouseup', terminarTrazo);
+    canvas.addEventListener('mouseleave', terminarTrazo);
+
+    canvas.addEventListener('touchstart', iniciarTrazo, { passive: false });
+    canvas.addEventListener('touchmove', moverTrazo, { passive: false });
+    canvas.addEventListener('touchend', terminarTrazo);
+
+    function limpiarFirma() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        tieneFirma = false;
+        firmaExistenteTemp = null;
+    }
+
+    function cargarFirmaEnCanvas(dataUrl) {
+        limpiarFirma();
+        if (!dataUrl) return;
+        const img = new Image();
+        img.onload = function() {
+            ctx.drawImage(img, 0, 0);
+            firmaExistenteTemp = dataUrl;
+        };
+        img.src = dataUrl;
+    }
+
+    // --- 3. GESTIÓN DE REGISTROS ---
+    let registros = JSON.parse(localStorage.getItem('elemsegpriv_accesos')) || [];
+    const tableBody = document.getElementById('tableBody');
+    const form = document.getElementById('accessForm');
+    const searchInput = document.getElementById('searchInput');
+
+    function obtenerFechaHoraEntrada() {
+        const ahora = new Date();
+        const d = String(ahora.getDate()).padStart(2, '0');
+        const m = String(ahora.getMonth() + 1).padStart(2, '0');
+        const y = String(ahora.getFullYear()).slice(-2);
+        const hr = String(ahora.getHours()).padStart(2, '0');
+        const min = String(ahora.getMinutes()).padStart(2, '0');
+        return `${d}/${m}/${y}<br>${hr}:${min}`;
+    }
+
+    function obtenerHoraActual() {
+        const ahora = new Date();
+        const hr = String(ahora.getHours()).padStart(2, '0');
+        const min = String(ahora.getMinutes()).padStart(2, '0');
+        return `${hr}:${min}`;
+    }
+
+    function guardarRegistros() {
+        localStorage.setItem('elemsegpriv_accesos', JSON.stringify(registros));
+    }
+
+    function actualizarContador() {
+        const enSitio = registros.filter(r => !r.horaSalida).length;
+        const counterEl = document.getElementById('statusCounter');
+        counterEl.textContent = `👥 En sitio: ${enSitio} | Total turno: ${registros.length}`;
+        counterEl.style.color = enSitio > 0 ? '#d35400' : '#1e8449';
+    }
+
+    function renderizarTabla(filtro = '') {
+        tableBody.innerHTML = '';
+        const q = filtro.toLowerCase();
+        const editIdActual = document.getElementById('editId').value;
+
+        const filtrados = registros.filter(r =>
+            r.nombre.toLowerCase().includes(q) ||
+            r.depto.toLowerCase().includes(q) ||
+            r.motivo.toLowerCase().includes(q) ||
+            r.autoriza.toLowerCase().includes(q)
+        );
+
+        filtrados.forEach(reg => {
+            const tr = document.createElement('tr');
+            if (String(reg.id) === editIdActual) {
+                tr.classList.add('row-editing');
+            }
+
+            let contenidoFirma = '';
+            if (reg.observaciones) {
+                contenidoFirma += `<div style="font-size:10px;">${reg.observaciones}</div>`;
+            }
+            if (reg.firma) {
+                contenidoFirma += `<img src="${reg.firma}" class="sig-img" alt="Firma">`;
+            }
+
+            const btnReingreso = reg.horaSalida
+                ? `<button type="button" class="btn btn-info btn-sm" onclick="reingresarVisita(${reg.id})" title="Registrar reingreso rápido">🔄</button>`
+                : '';
+
+            tr.innerHTML = `
+                <td class="col-fecha">${reg.fechaEntrada}</td>
+                <td class="col-nombre">${reg.nombre}</td>
+                <td class="col-tipo">${reg.tipo}</td>
+                <td class="col-depto">${reg.depto}</td>
+                <td class="col-motivo">${reg.motivo}</td>
+                <td class="col-autoriza">${reg.autoriza}</td>
+                <td class="col-salida">
+                    ${reg.horaSalida 
+                        ? reg.horaSalida 
+                        : `<button type="button" class="btn btn-primary btn-sm no-print" onclick="marcarSalida(${reg.id})">Salida</button>`}
+                </td>
+                <td class="col-firma">
+                    ${contenidoFirma}
+                    <div class="row-actions no-print">
+                        <button type="button" class="btn btn-warning btn-sm" onclick="editarRegistro(${reg.id})" title="Editar registro">✏️</button>
+                        ${btnReingreso}
+                    </div>
+                </td>
+            `;
+            tableBody.appendChild(tr);
+        });
+
+        // Rellenar hasta 18 renglones
+        const filasFaltantes = Math.max(0, 18 - filtrados.length);
+        for (let i = 0; i < filasFaltantes; i++) {
+            const trVacio = document.createElement('tr');
+            trVacio.innerHTML = '<td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>';
+            tableBody.appendChild(trVacio);
+        }
+
+        actualizarContador();
+    }
+
+    // --- EXTRA 1: EDITAR / CORREGIR REGISTRO ---
+    function editarRegistro(id) {
+        const reg = registros.find(r => r.id === id);
+        if (!reg) return;
+
+        document.getElementById('editId').value = reg.id;
+        document.getElementById('nombre').value = reg.nombre;
+        document.getElementById('tipo').value = reg.tipo;
+        document.getElementById('depto').value = reg.depto;
+        document.getElementById('motivo').value = reg.motivo;
+        document.getElementById('autoriza').value = reg.autoriza;
+        document.getElementById('observaciones').value = reg.observaciones || '';
+        cargarFirmaEnCanvas(reg.firma);
+
+        document.getElementById('formTitle').textContent = '✏️ Corrigiendo Registro';
+        document.getElementById('editBadge').style.display = 'inline-block';
+        document.getElementById('btnSubmit').textContent = '💾 Guardar Cambios';
+        document.getElementById('btnSubmit').className = 'btn btn-warning';
+        document.getElementById('btnCancelEdit').style.display = 'inline-block';
+
+        renderizarTabla(searchInput.value);
+        document.querySelector('.capture-panel').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function cancelarEdicion() {
+        document.getElementById('editId').value = '';
+        form.reset();
+        limpiarFirma();
+
+        document.getElementById('formTitle').textContent = '+ Nuevo Registro de Acceso';
+        document.getElementById('editBadge').style.display = 'none';
+        document.getElementById('btnSubmit').textContent = '✔ Registrar';
+        document.getElementById('btnSubmit').className = 'btn btn-primary';
+        document.getElementById('btnCancelEdit').style.display = 'none';
+        renderizarTabla(searchInput.value);
+    }
+
+    // --- EXTRA 2: REINGRESO RÁPIDO ---
+    function reingresarVisita(id) {
+        const reg = registros.find(r => r.id === id);
+        if (!reg) return;
+
+        if (!confirm(`¿Registrar nuevo ingreso para "${reg.nombre}" hacia "${reg.depto}" con la hora actual?`)) {
+            return;
+        }
+
+        const reingreso = {
+            id: Date.now(),
+            fechaEntrada: obtenerFechaHoraEntrada(),
+            nombre: reg.nombre,
+            tipo: reg.tipo,
+            depto: reg.depto,
+            motivo: reg.motivo,
+            autoriza: reg.autoriza,
+            observaciones: reg.observaciones ? `${reg.observaciones} (Reingreso)` : 'Reingreso',
+            firma: reg.firma,
+            horaSalida: null
+        };
+
+        registros.unshift(reingreso);
+        guardarRegistros();
+        renderizarTabla(searchInput.value);
+    }
+
+    // Guardar nuevo registro o aplicar edición
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editId').value;
+        const firmaFinal = tieneFirma ? canvas.toDataURL('image/png') : firmaExistenteTemp;
+
+        if (editId) {
+            const idx = registros.findIndex(r => String(r.id) === editId);
+            if (idx !== -1) {
+                registros[idx].nombre = document.getElementById('nombre').value.trim();
+                registros[idx].tipo = document.getElementById('tipo').value;
+                registros[idx].depto = document.getElementById('depto').value.trim();
+                registros[idx].motivo = document.getElementById('motivo').value.trim();
+                registros[idx].autoriza = document.getElementById('autoriza').value.trim();
+                registros[idx].observaciones = document.getElementById('observaciones').value.trim();
+                registros[idx].firma = firmaFinal;
+            }
+            guardarRegistros();
+            cancelarEdicion();
+        } else {
+            const nuevo = {
+                id: Date.now(),
+                fechaEntrada: obtenerFechaHoraEntrada(),
+                nombre: document.getElementById('nombre').value.trim(),
+                tipo: document.getElementById('tipo').value,
+                depto: document.getElementById('depto').value.trim(),
+                motivo: document.getElementById('motivo').value.trim(),
+                autoriza: document.getElementById('autoriza').value.trim(),
+                observaciones: document.getElementById('observaciones').value.trim(),
+                firma: firmaFinal,
+                horaSalida: null
+            };
+
+            registros.unshift(nuevo);
+            guardarRegistros();
+            renderizarTabla(searchInput.value);
+            form.reset();
+            limpiarFirma();
+        }
+    });
+
+    function marcarSalida(id) {
+        const idx = registros.findIndex(r => r.id === id);
+        if (idx !== -1) {
+            registros[idx].horaSalida = obtenerHoraActual();
+            guardarRegistros();
+            renderizarTabla(searchInput.value);
+        }
+    }
+
+    // --- EXTRA 3: BLOQUEO DE CIERRE DE TURNO SI HAY VISITAS EN SITIO ---
+  function limpiarTodo() {
+    const enSitio = registros.filter(r => !r.horaSalida);
+
+    if (enSitio.length > 0) {
+        const nombres = enSitio.map(v => `• ${v.nombre} (${v.depto})`).join('\n');
+        alert(`⛔ CIERRE DE TURNO BLOQUEADO\n\nAún hay ${enSitio.length} persona(s) marcada(s) "En sitio" sin hora de salida:\n\n${nombres}\n\nRegistra su salida antes de iniciar un nuevo turno.`);
+        return;
+    }
+
+    const CONTRASENA = "2026"; // <-- Cambia aquí tu contraseña o NIP
+    const clave = prompt("🔒 CIERRE DE TURNO\nIngresa la contraseña para descargar el Excel y limpiar los registros:");
+
+    if (clave === null) return; // Si el usuario presiona Cancelar
+
+    if (clave !== CONTRASENA) {
+        alert("❌ Contraseña incorrecta. No se realizaron cambios en la bitácora.");
+        return;
+    }
+
+    // Descarga el archivo Excel (CSV) automáticamente antes de borrar
+    if (registros.length > 0 && typeof exportarCSV === 'function') {
+        exportarCSV();
+    }
+
+    registros = [];
+    guardarRegistros();
+    cancelarEdicion();
+    renderizarTabla();
+    alert("✅ Excel descargado y bitácora lista para el nuevo turno.");
+}
+
+
+    searchInput.addEventListener('input', (e) => renderizarTabla(e.target.value));
+
+    function exportarCSV() {
+        if (registros.length === 0) {
+            alert('No hay registros para exportar.');
+            return;
+        }
+        const headers = ['Fecha y Hora Entrada', 'Nombre Completo', 'Tipo', 'Depto / Casa', 'Motivo de la Visita', 'Quien Autoriza', 'Hora Salida', 'Observaciones'];
+        const rows = registros.map(r => [
+            `"${r.fechaEntrada.replace('<br>', ' ')}"`,
+            `"${r.nombre}"`,
+            `"${r.tipo}"`,
+            `"${r.depto}"`,
+            `"${r.motivo}"`,
+            `"${r.autoriza}"`,
+            `"${r.horaSalida || 'En sitio'}"`,
+            `"${r.observaciones || ''}"`
+        ]);
+        const csv = "\uFEFF" + headers.join(",") + "\n" + rows.map(e => e.join(",")).join("\n");
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `Bitacora_ELEMSEGPRIV_${new Date().toISOString().slice(0, 10)}.csv`;
+        link.click();
+    }
+
+    // Inicializar
+    cargarMeta();
+    renderizarTabla();
+</script>
+</body>
+</html>

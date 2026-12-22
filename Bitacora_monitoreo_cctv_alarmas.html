@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+    <title>Monitoreo de NVR y alarmas - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv registra la bitácora de control de monitoreo de NVR y alarmas." />  
+
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Bitacora_monitoreo_cctv_alarmas">
+    <meta property="og:title" content="Monitoreo de NVR y alarmas - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv registra la bitácora de control de monitoreo de NVR y alarmas.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Bitacora_monitoreo_cctv_alarmas">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Monitoreo de  NVR y alarmas - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Bitacora_monitoreo_cctv_alarmas">
+    <meta name="twitter:title" content="Monitoreo de NVR y alarmas - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv registra la bitácora de control de monitoreo de NVR y alarmas.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+    <div class="control-panel no-print">
+        <div class="panel-header">
+            <h2>📹 BITÁCORA DE MONITOREO DE NVR Y ALARMAS — ELEMSEGPRIV</h2>
+            <span id="statusCounter" class="counter-badge">Pendientes: 0 | Resueltos: 0</span>
+        </div>
+
+        <form id="nvrForm" class="capture-box">
+            <h3 id="formTitle">+ Nuevo Reporte de Monitoreo / Alarma</h3>
+            <input type="hidden" id="editId" value="">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="ubicacion">UBICACIÓN / NOMBRE DEL GUARDIA *</label>
+                    <input type="text" id="ubicacion" required placeholder="Ej. Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label for="equipo">SISTEMA / EQUIPO *</label>
+                    <input type="text" id="equipo" required placeholder="Ej. Cámara #4 (Caseta Norte)">
+                </div>
+                <div class="form-group">
+                    <label for="tipoEvento">TIPO DE EVENTO *</label>
+                    <select id="tipoEvento" required>
+                        <option value="Falla">Falla</option>
+                        <option value="Alarma">Alarma</option>
+                        <option value="Mant.">Mant. (Mantenimiento)</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="estatus">ESTADO / ESTATUS *</label>
+                    <select id="estatus" required>
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="Resuelto">Resuelto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="descripcion">DESCRIPCIÓN DEL FALLO / ACTIVACIÓN *</label>
+                    <input type="text" id="descripcion" required placeholder="Ej. Sin video en monitor, pantalla en negro">
+                </div>
+                <div class="form-group">
+                    <label for="accion">ACCIÓN / PROTOCOLO APLICADO *</label>
+                    <input type="text" id="accion" required placeholder="Ej. Se reinició el NVR y se realizó rondín físico">
+                </div>
+                <div class="form-group">
+                    <label for="reportado">REPORTADO A / MEDIO *</label>
+                    <input type="text" id="reportado" required placeholder="Ej. Admin. Alejandra Martínez / WhatsApp">
+                </div>
+                <div class="form-group">
+                    <label for="observaciones">OBSERVACIONES (Opcional)</label>
+                    <input type="text" id="observaciones" placeholder="Folio de ticket / Nota adicional">
+                </div>
+                <div class="sig-wrapper">
+                    <div class="sig-header">
+                        <label>FIRMA GUARDIA RESPONSABLE</label>
+                        <button type="button" class="btn-link" onclick="limpiarFirma()">Borrar firma</button>
+                    </div>
+                    <canvas id="sigCanvas" width="190" height="52"></canvas>
+                </div>
+                <div class="form-group btn-group-inline">
+                    <button type="submit" id="btnSubmit" class="btn btn-primary">✔ Registrar Reporte</button>
+                    <button type="button" id="btnCancelEdit" class="btn btn-secondary" style="display:none;" onclick="cancelarEdicion()" title="Cancelar edición">✕</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="toolbar">
+            <input type="text" id="searchInput" placeholder="🔍 Buscar por equipo, guardia, falla o estatus...">
+            <div class="toolbar-buttons">
+                <button type="button" class="btn btn-success" onclick="exportarCSV()">📊 Exportar Excel (CSV)</button>
+                <button type="button" class="btn btn-print" onclick="window.print()">🖨️ Imprimir Formato</button>
+                <button type="button" class="btn btn-danger" onclick="nuevoTurno()">🔒 Nuevo Turno</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pagesContainer"></div>
+<style>
+  :root {
+    --navy: #1b2a4a;
+    --title-blue: #1e3768;
+    --gold: #c59b27;
+    --bg-gray: #eef2f6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: var(--bg-gray);
+    padding: 20px;
+    color: #111;
+  zoom:75%;
+}
+
+/* Panel Operativo */
+.control-panel {
+    max-width: 1240px;
+    margin: 0 auto 20px auto;
+    background: #fff;
+    padding: 18px 24px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-top: 4px solid var(--navy);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.panel-header h2 {
+    font-size: 16px;
+    color: var(--navy);
+}
+
+.counter-badge {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.capture-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 14px;
+    border-radius: 5px;
+}
+
+.capture-box h3 {
+    font-size: 12.5px;
+    color: var(--title-blue);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.form-group input, .form-group select {
+    padding: 8px 10px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    font-size: 13px;
+    background: #fff;
+}
+
+.sig-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sig-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sig-header label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #334155;
+}
+
+canvas#sigCanvas {
+    border: 1.5px dashed #64748b;
+    border-radius: 4px;
+    background: #fff;
+    cursor: crosshair;
+    touch-action: none;
+    width: 100%;
+    height: 52px;
+}
+
+.btn-group-inline {
+    flex-direction: row;
+    gap: 6px;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.toolbar input {
+    padding: 7px 12px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    width: 310px;
+    font-size: 12.5px;
+}
+
+.toolbar-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Botones */
+.btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    color: #fff;
+}
+
+.btn-primary { background: var(--navy); }
+.btn-success { background: #1e8449; }
+.btn-warning { background: #d68910; }
+.btn-print { background: #d35400; }
+.btn-danger { background: #c0392b; }
+.btn-secondary { background: #64748b; }
+.btn-sm { padding: 3px 6px; font-size: 10px; }
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #c0392b;
+    text-decoration: underline;
+    font-size: 10.5px;
+    cursor: pointer;
+}
+
+/* Hoja Oficial Formato DADIRUGES / ELEMSEGPRIV */
+.sheet {
+    max-width: 1240px;
+    margin: 0 auto 25px auto;
+    background: #fff;
+    padding: 22px 28px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.top-meta {
+    text-align: center;
+    font-size: 10.5px;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.header-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-box {
+    text-align: center;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 4px;
+    min-width: 245px;
+}
+
+/*
+.brand-logo {
+    font-size: 20px;
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+*/
+
+.brand-title {
+    font-size: 10.5px;
+    font-weight: bold;
+    color: var(--navy);
+    margin-top: 2px;
+}
+
+.brand-sub {
+    font-size: 9px;
+    font-style: italic;
+    color: #444;
+}
+
+.title-block {
+    flex-grow: 1;
+    text-align: center;
+    padding-right: 90px;
+}
+
+.doc-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--title-blue);
+    letter-spacing: 0.5px;
+}
+
+.doc-subtitle {
+    font-size: 9.5px;
+    font-weight: bold;
+    color: #222;
+    margin-top: 3px;
+}
+
+/* Campos de Turno (Solo Página 1) */
+.shift-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+    font-weight: bold;
+}
+
+.shift-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.field-inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+      flex-wrap: wrap;
+}
+
+.field-inline input[type="text"] {
+    border: none;
+    border-bottom: 1.5px solid #222;
+    padding: 2px 5px;
+    font-size: 12.5px;
+    outline: none;
+    background: transparent;
+}
+
+.w-lg { width: 290px; }
+.w-md { width: 170px; }
+.w-sm { width: 110px; }
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+/* Tabla de 9 Columnas Exactas */
+table.nvr-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+table.nvr-table th {
+    background-color: #21303f;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    padding: 6px 5px;
+    border: 1px solid #222;
+    font-size: 10.5px;
+    line-height: 1.2;
+}
+
+table.nvr-table th small {
+    font-weight: normal;
+    font-size: 9.5px;
+    display: block;
+    margin-top: 2px;
+}
+
+table.nvr-table td {
+    border: 1px solid #222;
+    padding: 4px 6px;
+    height: 36px;
+    vertical-align: middle;
+}
+
+.col-fecha { width: 7.5%; font-size: 10.5px; }
+.col-ubicacion { width: 9%; }
+.col-equipo { width: 10%; }
+.col-tipo { width: 11.5%; font-size: 10.5px; line-height: 1.35; }
+.col-desc { width: 15.5%; }
+.col-accion { width: 15.5%; }
+.col-reportado { width: 12%; }
+.col-estatus { width: 8.5%; font-size: 10.5px; line-height: 1.35; }
+.col-firma { width: 10.5%; text-align: center; }
+
+.chk-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 4px;
+}
+
+.chk-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.row-editing {
+    background-color: #fef9e7 !important;
+}
+
+.sig-img {
+    max-height: 25px;
+    max-width: 80px;
+    display: block;
+    margin: 0 auto;
+}
+
+.row-actions {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    margin-top: 3px;
+}
+/* Contenedor que habilita la barra horizontal para la tabla NVR */
+.nvr-scroll-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+}
+
+/* Ancho amplio para las 9 columnas del reporte NVR */
+.nvr-table {
+    width: 100%;
+    min-width: 1350px;
+    border-collapse: collapse;
+}
+
+/* Evita que las columnas cortas se aplasten */
+.nvr-table td {
+    white-space: nowrap;
+}
+
+/* Permite que las columnas largas de descripción y protocolo tengan buen ancho y salto de línea controlado */
+.nvr-table td.col-desc,
+.nvr-table td.col-accion {
+    white-space: normal;
+    min-width: 240px;
+}
+
+/* Estilo visible para la barra horizontal */
+.nvr-scroll-wrapper::-webkit-scrollbar {
+    height: 9px;
+}
+.nvr-scroll-wrapper::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 4px;
+}
+.nvr-scroll-wrapper::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 4px;
+}
+
+/* Ajuste limpio al imprimir el formato */
+@media print {
+    .nvr-scroll-wrapper {
+        overflow-x: visible !important;
+    }
+    .nvr-table {
+        min-width: 100% !important;
+    }
+    .nvr-table td {
+        white-space: normal !important;
+    }
+}
+
+.footer-note {
+    margin-top: 10px;
+    font-size: 10px;
+    color: #333;
+}
+
+/* Impresión */
+@media print {
+    body {
+        background: #fff;
+        padding: 0;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .sheet {
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+        page-break-after: always;
+    }
+    .sheet:last-child {
+        page-break-after: auto;
+    }
+    table.nvr-table th {
+        background-color: #21303f !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+  </style>
+    <script>
+  let eventosNVR = JSON.parse(localStorage.getItem('elemsegpriv_nvr')) || [];
+let metaTurno = JSON.parse(localStorage.getItem('elemsegpriv_nvr_meta')) || {
+    condominio: '',
+    fecha: obtenerFechaCorta(),
+    turno12: false,
+    turno24: false,
+    guardia: '',
+    numElemento: '',
+    horario: ''
+};
+
+const ROWS_PER_PAGE = 14;
+
+function obtenerFechaCorta() {
+    const hoy = new Date();
+    const d = String(hoy.getDate()).padStart(2, '0');
+    const m = String(hoy.getMonth() + 1).padStart(2, '0');
+    const y = String(hoy.getFullYear()).slice(-2);
+    return `${d} / ${m} / 20${y}`;
+}
+
+function obtenerFechaHoraActual() {
+    const ahora = new Date();
+    const d = String(ahora.getDate()).padStart(2, '0');
+    const m = String(ahora.getMonth() + 1).padStart(2, '0');
+    const y = String(ahora.getFullYear()).slice(-2);
+    const hr = String(ahora.getHours()).padStart(2, '0');
+    const min = String(ahora.getMinutes()).padStart(2, '0');
+    return `${d}/${m}/${y}<br>${hr}:${min}`;
+}
+
+function guardarTodo() {
+    localStorage.setItem('elemsegpriv_nvr', JSON.stringify(eventosNVR));
+    localStorage.setItem('elemsegpriv_nvr_meta', JSON.stringify(metaTurno));
+}
+
+function renderizarTipoEvento(tipo) {
+    const f = tipo === 'Falla' ? '☑' : '☐';
+    const a = tipo === 'Alarma' ? '☑' : '☐';
+    const m = tipo === 'Mant.' ? '☑' : '☐';
+    const o = tipo === 'Otro' ? '☑' : '☐';
+    return `
+        <div class="chk-grid">
+            <span>${f}Falla</span>
+            <span>${a}Alarma</span>
+            <span>${m}Mant.</span>
+            <span>${o}Otro</span>
+        </div>
+    `;
+}
+
+function renderizarEstatus(estatus) {
+    const res = estatus === 'Resuelto' ? '☑' : '☐';
+    const pen = estatus === 'Pendiente' ? '☑' : '☐';
+    return `
+        <div class="chk-stack">
+            <span>${res}Resuelto</span>
+            <span>${pen}Pendiente</span>
+        </div>
+    `;
+}
+
+// --- RENDERIZADO CON PAGINACIÓN AUTOMÁTICA ---
+function renderizarHojas(filtro = '') {
+    const container = document.getElementById('pagesContainer');
+    container.innerHTML = '';
+    const q = filtro.toLowerCase();
+    const editIdActual = document.getElementById('editId').value;
+
+    const filtrados = eventosNVR.filter(ev =>
+        ev.ubicacion.toLowerCase().includes(q) ||
+        ev.equipo.toLowerCase().includes(q) ||
+        ev.tipoEvento.toLowerCase().includes(q) ||
+        ev.descripcion.toLowerCase().includes(q) ||
+        ev.estatus.toLowerCase().includes(q)
+    );
+
+    const totalHojas = Math.max(1, Math.ceil(filtrados.length / ROWS_PER_PAGE));
+
+    for (let pageIdx = 0; pageIdx < totalHojas; pageIdx++) {
+        const slice = filtrados.slice(pageIdx * ROWS_PER_PAGE, (pageIdx + 1) * ROWS_PER_PAGE);
+        const sheet = document.createElement('div');
+        sheet.className = 'sheet';
+
+        const shiftHtml = pageIdx === 0 ? `
+            <div class="shift-info">
+                <div class="shift-row">
+                    <div class="field-inline">
+                        <span>Residencial / Condominio:</span>
+                        <input type="text" class="w-lg meta-input" data-key="condominio" value="${metaTurno.condominio}">
+                    </div>
+                    <div class="field-inline">
+                        <span>Fecha:</span>
+                        <input type="text" class="w-sm meta-input" data-key="fecha" value="${metaTurno.fecha}">
+                    </div>
+                    <div class="checkbox-group">
+                        <span>Turno:</span>
+                        <label><input type="checkbox" id="chk12" ${metaTurno.turno12 ? 'checked' : ''}> 12x12</label>
+                        <label><input type="checkbox" id="chk24" ${metaTurno.turno24 ? 'checked' : ''}> 24x24</label>
+                    </div>
+                </div>
+                <div class="shift-row">
+                    <div class="field-inline">
+                        <span>Guardia en turno:</span>
+                        <input type="text" class="w-lg meta-input" data-key="guardia" value="${metaTurno.guardia}">
+                    </div>
+                    <div class="field-inline">
+                        <span>No. de elemento:</span>
+                        <input type="text" class="w-sm meta-input" data-key="numElemento" value="${metaTurno.numElemento}">
+                    </div>
+                    <div class="field-inline">
+                        <span>Horario:</span>
+                        <input type="text" class="w-md meta-input" data-key="horario" value="${metaTurno.horario}" placeholder="__:__ a __:__">
+                    </div>
+                </div>
+            </div>
+        ` : '';
+
+        let rowsHtml = '';
+        slice.forEach(item => {
+            const isEditing = String(item.id) === editIdActual ? 'class="row-editing"' : '';
+            let contenidoFirma = '';
+            if (item.observaciones) {
+                contenidoFirma += `<div style="font-size:9.5px;">${item.observaciones}</div>`;
+            }
+            if (item.firma) {
+                contenidoFirma += `<img src="${item.firma}" class="sig-img" alt="Firma">`;
+            }
+
+            rowsHtml += `
+                <tr ${isEditing}>
+                    <td class="col-fecha">${item.fechaHora}</td>
+                    <td class="col-ubicacion">${item.ubicacion}</td>
+                    <td class="col-equipo">${item.equipo}</td>
+                    <td class="col-tipo">${renderizarTipoEvento(item.tipoEvento)}</td>
+                    <td class="col-desc">${item.descripcion}</td>
+                    <td class="col-accion">${item.accion}</td>
+                    <td class="col-reportado">${item.reportado}</td>
+                    <td class="col-estatus">
+                        ${renderizarEstatus(item.estatus)}
+                        ${item.estatus === 'Pendiente' 
+                            ? `<button type="button" class="btn btn-success btn-sm no-print" style="margin-top:3px; width:100%;" onclick="marcarResuelto(${item.id})">Resolver</button>` 
+                            : ''}
+                    </td>
+                    <td class="col-firma">
+                        ${contenidoFirma}
+                        <div class="row-actions no-print">
+                            <button type="button" class="btn btn-warning btn-sm" onclick="editarEvento(${item.id})" title="Editar reporte">✏️</button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        });
+
+        const emptyCount = ROWS_PER_PAGE - slice.length;
+        for (let i = 0; i < emptyCount; i++) {
+            rowsHtml += `<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
+        }
+
+        sheet.innerHTML = `
+            <div class="top-meta">ELEMSEGPRIV | bitácora de monitoreo de NVR y alarmas | Página ${pageIdx + 1}</div>
+            <div class="header-banner">
+                <div class="brand-box">
+                    <div class="brand-logo">
+<img src="https://www.elemsegpriv.com/Imagenes/Logos.webp" style="width: 50px;height: 50px;">
+      <img src="https://www.elemsegpriv.com/Imagenes/letras.webp" style="width: 250px;height: 50px;"> 
+      </div>
+                    <div class="brand-title">DADIRUGES S.A. DE C.V. • ELEMSEGPRIV</div>
+                    <div class="brand-sub">Elemenxium Seguridad Privada • Ciudad de México</div>
+                </div>
+                <div class="title-block">
+                    <div class="doc-title">MONITOREO DE NVR Y ALARMAS</div>
+                    <div class="doc-subtitle">CONTROL DE FALLAS DE CÁMARAS, PÉRDIDA DE SEÑAL, ACTIVACIÓN DE SENSORES Y MANTENIMIENTO</div>
+                </div>
+            </div>
+            ${shiftHtml}
+         <div class="nvr-scroll-wrapper">
+    <table class="nvr-table">
+        <thead>
+            <tr>
+                <th class="col-fecha">FECHA Y<br>HORA</th>
+                <th class="col-ubicacion">UBICACIÓN<small>(nombre del guardia)</small></th>
+                <th class="col-equipo">SISTEMA / EQUIPO<small>(Cámara, NVR, Sensor, Panel)</small></th>
+                <th class="col-tipo">TIPO DE<br>EVENTO</th>
+                <th class="col-desc">DESCRIPCIÓN DEL FALLO / ACTIVACIÓN<small>(Sin video, interferencia, intrusión, preventivo)</small></th>
+                <th class="col-accion">ACCIÓN / PROTOCOLO APLICADO<small>(Qué hiciste para resolverlo o contenerlo.)</small></th>
+                <th class="col-reportado">REPORTADO A / MEDIO<small>(supervisor, soporte, administrador / WhatsApp o llamada)</small></th>
+                <th class="col-estatus">ESTADO /<br>ESTATUS</th>
+                <th class="col-firma">OBSERVACIONES / FIRMA<small>(Responsable del reporte del guardia)</small></th>
+            </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+    </table>
+</div>
+
+            <div class="footer-note">
+                <strong>Nota:</strong> Registrar todas las cámaras para entrar a residencial. En caso de duda, contactar a la administración antes de autorizar el ingreso.
+            </div>
+        `;
+
+        container.appendChild(sheet);
+    }
+
+    vincularEventosTurno();
+    actualizarContador();
+}
+
+function vincularEventosTurno() {
+    document.querySelectorAll('.meta-input').forEach(input => {
+        input.addEventListener('input', (e) => {
+            metaTurno[e.target.dataset.key] = e.target.value;
+            guardarTodo();
+        });
+    });
+
+    const chk12 = document.getElementById('chk12');
+    const chk24 = document.getElementById('chk24');
+    if (chk12 && chk24) {
+        chk12.addEventListener('change', (e) => {
+            metaTurno.turno12 = e.target.checked;
+            if (e.target.checked) { metaTurno.turno24 = false; chk24.checked = false; }
+            guardarTodo();
+        });
+        chk24.addEventListener('change', (e) => {
+            metaTurno.turno24 = e.target.checked;
+            if (e.target.checked) { metaTurno.turno12 = false; chk12.checked = false; }
+            guardarTodo();
+        });
+    }
+}
+
+function actualizarContador() {
+    const pendientes = eventosNVR.filter(e => e.estatus === 'Pendiente').length;
+    const resueltos = eventosNVR.length - pendientes;
+    const badge = document.getElementById('statusCounter');
+    badge.textContent = `⚠️ Pendientes: ${pendientes} | ✔ Resueltos: ${resueltos}`;
+    badge.style.color = pendientes > 0 ? '#c0392b' : '#1e8449';
+}
+
+// --- PAD DE FIRMA CALIBRADO ---
+const canvas = document.getElementById('sigCanvas');
+const ctx = canvas.getContext('2d');
+let dibujando = false;
+let tieneFirma = false;
+let firmaExistenteTemp = null;
+
+function ajustarCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+    }
+    ctx.strokeStyle = '#111';
+    ctx.lineWidth = 1.8;
+    ctx.lineCap = 'round';
+}
+
+window.addEventListener('load', ajustarCanvas);
+window.addEventListener('resize', ajustarCanvas);
+
+function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: clientX - rect.left, y: clientY - rect.top };
+}
+
+function startDraw(e) {
+    dibujando = true;
+    tieneFirma = true;
+    firmaExistenteTemp = null;
+    const pos = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+}
+
+function moveDraw(e) {
+    if (!dibujando) return;
+    e.preventDefault();
+    const pos = getPos(e);
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+}
+
+function endDraw() {
+    dibujando = false;
+}
+
+canvas.addEventListener('mousedown', startDraw);
+canvas.addEventListener('mousemove', moveDraw);
+canvas.addEventListener('mouseup', endDraw);
+canvas.addEventListener('mouseleave', endDraw);
+canvas.addEventListener('touchstart', startDraw, { passive: false });
+canvas.addEventListener('touchmove', moveDraw, { passive: false });
+canvas.addEventListener('touchend', endDraw);
+
+function limpiarFirma() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    tieneFirma = false;
+    firmaExistenteTemp = null;
+}
+
+function cargarFirmaEnCanvas(dataUrl) {
+    limpiarFirma();
+    if (!dataUrl) return;
+    const img = new Image();
+    img.onload = function() {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        firmaExistenteTemp = dataUrl;
+    };
+    img.src = dataUrl;
+}
+
+// --- ALTA, EDICIÓN Y CAMBIO DE ESTATUS ---
+const nvrForm = document.getElementById('nvrForm');
+
+nvrForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const editId = document.getElementById('editId').value;
+    const firmaFinal = tieneFirma ? canvas.toDataURL('image/png') : firmaExistenteTemp;
+
+    if (editId) {
+        const idx = eventosNVR.findIndex(ev => String(ev.id) === editId);
+        if (idx !== -1) {
+            eventosNVR[idx].ubicacion = document.getElementById('ubicacion').value.trim();
+            eventosNVR[idx].equipo = document.getElementById('equipo').value.trim();
+            eventosNVR[idx].tipoEvento = document.getElementById('tipoEvento').value;
+            eventosNVR[idx].estatus = document.getElementById('estatus').value;
+            eventosNVR[idx].descripcion = document.getElementById('descripcion').value.trim();
+            eventosNVR[idx].accion = document.getElementById('accion').value.trim();
+            eventosNVR[idx].reportado = document.getElementById('reportado').value.trim();
+            eventosNVR[idx].observaciones = document.getElementById('observaciones').value.trim();
+            eventosNVR[idx].firma = firmaFinal;
+        }
+        cancelarEdicion();
+    } else {
+        eventosNVR.unshift({
+            id: Date.now(),
+            fechaHora: obtenerFechaHoraActual(),
+            ubicacion: document.getElementById('ubicacion').value.trim(),
+            equipo: document.getElementById('equipo').value.trim(),
+            tipoEvento: document.getElementById('tipoEvento').value,
+            estatus: document.getElementById('estatus').value,
+            descripcion: document.getElementById('descripcion').value.trim(),
+            accion: document.getElementById('accion').value.trim(),
+            reportado: document.getElementById('reportado').value.trim(),
+            observaciones: document.getElementById('observaciones').value.trim(),
+            firma: firmaFinal
+        });
+        nvrForm.reset();
+        limpiarFirma();
+    }
+
+    guardarTodo();
+    renderizarHojas(document.getElementById('searchInput').value);
+});
+
+function marcarResuelto(id) {
+    const idx = eventosNVR.findIndex(ev => ev.id === id);
+    if (idx !== -1) {
+        eventosNVR[idx].estatus = 'Resuelto';
+        guardarTodo();
+        renderizarHojas(document.getElementById('searchInput').value);
+    }
+}
+
+function editarEvento(id) {
+    const item = eventosNVR.find(ev => ev.id === id);
+    if (!item) return;
+
+    document.getElementById('editId').value = item.id;
+    document.getElementById('ubicacion').value = item.ubicacion;
+    document.getElementById('equipo').value = item.equipo;
+    document.getElementById('tipoEvento').value = item.tipoEvento;
+    document.getElementById('estatus').value = item.estatus;
+    document.getElementById('descripcion').value = item.descripcion;
+    document.getElementById('accion').value = item.accion;
+    document.getElementById('reportado').value = item.reportado;
+    document.getElementById('observaciones').value = item.observaciones || '';
+    cargarFirmaEnCanvas(item.firma);
+
+    document.getElementById('formTitle').textContent = '✏️ Editando Reporte de NVR / Alarma';
+    document.getElementById('btnSubmit').textContent = '💾 Guardar Cambios';
+    document.getElementById('btnSubmit').className = 'btn btn-warning';
+    document.getElementById('btnCancelEdit').style.display = 'inline-block';
+
+    renderizarHojas(document.getElementById('searchInput').value);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function cancelarEdicion() {
+    document.getElementById('editId').value = '';
+    nvrForm.reset();
+    limpiarFirma();
+    document.getElementById('formTitle').textContent = '+ Nuevo Reporte de Monitoreo / Alarma';
+    document.getElementById('btnSubmit').textContent = '✔ Registrar Reporte';
+    document.getElementById('btnSubmit').className = 'btn btn-primary';
+    document.getElementById('btnCancelEdit').style.display = 'none';
+    renderizarHojas(document.getElementById('searchInput').value);
+}
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+    renderizarHojas(e.target.value);
+});
+
+function nuevoTurno() {
+    const pendientes = eventosNVR.filter(ev => ev.estatus === 'Pendiente');
+    if (pendientes.length > 0) {
+        const lista = pendientes.map(ev => `• ${ev.equipo} - ${ev.descripcion} (${ev.tipoEvento})`).join('\n');
+        alert(`⛔ NO SE PUEDE CERRAR EL TURNO\n\nAún hay ${pendientes.length} evento(s) con estatus "Pendiente":\n\n${lista}\n\nMárcalos como "Resuelto" o entrégalos en relevo antes de limpiar la bitácora.`);
+        return;
+    }
+
+    const NIP_SUPERVISOR = "2026"; // <-- Código de 4 dígitos
+    const clave = prompt("🔒 CIERRE DE TURNO NVR\nIngresa el NIP de supervisor para respaldar y limpiar la bitácora:");
+
+    if (clave === null) return; // Si presiona Cancelar
+
+    if (clave !== NIP_SUPERVISOR) {
+        alert("❌ NIP incorrecto. No se realizaron cambios en la bitácora.");
+        return;
+    }
+
+    // Descarga respaldo en Excel automáticamente antes de limpiar
+    if (eventosNVR.length > 0) {
+        exportarCSV();
+    }
+
+    eventosNVR = [];
+    guardarTodo();
+    cancelarEdicion();
+    renderizarHojas();
+    alert("✅ Respaldo descargado y bitácora NVR lista para el nuevo turno.");
+}
+
+
+function exportarCSV() {
+    if (eventosNVR.length === 0) {
+        alert('No hay reportes para exportar.');
+        return;
+    }
+    const headers = ['Fecha y Hora', 'Ubicacion / Guardia', 'Sistema / Equipo', 'Tipo de Evento', 'Descripcion del Fallo / Activacion', 'Accion / Protocolo Aplicado', 'Reportado A / Medio', 'Estado / Estatus', 'Observaciones'];
+    const rows = eventosNVR.map(ev => [
+        `"${ev.fechaHora.replace('<br>', ' ')}"`,
+        `"${ev.ubicacion}"`,
+        `"${ev.equipo}"`,
+        `"${ev.tipoEvento}"`,
+        `"${ev.descripcion}"`,
+        `"${ev.accion}"`,
+        `"${ev.reportado}"`,
+        `"${ev.estatus}"`,
+        `"${ev.observaciones || ''}"`
+    ]);
+    const csv = "\uFEFF" + headers.join(",") + "\n" + rows.map(e => e.join(",")).join("\n");
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `Monitoreo_NVR_Alarmas_ELEMSEGPRIV_${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+}
+
+renderizarHojas();
+
+  </script>
+</body>
+</html>
