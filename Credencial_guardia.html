@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Credencial oficial | Elemenxium Seguridad Privada</title>
+<meta name="description" content="Elemsegpriv crea credencial del elemenxium laboral del trabajo para seguridad privada."/>  
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Credencial_guardia">
+    <meta property="og:title" content="Credencial oficial | Elemenxium Seguridad Privada">
+    <meta property="og:description" content="Elemsegpriv crea credencial del elemenxium laboral del trabajo para seguridad privada.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Credencial_guardia">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Credencial oficial | Elemenxium Seguridad Privada">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Credencial_guardia">
+    <meta name="twitter:title" content="Credencial oficial | Elemenxium Seguridad Privada">
+    <meta name="twitter:description" content="Elemsegpriv crea credencial del elemenxium laboral del trabajo para seguridad privada.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>Credencial Oficial — Seguridad Privada</h1>
+    <div class="topbar-actions">
+      <button class="btn btn-outline" id="btnReset">Limpiar</button>
+      <button class="btn btn-gold" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- PANEL DE CAPTURA -->
+    <aside class="editor-panel">
+      <div class="editor-section">
+        <h2>1. Imágenes (Logo, Foto y QR)</h2>
+        <div class="form-group">
+          <label>Escudo / Logotipo de la Empresa (Opcional)</label>
+          <input type="file" id="inLogo" accept="image/*" />
+        </div>
+        <div class="form-group">
+          <label>Fotografía del Elemento (Frente)</label>
+          <input type="file" id="inFoto" accept="image/*" />
+        </div>
+        <div class="form-group">
+          <label>Imagen de Código QR (Reverso)</label>
+          <input type="file" id="inQr" accept="image/*" />
+        </div>
+      </div>
+
+      <div class="editor-section">
+        <h2>2. Datos de Empresa y Frente</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Siglas / Marca</label>
+            <input type="text" id="inSiglas" placeholder="ELEMSEGPRIV" />
+          </div>
+          <div class="form-group">
+            <label>Razón Social</label>
+            <input type="text" id="inRazon" placeholder="DADIRUGES S.A DE C.V" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Subtítulo Corporativo (Frente)</label>
+          <input type="text" id="inSubtitulo" placeholder="ELEMENXIUM SEGURIDAD PRIVADA" />
+        </div>
+        <div class="form-group">
+          <label>Nombre Completo del Elemento</label>
+          <input type="text" id="inNombre" placeholder="CARLOS MENDOZA RUIZ" />
+        </div>
+                <div class="form-row">
+          <div class="form-group">
+            <label>Cargo / Puesto (Elige o escribe)</label>
+            <input type="text" id="inCargo" list="listaCargos" placeholder="GUARDIA DE SEGURIDAD" />
+            <datalist id="listaCargos">
+              <option value="GUARDIA DE SEGURIDAD"></option>
+              <option value="GUARDIA INTRAMUROS"></option>
+              <option value="GUARDIA ARMADO"></option>
+              <option value="SUPERVISOR OPERATIVO"></option>
+              <option value="MONITORISTA CCTV"></option>
+              <option value="JEFE DE SERVICIO"></option>
+              <option value="CUSTODIO DE MERCANCÍAS"></option>
+              <option value="RECEPCIONISTA DE SEGURIDAD"></option>
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label>No. Empleado</label>
+            <input type="text" id="inNumEmp" placeholder="0104" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Expedición (MM/AAAA)</label>
+            <input type="text" id="inExp" placeholder="01/2026" />
+          </div>
+          <div class="form-group">
+            <label>Vigencia (MM/AAAA)</label>
+            <input type="text" id="inVig" placeholder="12/2026" />
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-section">
+        <h2>3. Datos Médicos, Base y Autorización (Reverso)</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tipo de Sangre</label>
+            <select id="inSangre">
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Alergias</label>
+            <input type="text" id="inAlergias" placeholder="NINGUNA" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Teléfono Contacto de Emergencia</label>
+          <input type="tel" id="inEmergencia" placeholder="55-1234-5678" />
+        </div>
+        <div class="form-group">
+          <label>Domicilio</label>
+          <input type="text" id="inDomicilio" placeholder="México, Ciudad de México" />
+        </div>
+        <div class="form-group">
+          <label>Monitoreo 24/7</label>
+          <input type="tel" id="inMonitoreo" placeholder="55-38-11-40-25" />
+        </div>
+        <div class="form-group">
+          <label>Línea de Firma / Autorización</label>
+          <input type="text" id="inAutoriza" placeholder="AUTORIZACIÓN / DIRECTOR DE OPERACIONES" />
+        </div>
+      </div>
+    </aside>
+
+    <!-- VISTA PREVIA DE CREDENCIALES -->
+    <section class="preview-area">
+      <p class="preview-note">
+        Sube tu logotipo, foto del elemento y código QR desde el panel izquierdo. Al imprimir en PDF, recorta y enmica.
+      </p>
+
+      <div class="cards-wrapper">
+        <!-- FRENTE -->
+        <div class="badge-card">
+          <div class="badge-top">
+            <div class="lanyard-slot"></div>
+            <div class="brand-row">
+              <div class="brand-emblem" id="emblemFront"></div>
+              <div class="brand-titles">
+                <h3 id="outSiglas1">ELEMSEGPRIV</h3>
+                <span id="outRazon1">DADIRUGES S.A DE C.V</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="front-content">
+            <div class="company-sub" id="outSubtitulo">ELEMENXIUM SEGURIDAD PRIVADA</div>
+            <div class="photo-frame" id="outFoto">FOTO</div>
+            <div class="guard-fullname" id="outNombre">CARLOS MENDOZA RUIZ</div>
+            <div class="role-pill" id="outCargo">GUARDIA DE SEGURIDAD</div>
+            <div class="emp-number">NO. EMPLEADO: <span id="outNumEmp">0104</span></div>
+          </div>
+
+          <div class="badge-bottom">
+            EXPEDICIÓN: <span id="outExp">01/2026</span> &nbsp;|&nbsp; VIGENCIA: <span id="outVig">12/2026</span>
+          </div>
+        </div>
+
+        <!-- REVERSO -->
+        <div class="badge-card">
+          <div class="badge-top">
+            <div class="lanyard-slot"></div>
+            <div class="brand-row">
+              <div class="brand-emblem" id="emblemBack"></div>
+              <div class="brand-titles">
+                <h3 id="outSiglas2">ELEMSEGPRIV</h3>
+                <span id="outRazon2">DADIRUGES S.A DE C.V</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="back-content">
+            <div class="sign-box">
+              <span>FIRMA DEL ELEMENTO</span>
+            </div>
+
+            <div class="med-row">
+              <div class="qr-box" id="outQrBox"></div>
+              <div class="med-details">
+                <div class="med-title">DATOS MÉDICOS DE EMERGENCIA:</div>
+                <p><strong>TIPO DE SANGRE:</strong> <span id="outSangre">O+</span></p>
+                <p><strong>ALERGIAS:</strong> <span id="outAlergias">NINGUNA</span></p>
+                <p><strong>CONTACTO EMERGENCIA:</strong><br /><span id="outEmergencia">55-1234-5678</span></p>
+              </div>
+            </div>
+
+            <div class="gold-banner">
+              <div><strong>DOMICILIO:</strong> <span id="outDomicilio">México, Ciudad de México</span></div>
+              <div><strong>MONITOREO 24/7:</strong> <span id="outMonitoreo">55-38-11-40-25</span></div>
+            </div>
+
+            <div class="legal-disclaimer">
+              ESTA CREDENCIAL ES PERSONAL E INTRANSFERIBLE. NO ACREDITA AL PORTADOR COMO MIEMBRO DE NINGUNA CORPORACIÓN POLICIAL O FUERZA ARMADA.
+            </div>
+
+            <div class="auth-sign">
+              <div class="auth-line" id="outAutoriza">AUTORIZACIÓN / DIRECTOR DE OPERACIONES</div>
+            </div>
+          </div>
+
+          <div class="badge-bottom-back"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-light: #16325b;
+      --gold: #c99e3a;
+      --gold-light: #e6c675;
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    body { background: var(--bg); color: var(--text); line-height: 1.4; zoom:75%;}
+
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 3px solid var(--gold);
+    }
+    .topbar h1 { font-size: 1.15rem; font-weight: 600; }
+    .topbar-actions { display: flex; gap: 0.6rem; }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-gold { background: var(--gold); color: #0b1f3a; }
+    .btn-outline { background: transparent; border: 1px solid #94a3b8; color: #fff; }
+
+    .workspace {
+      max-width: 1340px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    /* PANEL EDITOR */
+    .editor-panel {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      max-height: calc(100vh - 105px);
+      overflow-y: auto;
+    }
+    .editor-section { margin-bottom: 1.1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.9rem; }
+    .editor-section:last-child { border-bottom: none; margin-bottom: 0; }
+    .editor-section h2 { font-size: 0.85rem; color: var(--navy); margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.4px; }
+
+    .form-group { margin-bottom: 0.55rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    label { display: block; font-size: 0.74rem; font-weight: 600; color: var(--muted); margin-bottom: 0.2rem; }
+    input[type="text"], input[type="tel"], input[type="file"], select {
+      width: 100%;
+      padding: 0.42rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    /* ÁREA VISTA PREVIA */
+    .preview-area {
+      background: #dce3ec;
+      border-radius: 10px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .preview-note { font-size: 0.82rem; color: #334155; text-align: center; }
+
+    .cards-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.25rem;
+    }
+
+    /* DISEÑO DE GAFETE VERTICAL ALARGADO (PARA QUE QUEPA TODO SIN ENCIME) */
+    .badge-card {
+      width: 285px;
+      height: 500px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(11, 31, 58, 0.22);
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Cabecera Azul Marino + Filete Dorado + Ranura */
+    .badge-top {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 0.52rem 0.8rem 0.65rem;
+      border-bottom: 3.5px solid var(--gold);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .lanyard-slot {
+      width: 46px;
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      margin: 0 auto 0.48rem;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.35);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-emblem {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-titles {
+      flex: 1;
+      min-width: 0;
+    }
+    .brand-titles h3 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      line-height: 1.08;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    .brand-titles span {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      letter-spacing: 0.3px;
+      margin-top: 0.14rem;
+      text-transform: uppercase;
+    }
+
+    /* CUERPO FRENTE */
+    .front-content {
+      flex: 1;
+      padding: 0.75rem 0.9rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: space-between;
+    }
+
+    .company-sub {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .photo-frame {
+      width: 126px;
+      height: 142px;
+      background: #e2e8f0;
+      border: 2px solid #cbd5e1;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .guard-fullname {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .role-pill {
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+      color: #0b1f3a;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.28rem 1rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+
+    .emp-number {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.3px;
+    }
+
+    /* Pie Azul Marino + Filete Dorado (Frente) */
+    .badge-bottom {
+      background: var(--navy);
+      color: #ffffff;
+      border-top: 3px solid var(--gold);
+      padding: 0.48rem 0.5rem;
+      text-align: center;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      flex-shrink: 0;
+    }
+
+    /* CUERPO REVERSO */
+  .back-content {
+      flex: 1;
+/*      padding: 0.45rem 0.75rem 0.4rem;*/
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+
+    .sign-box {
+      border: 1.5px solid #475569;
+      border-radius: 6px;
+      height: 46px;
+      padding: 0.18rem 0.4rem;
+      text-align: center;
+    }
+    .sign-box span {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #1e293b;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .med-row {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .qr-box {
+      width: 84px;
+      height: 84px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 3px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .med-details {
+      font-size: 0.64rem;
+      line-height: 1.3;
+      color: #0f172a;
+    }
+    .med-details .med-title {
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      margin-bottom: 0.14rem;
+    }
+    .med-details p strong {
+      font-weight: 800;
+    }
+
+    .gold-banner {
+      background: linear-gradient(180deg, #f9f1dc 0%, #edd7a1 100%);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+/*      padding: 0.36rem 0.5rem;*/
+      text-align: center;
+      font-size: 0.63rem;
+      color: #0f172a;
+      line-height: 1;
+    }
+    .gold-banner strong { font-weight: 800; }
+
+     .legal-disclaimer {
+      border: 1px solid #334155;
+      border-radius: 4px;
+/*      padding: 0.2rem 0.3rem;*/
+      text-align: center;
+      font-size: 5.5px;
+      font-weight: 700;
+      line-height: 0.85;
+      color: #0f172a;
+      text-transform: uppercase;
+    }
+
+
+    .auth-sign {
+      text-align: center;
+      margin-top: 0.75rem;
+    }
+    .auth-line {
+  border-top: 1.2px solid #0f172a;
+      width: 88%;
+      margin: 0 auto;
+      padding-top: 0.18rem;
+      font-size: 0.54rem;
+      font-weight: 800;
+      color: #0f172a;
+      text-transform: uppercase;
+    }
+
+    .badge-bottom-back {
+      height: 20px;
+      background: var(--navy);
+      border-top: 3px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+      .editor-panel { max-height: none; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .topbar, .editor-panel, .preview-note { display: none !important; }
+      .workspace { display: block; margin: 0; padding: 0; max-width: 100%; }
+      .preview-area { background: #fff; padding: 1cm; }
+      .cards-wrapper { gap: 1.5cm; }
+      .badge-card { box-shadow: none; border: 1px dashed #64748b; }
+    }
+  </style>
+  <script>
+    const defaultShieldSVG = `
+      <svg viewBox="0 0 100 100" width="46" height="46" xmlns="http://w3.org">
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f3d88b" />
+            <stop offset="50%" stop-color="#c99e3a" />
+            <stop offset="100%" stop-color="#8f6b1e" />
+          </linearGradient>
+        </defs>
+        <path d="M5 35 Q25 25 38 45 L35 58 Q18 52 5 35 Z" fill="url(#goldGrad)" />
+        <path d="M95 35 Q75 25 62 45 L65 58 Q82 52 95 35 Z" fill="url(#goldGrad)" />
+        <path d="M50 14 L76 26 L76 54 C76 72 50 88 50 88 C50 88 24 72 24 54 L24 26 Z" fill="#0b1f3a" stroke="url(#goldGrad)" stroke-width="5" />
+        <polygon points="50,30 55,43 69,43 58,51 62,64 50,56 38,64 42,51 31,43 45,43" fill="url(#goldGrad)" />
+      </svg>
+    `;
+
+    const defaultQrSVG = `
+      <svg viewBox="0 0 60 60" width="76" height="76" xmlns="http://w3.org">
+        <rect width="60" height="60" fill="#fff"/>
+        <path d="M4 4h18v18H4zm4 4v10h10V8zm2 2h6v6h-6zM38 4h18v18H38zm4 4v10h10V8zm2 2h6v6h-6zM4 38h18v18H4zm4 4v10h10V42zm2 2h6v6h-6zM26 6h4v8h-4zm0 14h8v4h-8zM6 26h12v4H6zm18 0h10v10H24zm16 0h14v4H40zM26 40h6v14h-6zm12 2h8v6h-8zm10 8h6v6h-6z" fill="#0f172a"/>
+      </svg>
+    `;
+
+    let customLogoData = null;
+    let customQrData = null;
+
+    function renderMedia() {
+      const f = document.getElementById("emblemFront");
+      const b = document.getElementById("emblemBack");
+      if (customLogoData) {
+        f.innerHTML = `<img src="${customLogoData}" alt="Logo" />`;
+        b.innerHTML = `<img src="${customLogoData}" alt="Logo" />`;
+      } else {
+        f.innerHTML = defaultShieldSVG;
+        b.innerHTML = defaultShieldSVG;
+      }
+
+      const qrBox = document.getElementById("outQrBox");
+      if (customQrData) {
+        qrBox.innerHTML = `<img src="${customQrData}" alt="Código QR" />`;
+      } else {
+        qrBox.innerHTML = defaultQrSVG;
+      }
+    }
+
+    function updateBadge() {
+      const siglas = document.getElementById("inSiglas").value.trim() || "ELEMSEGPRIV";
+      const razon = document.getElementById("inRazon").value.trim() || "DADIRUGES S.A DE C.V";
+      const sub = document.getElementById("inSubtitulo").value.trim() || "ELEMENXIUM SEGURIDAD PRIVADA";
+      const nombre = document.getElementById("inNombre").value.trim() || "CARLOS MENDOZA RUIZ";
+const cargo = document.getElementById("inCargo").value.trim() || "GUARDIA DE SEGURIDAD";
+      const numEmp = document.getElementById("inNumEmp").value.trim() || "0104";
+      const exp = document.getElementById("inExp").value.trim() || "01/2026";
+      const vig = document.getElementById("inVig").value.trim() || "12/2026";
+
+      const sangre = document.getElementById("inSangre").value;
+      const alergias = document.getElementById("inAlergias").value.trim() || "NINGUNA";
+      const emergencia = document.getElementById("inEmergencia").value.trim() || "55-1234-5678";
+      const domicilio = document.getElementById("inDomicilio").value.trim() || "México, Ciudad de México";
+      const monitoreo = document.getElementById("inMonitoreo").value.trim() || "55-38-11-40-25";
+      const autoriza = document.getElementById("inAutoriza").value.trim() || "AUTORIZACIÓN / DIRECTOR DE OPERACIONES";
+
+      document.getElementById("outSiglas1").textContent = siglas;
+      document.getElementById("outSiglas2").textContent = siglas;
+      document.getElementById("outRazon1").textContent = razon;
+      document.getElementById("outRazon2").textContent = razon;
+      document.getElementById("outSubtitulo").textContent = sub;
+      document.getElementById("outNombre").textContent = nombre;
+      document.getElementById("outCargo").textContent = cargo;
+      document.getElementById("outNumEmp").textContent = numEmp;
+      document.getElementById("outExp").textContent = exp;
+      document.getElementById("outVig").textContent = vig;
+
+      document.getElementById("outSangre").textContent = sangre;
+      document.getElementById("outAlergias").textContent = alergias;
+      document.getElementById("outEmergencia").textContent = emergencia;
+      document.getElementById("outDomicilio").textContent = domicilio;
+      document.getElementById("outMonitoreo").textContent = monitoreo;
+      document.getElementById("outAutoriza").textContent = autoriza;
+    }
+
+    document.querySelectorAll(".editor-panel input[type='text'], .editor-panel input[type='tel'], .editor-panel select").forEach(el => {
+      el.addEventListener("input", updateBadge);
+      el.addEventListener("change", updateBadge);
+    });
+
+    document.getElementById("inFoto").addEventListener("change", function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        document.getElementById("outFoto").innerHTML = `<img src="${ev.target.result}" alt="Foto Elemento" />`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("inLogo").addEventListener("change", function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        customLogoData = ev.target.result;
+        renderMedia();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("inQr").addEventListener("change", function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        customQrData = ev.target.result;
+        renderMedia();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      document.querySelectorAll(".editor-panel input[type='text'], .editor-panel input[type='tel']").forEach(i => i.value = "");
+      document.getElementById("inFoto").value = "";
+      document.getElementById("inLogo").value = "";
+      document.getElementById("inQr").value = "";
+      customLogoData = null;
+      customQrData = null;
+      document.getElementById("outFoto").textContent = "FOTO";
+      renderMedia();
+      updateBadge();
+    });
+
+    renderMedia();
+    updateBadge();
+  </script>
+</body>
+</html>

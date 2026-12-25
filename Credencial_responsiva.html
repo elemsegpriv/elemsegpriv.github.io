@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Credencial CIP y responsiva de uniforme - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv da credencial de identificación (CIP) y responsiva de equipo en RH."/>  
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Credencial_responsiva">
+    <meta property="og:title" content="Credencial CIP y responsiva de uniforme - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv da credencial de identificación (CIP) y responsiva de equipo en RH.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Credencial_responsiva">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Credencial CIP y responsiva de uniforme - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Credencial_responsiva">
+    <meta name="twitter:title" content="Credencial CIP y responsiva de uniforme - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv da credencial de identificación (CIP) y responsiva de equipo en RH.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-title">Credencial CIP y Carta Responsiva de Uniforme - ELEMSEGPRIV</div>
+    <div class="topbar-actions">
+      <button class="btn btn-panel" onclick="window.history.back()">← Panel</button>
+      <button class="btn btn-save" onclick="guardarRegistro()">💾 Guardar Registro</button>
+      <button class="btn btn-print" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+      <button class="btn btn-new" onclick="nuevoFormato()">➕ Nuevo Formato</button>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <!-- Panel de Captura -->
+    <div class="form-panel">
+      <h2>Datos de Credencial y Resguardo</h2>
+
+      <div class="section-label">1. Datos del Elemento y Credencial CIP</div>
+      <div class="form-group">
+        <label>Fotografía del Elemento (Opcional para imprimir)</label>
+        <input type="file" id="inFoto" accept="image/*" onchange="cargarFoto(event)">
+      </div>
+      <div class="form-group">
+        <label>Nombre Completo *</label>
+        <input type="text" id="inNombre" placeholder="Apellido Paterno Materno Nombre(s)" oninput="actualizarVista()">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>CURP *</label>
+          <input type="text" id="inCurp" maxlength="18" placeholder="CURP Oficial" oninput="actualizarVista()">
+        </div>
+        <div class="form-group">
+          <label>CUIP Asignada</label>
+          <input type="text" id="inCuip" placeholder="Clave CUIP" oninput="actualizarVista()">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>No. Empleado / CIP</label>
+          <input type="text" id="inEmp" placeholder="Ej. EMP-015" oninput="actualizarVista()">
+        </div>
+        <div class="form-group">
+          <label>Tipo de Sangre</label>
+          <select id="inSangre" onchange="actualizarVista()">
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+      <div class="form-group">
+  <label for="inPuesto">Puesto / Modalidad</label>
+  <select id="inPuesto" onchange="verificarOtroPuesto()">
+    <optgroup label="Operativo en Sitio">
+      <option value="GUARDIA INTRAMUROS">Guardia Intramuros</option>
+      <option value="GUARDIA ARMADO">Guardia Intramuros Armado</option>
+      <option value="CONTROL DE ACCESOS">Control de Accesos / Recepción</option>
+      <option value="RONDINERO">Guardia Rondinero / Patrullaje</option>
+    </optgroup>
+    <optgroup label="Traslado y Protección">
+      <option value="CUSTODIO DE TRASLADO">Custodio de Traslado</option>
+      <option value="CUSTODIO DE VALORES">Custodio de Valores</option>
+      <option value="ESCOLTA EJECUTIVO">Escolta / Protección Ejecutiva</option>
+    </optgroup>
+    <optgroup label="Tecnología y Monitoreo">
+      <option value="MONITORISTA CCTV">Monitorista CCTV</option>
+      <option value="MONITORISTA GPS">Monitorista GPS / Rastreo</option>
+    </optgroup>
+    <optgroup label="Mando y Especializados">
+      <option value="JEFE DE TURNO">Jefe de Turno</option>
+      <option value="SUPERVISOR OPERATIVO">Supervisor Operativo</option>
+      <option value="BINOMIO CANINO">Manejador K9 (Binomio Canino)</option>
+    </optgroup>
+    <option value="OTRO">Otro (especificar)...</option>
+  </select>
+
+  <!-- Campo de texto dinámico -->
+  <div id="divOtroPuesto" style="display: none; margin-top: 8px;">
+    <input 
+      type="text" 
+      id="inOtroPuesto" 
+      placeholder="Escribe el puesto personalizado..." 
+      oninput="actualizarVista()"
+    >
+  </div>
+</div>
+
+
+        <div class="form-group">
+          <label>Permiso DGSP / SSC</label>
+          <input type="text" id="inPermiso" value="DGSP/000-26/000" oninput="actualizarVista()">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Fecha de Expedición *</label>
+          <input type="date" id="inFecha" onchange="actualizarVista()">
+        </div>
+        <div class="form-group">
+          <label>Vigencia Credencial</label>
+          <input type="text" id="inVigencia" value="DIC 2027" oninput="actualizarVista()">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Contacto de Emergencia (Nombre y Teléfono)</label>
+        <input type="text" id="inEmergencia" placeholder="Ej. María López - 55 1234 5678" oninput="actualizarVista()">
+      </div>
+
+      <div class="section-label">2. Uniforme y Equipo Entregado en Resguardo</div>
+      <div class="equip-list" id="equipContainer">
+  <!-- UNIFORME BASE -->
+  <div class="equip-item">
+    <input type="checkbox" checked data-name="Camisola Operativa Institucional" data-cost="450" onchange="actualizarVista()">
+    <span>Camisola Operativa ($450)</span>
+    <input type="number" value="2" min="1" max="10" oninput="actualizarVista()">
+  </div>
+  <div class="equip-item">
+    <input type="checkbox" data-name="Playera Tipo Polo Institucional" data-cost="320" onchange="actualizarVista()">
+    <span>Playera Tipo Polo ($320)</span>
+    <input type="number" value="2" min="1" max="10" oninput="actualizarVista()">
+  </div>
+  <div class="equip-item">
+    <input type="checkbox" checked data-name="Pantalón Táctico Operativo" data-cost="500" onchange="actualizarVista()">
+    <span>Pantalón Operativo ($500)</span>
+    <input type="number" value="2" min="1" max="10" oninput="actualizarVista()">
+  </div>
+  <div class="equip-item">
+    <input type="checkbox" checked data-name="Par de Botas Tácticas" data-cost="750" onchange="actualizarVista()">
+    <span>Botas Tácticas ($750)</span>
+    <input type="number" value="1" min="1" max="5" oninput="actualizarVista()">
+  </div>
+  <div class="equip-item">
+    <input type="checkbox" checked data-name="Gorra / Kepí Institucional" data-cost="180" onchange="actualizarVista()">
+    <span>Gorra Institucional ($180)</span>
+    <input type="number" value="1" min="1" max="5" oninput="actualizarVista()">
+  </div>
+  <div class="equip-item">
+    <input type="checkbox" data-name="Cinturón Táctico de Lona" data-cost="160" onchange="actualizarVista()">
+    <span>Cinturón Táctico ($160)</span>
+    <input type="number" value="1" min="1" max="5" oninput="actualizarVista()">
+  </div>
+
+  <!-- CLIMA Y PROTECCIÓN -->
+  <div class="equip-item">
+    <input type="checkbox" data-name="Chamarra / Impermeable" data-cost="650" onchange="actualizarVista()">
+    <span>Chamarra / Impermeable ($650)</span>
+    <input type="number" value="1" min="1" max="5" oninput="actualizarVista()">
+  </div>
+  <div class="equip-item">
+    <input type="checkbox" data-name="Chaleco Reflejante de Alta Visibilidad" data-cost="150" onchange="actualizarVista()">
+    <span>Chaleco Reflejante ($150)</span>
+    <input type="number" value="1" min="1" max="5" oninput="actualizarVista()">
+  </div>
+  <div class="equip-item">
+    <input type="checkbox" data-name="Chaleco Táctico Porta Placas / Multibolsillos" data-cost="850" onchange="actualizarVista()">
+    <span>Chaleco Táctico ($850)</span>
+    <input type="number" value="1" min="1" max="5" oninput="actualizarVista()">
+  </div>
+  <div class="equip-item">
+    <input type="checkbox" data-name="Chaleco Balístico Nivel III-A" data-cost="6500" onchange="actualizarVista()">
+    <span>Chaleco Balístico ($6,500)</span>
+    <input type="number" value="1" min="1" max="2" oninput="actualizarVista()">
+  </div>
+
+  <!-- EQUIPO DE CARGO Y DEFENSA -->
+  <div class="equip-item">
+    <input type="checkbox" data-name="Fornitura Completa y Bastón PR-24" data-cost="480" onchange="actualizarVista()">
+    <span>Fornitura y PR-24 ($480)</span>
+    <input type="number" value="1" min="1" max="5" oninput="actualizarVista()">
+  </div>
+  <div class="equip-item">
+    <input type="checkbox" data-name="Gas Pimienta con Porta Gas" data-cost="240" onchange="actualizarVista()">
+    <span>Gas Pimienta ($240)</span>
+    <input type="number" value="1" min="1" max="5" oninput="actualizarVista()">
+  </div>
+  <div class="equip-item">
+    <input type="checkbox" data-name="Aros Aprehensores (Esposas) con Llave" data-cost="380" onchange="actualizarVista()">
+    <span>Esposas Metálicas ($380)</span>
+    <input type="number" value="1" min="1" max="5" oninput="actualizarVista()">
+  </div>
+
+  <!-- COMUNICACIÓN Y ACCESORIOS -->
+  <div class="equip-item">
+    <input type="checkbox" data-name="Radio Portátil / Lámpara Táctica" data-cost="1200" onchange="actualizarVista()">
+    <span>Radio / Lámpara ($1,200)</span>
+    <input type="number" value="1" min="1" max="5" oninput="actualizarVista()">
+  </div>
+  <div class="equip-item">
+    <input type="checkbox" data-name="Manos Libres / Chícharo para Radio" data-cost="190" onchange="actualizarVista()">
+    <span>Manos Libres Radio ($190)</span>
+    <input type="number" value="1" min="1" max="5" oninput="actualizarVista()">
+  </div>
+  <div class="equip-item">
+    <input type="checkbox" data-name="Lámpara Táctica LED Recargable" data-cost="350" onchange="actualizarVista()">
+    <span>Lámpara Táctica ($350)</span>
+    <input type="number" value="1" min="1" max="5" oninput="actualizarVista()">
+  </div>
+  <div class="equip-item">
+    <input type="checkbox" data-name="Silbato Metálico con Cordón" data-cost="75" onchange="actualizarVista()">
+    <span>Silbato con Cordón ($75)</span>
+    <input type="number" value="1" min="1" max="5" oninput="actualizarVista()">
+  </div>
+  <div class="equip-item">
+    <input type="checkbox" data-name="Porta Credencial / Gafete Retráctil" data-cost="65" onchange="actualizarVista()">
+    <span>Porta Credencial ($65)</span>
+    <input type="number" value="1" min="1" max="5" oninput="actualizarVista()">
+  </div>
+</div>
+
+<!-- EXTRA: Botón para añadir equipo no listado -->
+<div style="margin-top: 10px; display: flex; gap: 6px;">
+  <input type="text" id="newEquipName" placeholder="Otro artículo (ej. Detector de metales)" style="flex: 2;">
+  <input type="number" id="newEquipCost" placeholder="Costo $" min="0" style="flex: 1;">
+  <button type="button" onclick="agregarEquipoExtra()" style="padding: 4px 10px; cursor: pointer;">+ Agregar</button>
+</div>
+
+
+      <div class="section-label">3. Entrega / Almacén RH</div>
+      <div class="form-group">
+        <label>Responsable de Entrega (RH / Almacén) *</label>
+        <input type="text" id="inEntrega" placeholder="Nombre del Responsable de RH" oninput="actualizarVista()">
+      </div>
+    </div>
+
+    <!-- Hoja Oficial Imprimible -->
+    <div class="document-sheet" id="documentoImprimible">
+      <div class="doc-header">
+        <div>
+          <h1>Credencial de Identificación (CIP) y Responsiva de Equipo</h1>
+          <div class="doc-subtitle">DADIRUGES S.A. DE C.V. • ELEMSEGPRIV • Elemenxium Seguridad Privada • CDMX</div>
+        </div>
+        <div class="folio-box" id="outFolio">CIP-0001</div>
+      </div>
+
+      <!-- Frente y Vuelta de Credencial CIP -->
+      <div class="cip-wrapper">
+        <!-- FRENTE -->
+        <div class="cip-card">
+          <div class="cip-top">
+            <div class="section_0">
+<!--              <img src="https://www.elemsegpriv.com/Imagenes/Logos.webp" style="width: 50px;height: 50px;">-->
+              <div class="cip-brand">ELEMSEGPRIV • ELEMENXIUM SEGURIDAD PRIVADA</div>
+              <div class="cip-permiso">DADIRUGES S.A. DE C.V. • <span id="outPermiso">DGSP/000-26/000</span></div>
+            </div>
+            <div style="font-size:0.65rem; font-weight:800; background:#1e3a8a; padding:2px 5px; border-radius:3px;">CIP</div>
+          </div>
+          <div class="cip-body">
+            <div class="cip-photo" id="outFotoBox">FOTO<br>INFANTIL</div>
+            <div class="cip-data">
+              <div class="cip-name" id="outNombreCard">[NOMBRE DEL ELEMENTO]</div>
+              <div class="cip-role" id="outPuestoCard">GUARDIA INTRAMUROS</div>
+              <div><strong>ID / CIP:</strong> <span id="outEmpCard">CIP-0001</span></div>
+              <div><strong>CURP:</strong> <span id="outCurpCard">--</span></div>
+              <div><strong>CUIP:</strong> <span id="outCuipCard">EN TRÁMITE</span></div>
+              <div><strong>Sangre:</strong> <span id="outSangreCard">O+</span> &nbsp;|&nbsp; <strong>Vig:</strong> <span id="outVigenciaCard">DIC 2027</span></div>
+            </div>
+          </div>
+          <div class="cip-footer">ESTA CREDENCIAL NO FACULTA PARA PORTAR ARMAS DE FUEGO</div>
+        </div>
+
+        <!-- VUELTA -->
+        <div class="cip-card">
+          <div class="cip-top">
+            <div class="cip-brand">IDENTIFICACIÓN OFICIAL DE PERSONAL OPERATIVO</div>
+          </div>
+          <div class="cip-back-body">
+            <div>
+              <div><strong>Emergencias:</strong> <span id="outEmergenciaCard">No especificado</span></div>
+              <div><strong>Expedición:</strong> <span id="outFechaCard">--</span></div>
+              <p style="margin:5px 0 0; text-align:justify; font-size:0.59rem;">
+                Esta credencial es propiedad de <strong>DADIRUGES S.A. DE C.V.</strong> y es personal e intransferible. Su portación es obligatoria durante el servicio conforme a la Ley de Seguridad Privada para la CDMX. En caso de extravío reportar de inmediato.
+              </p>
+            </div>
+            <div class="cip-back-sigs">
+              <div class="cip-sig-line">Firma del Elemento</div>
+              <div class="cip-sig-line">Representante Legal / RH</div>
+            </div>
+          </div>
+          <div class="cip-footer" style="background:#0f172a;">USO EXCLUSIVO EN SERVICIO DE SEGURIDAD PRIVADA</div>
+        </div>
+      </div>
+
+      <!-- Carta Responsiva -->
+      <div class="doc-section-title">Carta Responsiva de Resguardo de Uniforme y Equipo Operativo</div>
+      <p style="margin:0 0 8px; text-align:justify; font-size:0.81rem;">
+        Por medio de la presente, el(la) C. <strong id="outNombreResp">[NOMBRE COMPLETO DEL ELEMENTO]</strong>, con CURP <strong id="outCurpResp">[CURP]</strong>, hace constar que recibe de <strong>DADIRUGES S.A. DE C.V. (ELEMSEGPRIV)</strong> en calidad de resguardo laboral las siguientes prendas y equipo de trabajo en buen estado:
+      </p>
+
+      <table class="resp-table">
+        <thead>
+          <tr>
+            <th style="width:10%; text-align:center;">Cant.</th>
+            <th style="width:54%;">Descripción del Artículo / Prenda</th>
+            <th style="width:18%; text-align:right;">Valor Unit.</th>
+            <th style="width:18%; text-align:right;">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="outTablaEquipo"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3" style="text-align:right; font-weight:700; background:#f8fafc;">VALOR TOTAL DE REPOSICIÓN DEL RESGUARDO:</td>
+            <td style="text-align:right; font-weight:800; background:#f8fafc;" id="outTotalEquipo">$0.00 MXN</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <p class="legal-note">
+        <strong>Compromiso de Resguardo (Art. 110 Fracc. I y Art. 134 Fracc. VI LFT):</strong> Me comprometo a utilizar el uniforme y equipo exclusivamente durante mi jornada laboral, mantenerlo en buen estado y devolverlo íntegramente al término de la relación laboral. En caso de extravío, robo no denunciado o daño intencional por negligencia comprobada, autorizo expresamente a <strong>DADIRUGES S.A. DE C.V.</strong> a descontar de mi salario o finiquito el valor de reposición arriba indicado.
+      </p>
+
+      <div class="signatures-row">
+        <div class="sig-box">
+          <strong id="outNombreFirma">[NOMBRE DEL ELEMENTO]</strong><br>
+          Recibí Credencial CIP y Equipo de Conformidad<br>
+          (Firma y Huella Pulgar Derecho)
+        </div>
+        <div class="sig-box">
+          <strong id="outEntrega">[RESPONSABLE RH / ALMACÉN]</strong><br>
+          Entregó y Verificó Resguardo<br>
+          DADIRUGES S.A. DE C.V.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historial Inferior -->
+  <div class="history-panel">
+    <h3 style="margin-top:0; font-size:1rem; color:var(--primary);">
+      Historial de Credenciales CIP y Responsivas Emitidas (<span id="countHistorial">0</span>)
+    </h3>
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Folio</th>
+          <th>Elemento</th>
+          <th>CURP</th>
+          <th>Valor Resguardo</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaHistorial">
+        <tr>
+          <td colspan="6" style="text-align:center; color:#64748b;">No hay registros guardados aún.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e3a8a;
+      --accent: #059669;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #1e293b;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text);zoom:75%; }
+
+    /* Barra Superior */
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .topbar-title { font-weight: 700; font-size: 1rem; }
+    .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-panel { background: #334155; color: #fff; }
+    .btn-save { background: var(--accent); color: #fff; }
+    .btn-print { background: #2563eb; color: #fff; }
+    .btn-new { background: #475569; color: #fff; }
+
+    /* Layout Principal */
+    .main-layout {
+      max-width: 1220px;
+      margin: 20px auto;
+      padding: 0 15px;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 980px) { .main-layout { grid-template-columns: 1fr; } }
+
+    /* Formulario Izquierdo */
+    .form-panel {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      height: fit-content;
+    }
+    .form-panel h2 {
+      margin: 0 0 15px;
+      font-size: 1.05rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 8px;
+    }
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 15px 0 8px;
+      letter-spacing: 0.5px;
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 3px; color: #334155; }
+    input, select, textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.85rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--secondary); }
+
+    .equip-list {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .equip-item {
+      display: grid;
+      grid-template-columns: 20px 1fr 60px;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+    }
+    .equip-item input[type="number"] { padding: 3px 5px; font-size: 0.78rem; text-align: center; }
+
+    /* Hoja Oficial Imprimible */
+    .document-sheet {
+      background: #fff;
+      padding: 30px 35px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .doc-header h1 { margin: 0; font-size: 1.08rem; color: var(--primary); text-transform: uppercase; }
+    .doc-subtitle { font-size: 0.76rem; color: #475569; font-weight: 600; margin-top: 2px; }
+    .folio-box {
+      border: 1.5px solid var(--primary);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--primary);
+      background: #f8fafc;
+    }
+
+    /* Credencial CIP Frente y Vuelta (Medidas PVC 8.6cm x 5.4cm) */
+    .cip-wrapper {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .cip-card {
+      width: 280px; /*325px ~8.6 cm */
+      height: 490px; /*490px= * ~5.4 cm */
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .cip-top {
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cip-brand { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.4px; }
+    .cip-permiso { font-size: 0.6rem; color: #cbd5e1; }
+    .cip-body {
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 9px;
+      align-items: center;
+      flex: 1;
+    }
+    .cip-photo {
+      width: 76px;
+      height: 92px;
+      border: 1px solid #94a3b8;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.62rem;
+      color: #475569;
+      overflow: hidden;
+    }
+    .cip-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .cip-data { font-size: 0.67rem; line-height: 1.32; }
+    .cip-name { font-weight: 800; font-size: 0.75rem; color: var(--primary); margin-bottom: 3px; text-transform: uppercase; }
+    .cip-role {
+      background: var(--secondary);
+      color: #fff;
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 0.62rem;
+      margin-bottom: 4px;
+    }
+    .cip-footer {
+      background: #dc2626;
+      color: #fff;
+      text-align: center;
+      font-size: 0.58rem;
+      font-weight: 700;
+      padding: 3px 4px;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+
+    /* Reverso CIP */
+    .cip-back-body {
+      padding: 8px 10px;
+      font-size: 0.62rem;
+      line-height: 1.28;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+    .cip-back-sigs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.58rem;
+    }
+    .cip-sig-line { border-top: 1px solid #334155; padding-top: 2px; }
+
+    /* Sección Responsiva */
+    .doc-section-title {
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 12px 0 8px;
+    }
+    .resp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+    .resp-table th, .resp-table td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 8px;
+    }
+    .resp-table th { background: #f1f5f9; text-align: left; }
+    .legal-note { font-size: 0.72rem; color: #334155; text-align: justify; margin: 8px 0; }
+
+    .signatures-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      margin-top: 38px;
+      text-align: center;
+      font-size: 0.76rem;
+    }
+    .sig-box { border-top: 1px solid #334155; padding-top: 5px; }
+
+    /* Historial Inferior */
+    .history-panel {
+      max-width: 1220px;
+      margin: 20px auto 40px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .history-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
+    .history-table th, .history-table td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+    .history-table th { background: #f8fafc; }
+
+    @media print {
+      body { background: #fff; }
+      .topbar, .form-panel, .history-panel, .no-print { display: none !important; }
+      .main-layout { display: block; margin: 0; padding: 0; max-width: 100%; }
+      .document-sheet { box-shadow: none; border: none; padding: 0; width: 100%; }
+      .cip-wrapper { background: #fff; border: 1px dashed #94a3b8; }
+      .cip-top, .cip-role, .cip-footer, .doc-section-title { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+  <script>
+const STORAGE_KEY = 'elemsegpriv_credenciales_cip';
+let folioActual = 'CIP-0001';
+let fotoDataUrl = '';
+
+document.getElementById('inFecha').valueAsDate = new Date();
+
+function generarSiguienteFolio() {
+  const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  folioActual = 'CIP-' + String(registros.length + 1).padStart(4, '0');
+  document.getElementById('outFolio').textContent = folioActual;
+}
+
+function cargarFoto(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    fotoDataUrl = e.target.result;
+    document.getElementById('outFotoBox').innerHTML = `<img src="${fotoDataUrl}" alt="Foto">`;
+  };
+  reader.readAsDataURL(file);
+}
+
+// --- NUEVAS FUNCIONES AUXILIARES PARA EL PUESTO ---
+function verificarOtroPuesto() {
+  const select = document.getElementById('inPuesto');
+  const divOtro = document.getElementById('divOtroPuesto');
+  const inputOtro = document.getElementById('inOtroPuesto');
+
+  if (select.value === 'OTRO') {
+    divOtro.style.display = 'block';
+    inputOtro.focus();
+  } else {
+    divOtro.style.display = 'none';
+    inputOtro.value = '';
+  }
+  actualizarVista();
+}
+
+function obtenerPuestoFinal() {
+  const select = document.getElementById('inPuesto').value;
+  if (select === 'OTRO') {
+    return document.getElementById('inOtroPuesto').value.trim().toUpperCase() || '[ESPECIFICAR PUESTO]';
+  }
+  return select;
+}
+// --------------------------------------------------
+
+function actualizarVista() {
+  const nombre = document.getElementById('inNombre').value.trim() || '[NOMBRE DEL ELEMENTO]';
+  const curp = document.getElementById('inCurp').value.trim().toUpperCase() || '[CURP]';
+
+  document.getElementById('outNombreCard').textContent = nombre.toUpperCase();
+  document.getElementById('outNombreResp').textContent = nombre.toUpperCase();
+  document.getElementById('outNombreFirma').textContent = nombre.toUpperCase();
+
+  document.getElementById('outCurpCard').textContent = curp;
+  document.getElementById('outCurpResp').textContent = curp;
+  document.getElementById('outCuipCard').textContent = document.getElementById('inCuip').value.trim().toUpperCase() || 'EN TRÁMITE';
+  document.getElementById('outEmpCard').textContent = document.getElementById('inEmp').value.trim().toUpperCase() || folioActual;
+  document.getElementById('outSangreCard').textContent = document.getElementById('inSangre').value;
+  
+  // Actualizado para leer la lista o el campo "Otro"
+  document.getElementById('outPuestoCard').textContent = obtenerPuestoFinal();
+  
+  document.getElementById('outPermiso').textContent = document.getElementById('inPermiso').value.trim() || 'DGSP/000-26/000';
+  document.getElementById('outVigenciaCard').textContent = document.getElementById('inVigencia').value.trim().toUpperCase() || 'DIC 2027';
+  document.getElementById('outEmergenciaCard').textContent = document.getElementById('inEmergencia').value.trim() || 'No especificado';
+  document.getElementById('outFechaCard').textContent = document.getElementById('inFecha').value || '--';
+  document.getElementById('outEntrega').textContent = document.getElementById('inEntrega').value.trim() || '[RESPONSABLE RH / ALMACÉN]';
+
+  const items = document.querySelectorAll('#equipContainer .equip-item');
+  const tbody = document.getElementById('outTablaEquipo');
+  let htmlRows = '';
+  let total = 0;
+
+  items.forEach(row => {
+    const chk = row.querySelector('input[type="checkbox"]');
+    const qty = parseInt(row.querySelector('input[type="number"]').value) || 1;
+    if (chk.checked) {
+      const name = chk.getAttribute('data-name');
+      const cost = parseFloat(chk.getAttribute('data-cost'));
+      const sub = qty * cost;
+      total += sub;
+      htmlRows += `
+        <tr>
+          <td style="text-align:center;"><strong>${qty}</strong></td>
+          <td>${name}</td>
+          <td style="text-align:right;">$${cost.toFixed(2)}</td>
+          <td style="text-align:right;">$${sub.toFixed(2)}</td>
+        </tr>
+      `;
+    }
+  });
+
+  tbody.innerHTML = htmlRows || '<tr><td colspan="4" style="text-align:center; color:#64748b;">No se seleccionaron prendas o equipo.</td></tr>';
+  document.getElementById('outTotalEquipo').textContent = `$${total.toLocaleString('es-MX', { minimumFractionDigits: 2 })} MXN`;
+}
+
+function guardarRegistro() {
+  const nombre = document.getElementById('inNombre').value.trim();
+  const curp = document.getElementById('inCurp').value.trim();
+  if (!nombre || !curp) {
+    alert('Por favor ingresa el Nombre Completo y la CURP del elemento.');
+    return;
+  }
+
+  // Validación por si eligió OTRO y lo dejó vacío
+  if (document.getElementById('inPuesto').value === 'OTRO' && !document.getElementById('inOtroPuesto').value.trim()) {
+    alert('Por favor especifica el puesto personalizado.');
+    document.getElementById('inOtroPuesto').focus();
+    return;
+  }
+
+  const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  registros.unshift({
+    folio: folioActual,
+    nombre: nombre.toUpperCase(),
+    curp: curp.toUpperCase(),
+    total: document.getElementById('outTotalEquipo').textContent,
+    fecha: document.getElementById('inFecha').value,
+    data: {
+      cuip: document.getElementById('inCuip').value,
+      emp: document.getElementById('inEmp').value,
+      sangre: document.getElementById('inSangre').value,
+      puesto: obtenerPuestoFinal(), // Guarda el puesto final (de lista o personalizado)
+      permiso: document.getElementById('inPermiso').value,
+      vigencia: document.getElementById('inVigencia').value,
+      emergencia: document.getElementById('inEmergencia').value,
+      entrega: document.getElementById('inEntrega').value
+    }
+  });
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+  renderHistorial();
+  alert(`Credencial y Responsiva ${folioActual} guardada correctamente.`);
+  generarSiguienteFolio();
+}
+
+function renderHistorial() {
+  const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  document.getElementById('countHistorial').textContent = registros.length;
+  const tbody = document.getElementById('tablaHistorial');
+
+  if (registros.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b;">No hay registros guardados aún.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = registros.map((r, idx) => `
+    <tr>
+      <td><strong>${r.folio}</strong></td>
+      <td>${r.nombre}</td>
+      <td>${r.curp}</td>
+      <td>${r.total}</td>
+      <td>${r.fecha}</td>
+      <td>
+        <button class="btn btn-print" style="padding:4px 8px; font-size:0.75rem;" onclick="cargarRegistro(${idx})">Ver</button>
+        <button class="btn" style="padding:4px 8px; font-size:0.75rem; background:#dc2626; color:#fff;" onclick="eliminarRegistro(${idx})">Eliminar</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function cargarRegistro(idx) {
+  const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  const r = registros[idx];
+  if (!r) return;
+
+  folioActual = r.folio;
+  document.getElementById('outFolio').textContent = r.folio;
+  document.getElementById('inNombre').value = r.nombre;
+  document.getElementById('inCurp').value = r.curp;
+  document.getElementById('inFecha').value = r.fecha;
+
+  const d = r.data;
+  document.getElementById('inCuip').value = d.cuip || '';
+  document.getElementById('inEmp').value = d.emp || '';
+  document.getElementById('inSangre').value = d.sangre || 'O+';
+
+  // Lógica inteligente para restaurar si el puesto era de la lista o personalizado
+  const selectPuesto = document.getElementById('inPuesto');
+  const divOtro = document.getElementById('divOtroPuesto');
+  const inputOtro = document.getElementById('inOtroPuesto');
+  const puestoGuardado = d.puesto || 'GUARDIA INTRAMUROS';
+  
+  const existeEnLista = Array.from(selectPuesto.options).some(opt => opt.value === puestoGuardado && opt.value !== 'OTRO');
+
+  if (existeEnLista) {
+    selectPuesto.value = puestoGuardado;
+    divOtro.style.display = 'none';
+    inputOtro.value = '';
+  } else {
+    selectPuesto.value = 'OTRO';
+    divOtro.style.display = 'block';
+    inputOtro.value = puestoGuardado;
+  }
+
+  document.getElementById('inPermiso').value = d.permiso || '';
+  document.getElementById('inVigencia').value = d.vigencia || '';
+  document.getElementById('inEmergencia').value = d.emergencia || '';
+  document.getElementById('inEntrega').value = d.entrega || '';
+
+  actualizarVista();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function eliminarRegistro(idx) {
+  if (!confirm('¿Eliminar este registro del historial?')) return;
+  const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  registros.splice(idx, 1);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+  renderHistorial();
+}
+
+function nuevoFormato() {
+  document.getElementById('inNombre').value = '';
+  document.getElementById('inCurp').value = '';
+  document.getElementById('inCuip').value = '';
+  document.getElementById('inEmp').value = '';
+  
+  // Reinicia el selector de puesto y oculta el campo "Otro"
+  document.getElementById('inPuesto').value = 'GUARDIA INTRAMUROS';
+  document.getElementById('divOtroPuesto').style.display = 'none';
+  document.getElementById('inOtroPuesto').value = '';
+
+  document.getElementById('inEmergencia').value = '';
+  document.getElementById('inFoto').value = '';
+  fotoDataUrl = '';
+  document.getElementById('outFotoBox').innerHTML = 'FOTO<br>INFANTIL';
+  document.getElementById('inFecha').valueAsDate = new Date();
+  generarSiguienteFolio();
+  actualizarVista();
+}
+function agregarEquipoExtra() {
+  const nameInput = document.getElementById('newEquipName');
+  const costInput = document.getElementById('newEquipCost');
+  const name = nameInput.value.trim();
+  const cost = parseFloat(costInput.value) || 0;
+
+  if (!name) {
+    alert('Escribe el nombre del artículo.');
+    return;
+  }
+
+  const container = document.getElementById('equipContainer');
+  const div = document.createElement('div');
+  div.className = 'equip-item';
+  div.innerHTML = `
+    <input type="checkbox" checked data-name="${name}" data-cost="${cost}" onchange="actualizarVista()">
+    <span>${name} ($${cost.toLocaleString('es-MX')})</span>
+    <input type="number" value="1" min="1" max="10" oninput="actualizarVista()">
+  `;
+  container.appendChild(div);
+
+  nameInput.value = '';
+  costInput.value = '';
+  actualizarVista();
+}
+
+generarSiguienteFolio();
+actualizarVista();
+renderHistorial();
+  </script>
+</body>
+</html>
