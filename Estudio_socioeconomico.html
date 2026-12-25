@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Estudio socioeconómico y verificación domiciliaria - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv da estudio socioeconómico y verificación domiciliaria ante RH."/>  
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Estudio_socioeconomico">
+    <meta property="og:title" content="Estudio socioeconómico y verificación domiciliaria - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv da estudio socioeconómico y verificación domiciliaria ante RH.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Estudio_socioeconomico">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Estudio socioeconómico y verificación domiciliaria - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Estudio_socioeconomico">
+    <meta name="twitter:title" content="Estudio socioeconómico y verificación domiciliaria - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv da estudio socioeconómico y verificación domiciliaria ante RH.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-title">Estudio Socioeconómico y Verificación Domiciliaria - ELEMSEGPRIV</div>
+    <div class="topbar-actions">
+      <button class="btn btn-panel" onclick="window.history.back()">← Panel</button>
+      <button class="btn btn-save" onclick="guardarRegistro()">💾 Guardar Registro</button>
+      <button class="btn btn-print" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+      <button class="btn btn-new" onclick="nuevoFormato()">➕ Nuevo Formato</button>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <!-- Formulario Izquierdo -->
+    <div class="form-panel">
+      <h2>Verificación de Arraigo y Referencias</h2>
+
+      <div class="section-label">1. Datos Generales y Domicilio</div>
+      <div class="form-group">
+        <label>Nombre Completo del Candidato / Elemento *</label>
+        <input type="text" id="inNombre" placeholder="Apellido Paterno Materno Nombre(s)" oninput="actualizarVista()">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>CURP / CUIP *</label>
+          <input type="text" id="inCurp" placeholder="Clave única" oninput="actualizarVista()">
+        </div>
+        <div class="form-group">
+          <label>Estado Civil / Dependientes</label>
+          <input type="text" id="inEdoCivil" placeholder="Ej. Casado / 2 hijos" oninput="actualizarVista()">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Domicilio Actual (Calle, Núm, Colonia, Alcaldía/Mpio, CP) *</label>
+        <input type="text" id="inDomicilio" placeholder="Ej. Av. Morelos #45, Col. Centro, Alcaldía Cuauhtémoc, CDMX" oninput="actualizarVista()">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tipo de Vivienda</label>
+          <select id="inVivienda" onchange="actualizarVista()">
+            <option value="Propia">Propia</option>
+            <option value="Familiar">Familiar</option>
+            <option value="Rentada">Rentada</option>
+            <option value="Prestada">Prestada</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tiempo de Arraigo</label>
+          <input type="text" id="inArraigo" placeholder="Ej. 5 años en el domicilio" oninput="actualizarVista()">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Comprobante Cotejado</label>
+          <select id="inComprobante" onchange="actualizarVista()">
+            <option value="Recibo CFE (Luz) Vigente">Recibo CFE (Luz) Vigente</option>
+            <option value="Boleta Predial / Agua">Boleta Predial / Agua</option>
+            <option value="Estado de Cuenta / Teléfono">Estado de Cuenta / Teléfono</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Fecha de Visita / Estudio *</label>
+          <input type="date" id="inFecha" onchange="actualizarVista()">
+        </div>
+      </div>
+
+      <div class="section-label">2. Croquis y Características de Fachada</div>
+      <div class="croquis-tools">
+        <span>Dibuje el croquis directo en la hoja →</span>
+        <button type="button" class="btn-mini" onclick="limpiarCroquis()">Limpiar Croquis</button>
+      </div>
+      <div class="form-group" style="margin-top:8px;">
+        <label>Entre Calles y Descripción de Fachada</label>
+        <textarea id="inFachada" rows="2" placeholder="Ej. Entre calle Hidalgo y Juárez. Casa 2 niveles fachada color beige, zaguán negro." oninput="actualizarVista()"></textarea>
+      </div>
+
+      <div class="section-label">3. Referencias Laborales y Vecinales</div>
+      <div class="form-group">
+        <label>Último Empleo Validado (Empresa, Puesto y Motivo Baja)</label>
+        <input type="text" id="inRefLab" placeholder="Ej. Seguridad Alfa S.A. / Guardia / Renuncia voluntaria" oninput="actualizarVista()">
+      </div>
+      <div class="form-group">
+        <label>Referencia Vecinal / Personal 1</label>
+        <input type="text" id="inRef1" placeholder="Nombre completo, relación y teléfono verificado" oninput="actualizarVista()">
+      </div>
+      <div class="form-group">
+        <label>Referencia Vecinal / Personal 2</label>
+        <input type="text" id="inRef2" placeholder="Nombre completo, relación y teléfono verificado" oninput="actualizarVista()">
+      </div>
+
+      <div class="section-label">4. Dictamen de Verificación</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Resultado Socioeconómico *</label>
+          <select id="inDictamen" onchange="actualizarVista()">
+            <option value="VIABLE / DOMICILIO VERIFICADO">VIABLE (DOMICILIO VERIFICADO)</option>
+            <option value="VIABLE CON RESERVAS">VIABLE CON RESERVAS</option>
+            <option value="NO VIABLE / INCONSISTENCIAS">NO VIABLE (INCONSISTENCIAS)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Verificador / Investigador RH *</label>
+          <input type="text" id="inVerificador" placeholder="Nombre del Evaluador" oninput="actualizarVista()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Hoja Oficial Imprimible -->
+    <div class="document-sheet" id="documentoImprimible">
+      <div class="doc-header">
+        <div>
+          <h1>Estudio Socioeconómico y Verificación Domiciliaria</h1>
+          <div class="doc-subtitle">DADIRUGES S.A. DE C.V. • ELEMSEGPRIV • Elemenxium Seguridad Privada • CDMX</div>
+        </div>
+        <div class="folio-box" id="outFolio">ESE-0001</div>
+      </div>
+
+      <div class="doc-date" id="outFechaTexto">Ciudad de México, a ____ de __________ de 2026.</div>
+
+      <div class="doc-section-title">I. Datos de Identificación y Arraigo Domiciliario</div>
+      <table class="info-grid">
+        <tr>
+          <td class="info-label">Evaluado:</td>
+          <td colspan="3"><strong id="outNombre">[NOMBRE COMPLETO DEL ELEMENTO]</strong></td>
+        </tr>
+        <tr>
+          <td class="info-label">CURP / CUIP:</td>
+          <td id="outCurp">[CURP / CUIP]</td>
+          <td class="info-label">Edo. Civil / Dep.:</td>
+          <td id="outEdoCivil">--</td>
+        </tr>
+        <tr>
+          <td class="info-label">Domicilio:</td>
+          <td colspan="3"><strong id="outDomicilio">[DOMICILIO COMPLETO VERIFICADO]</strong></td>
+        </tr>
+        <tr>
+          <td class="info-label">Tipo Vivienda:</td>
+          <td id="outVivienda">Propia</td>
+          <td class="info-label">Tiempo Arraigo:</td>
+          <td id="outArraigo">--</td>
+        </tr>
+        <tr>
+          <td class="info-label">Comprobante:</td>
+          <td colspan="3" id="outComprobante">Recibo CFE (Luz) Vigente — Cotejado en visita</td>
+        </tr>
+      </table>
+
+      <div class="doc-section-title">II. Croquis de Localización y Descripción del Inmueble</div>
+      <div class="croquis-grid">
+        <div class="croquis-box">
+          <span class="croquis-hint">Dibuje aquí calles principales y ubicación (mouse / táctil)</span>
+          <canvas id="croquisCanvas" width="380" height="155"></canvas>
+        </div>
+        <div class="fachada-box">
+          <div>
+            <strong>Entre Calles y Señas de Fachada:</strong><br>
+            <span id="outFachada">Pendiente de captura de referencias visuales del inmueble.</span>
+          </div>
+          <div style="border-top:1px dashed #cbd5e1; padding-top:4px; font-size:0.72rem; color:#475569;">
+            <strong>Verificación física:</strong> Se constató existencia real del inmueble y residencia efectiva del elemento.
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-section-title">III. Referencias Laborales y Vecinales Validadas</div>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th style="width:28%;">Tipo de Referencia</th>
+            <th style="width:72%;">Datos Validados y Comentarios</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Último Empleo</strong></td>
+            <td id="outRefLab">Sin historial laboral previo registrado.</td>
+          </tr>
+          <tr>
+            <td><strong>Referencia 1 (Vecinal/Pers.)</strong></td>
+            <td id="outRef1">--</td>
+          </tr>
+          <tr>
+            <td><strong>Referencia 2 (Vecinal/Pers.)</strong></td>
+            <td id="outRef2">--</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="dictamen-banner" id="outBannerFinal" style="color: #166534;">
+        DICTAMEN SOCIOECONÓMICO Y DE ARRAIGO: VIABLE / DOMICILIO VERIFICADO
+      </div>
+
+      <p class="legal-note">
+        La información recabada en el presente estudio socioeconómico tiene carácter estrictamente confidencial y será utilizada únicamente por <strong>DADIRUGES S.A. DE C.V. (ELEMSEGPRIV)</strong> para fines de reclutamiento, validación de arraigo y seguridad operativa.
+      </p>
+
+      <div class="signatures-row">
+        <div class="sig-box">
+          <strong id="outNombreFirma">[NOMBRE DEL ELEMENTO]</strong><br>
+          Firma de Conformidad del Evaluado<br>
+          (Autorizó Verificación Domiciliaria)
+        </div>
+        <div class="sig-box">
+          <strong id="outVerificador">[NOMBRE DEL VERIFICADOR]</strong><br>
+          Investigador Socioeconómico / RH<br>
+          Realizó Visita y Cotejo
+        </div>
+        <div class="sig-box">
+          <strong>Gerencia de Recursos Humanos</strong><br>
+          Vo. Bo. Integración de Expediente<br>
+          DADIRUGES S.A. DE C.V.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historial Inferior -->
+  <div class="history-panel">
+    <h3 style="margin-top:0; font-size:1rem; color:var(--primary);">
+      Historial de Estudios Socioeconómicos Emitidos (<span id="countHistorial">0</span>)
+    </h3>
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Folio</th>
+          <th>Elemento</th>
+          <th>CURP / CUIP</th>
+          <th>Dictamen</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaHistorial">
+        <tr>
+          <td colspan="6" style="text-align:center; color:#64748b;">No hay registros guardados aún.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e3a8a;
+      --accent: #059669;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --bg: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #1e293b;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text);zoom:75%; }
+
+    /* Barra Superior */
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .topbar-title { font-weight: 700; font-size: 1rem; }
+    .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-panel { background: #334155; color: #fff; }
+    .btn-save { background: var(--accent); color: #fff; }
+    .btn-print { background: #2563eb; color: #fff; }
+    .btn-new { background: #475569; color: #fff; }
+
+    /* Layout Principal */
+    .main-layout {
+      max-width: 1220px;
+      margin: 20px auto;
+      padding: 0 15px;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 980px) { .main-layout { grid-template-columns: 1fr; } }
+
+    /* Panel Izquierdo */
+    .form-panel {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      height: fit-content;
+    }
+    .form-panel h2 {
+      margin: 0 0 15px;
+      font-size: 1.05rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 8px;
+    }
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 15px 0 8px;
+      letter-spacing: 0.5px;
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 3px; color: #334155; }
+    input, select, textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.85rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--secondary); }
+
+    .croquis-tools {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+    .btn-mini {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Hoja Oficial Imprimible */
+    .document-sheet {
+      background: #fff;
+      padding: 30px 35px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .doc-header h1 { margin: 0; font-size: 1.08rem; color: var(--primary); text-transform: uppercase; }
+    .doc-subtitle { font-size: 0.76rem; color: #475569; font-weight: 600; margin-top: 2px; }
+    .folio-box {
+      border: 1.5px solid var(--primary);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--primary);
+      background: #f8fafc;
+    }
+    .doc-date { text-align: right; font-size: 0.8rem; margin-bottom: 10px; }
+
+    .info-grid, .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 11px;
+      font-size: 0.8rem;
+    }
+    .info-grid td, .ref-table td, .ref-table th {
+      border: 1px solid #cbd5e1;
+      padding: 5px 8px;
+    }
+    .info-label { background: #f1f5f9; font-weight: 700; width: 22%; color: #1e293b; }
+    .ref-table th { background: #f1f5f9; text-align: left; }
+
+    .doc-section-title {
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 11px 0 7px;
+    }
+
+    /* Caja de Croquis */
+    .croquis-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
+      margin-bottom: 11px;
+    }
+    .croquis-box {
+      border: 1px solid #94a3b8;
+      background: #fff;
+      position: relative;
+      height: 155px;
+      border-radius: 4px;
+    }
+    .croquis-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+    .croquis-hint {
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      font-size: 0.65rem;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+    .fachada-box {
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      font-size: 0.78rem;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .badge-status {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.74rem;
+      display: inline-block;
+    }
+    .st-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .st-alert { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .st-obs { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+    .dictamen-banner {
+      border: 2px solid var(--primary);
+      padding: 9px;
+      text-align: center;
+      border-radius: 6px;
+      margin: 11px 0;
+      background: #f8fafc;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .legal-note { font-size: 0.72rem; color: #475569; text-align: justify; margin-top: 6px; }
+
+    .signatures-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      margin-top: 36px;
+      text-align: center;
+      font-size: 0.75rem;
+    }
+    .sig-box { border-top: 1px solid #334155; padding-top: 5px; }
+
+    /* Historial Inferior */
+    .history-panel {
+      max-width: 1220px;
+      margin: 20px auto 40px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .history-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
+    .history-table th, .history-table td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+    .history-table th { background: #f8fafc; }
+
+    @media print {
+      body { background: #fff; }
+      .topbar, .form-panel, .history-panel, .no-print, .croquis-hint { display: none !important; }
+      .main-layout { display: block; margin: 0; padding: 0; max-width: 100%; }
+      .document-sheet { box-shadow: none; border: none; padding: 0; width: 100%; }
+      .doc-section-title { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+  <script>
+    const STORAGE_KEY = 'elemsegpriv_estudios_socioeconomicos';
+    let folioActual = 'ESE-0001';
+
+    document.getElementById('inFecha').valueAsDate = new Date();
+
+    const canvas = document.getElementById('croquisCanvas');
+    const ctx = canvas.getContext('2d');
+    let dibujando = false;
+
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#0f172a';
+
+    function getCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    canvas.addEventListener('mousedown', (e) => {
+      dibujando = true;
+      const pos = getCoords(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+    canvas.addEventListener('mousemove', (e) => {
+      if (!dibujando) return;
+      const pos = getCoords(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+    canvas.addEventListener('mouseup', () => dibujando = false);
+    canvas.addEventListener('mouseout', () => dibujando = false);
+
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      dibujando = true;
+      const pos = getCoords(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }, { passive: false });
+    canvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (!dibujando) return;
+      const pos = getCoords(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }, { passive: false });
+    canvas.addEventListener('touchend', () => dibujando = false);
+
+    function limpiarCroquis() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function generarSiguienteFolio() {
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      folioActual = 'ESE-' + String(registros.length + 1).padStart(4, '0');
+      document.getElementById('outFolio').textContent = folioActual;
+    }
+
+    function formatearFechaLarga(fechaStr) {
+      if (!fechaStr) return 'Ciudad de México, a ____ de __________ de 2026.';
+      const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+      const [anio, mes, dia] = fechaStr.split('-');
+      return `Ciudad de México, a ${parseInt(dia)} de ${meses[parseInt(mes) - 1]} de ${anio}.`;
+    }
+
+    function actualizarVista() {
+      const nombre = document.getElementById('inNombre').value.trim() || '[NOMBRE COMPLETO DEL ELEMENTO]';
+      const curp = document.getElementById('inCurp').value.trim().toUpperCase() || '[CURP / CUIP]';
+
+      document.getElementById('outNombre').textContent = nombre.toUpperCase();
+      document.getElementById('outNombreFirma').textContent = nombre.toUpperCase();
+      document.getElementById('outCurp').textContent = curp;
+      document.getElementById('outEdoCivil').textContent = document.getElementById('inEdoCivil').value.trim() || '--';
+      document.getElementById('outDomicilio').textContent = document.getElementById('inDomicilio').value.trim() || '[DOMICILIO COMPLETO VERIFICADO]';
+      document.getElementById('outVivienda').textContent = document.getElementById('inVivienda').value;
+      document.getElementById('outArraigo').textContent = document.getElementById('inArraigo').value.trim() || '--';
+      document.getElementById('outComprobante').textContent = document.getElementById('inComprobante').value + ' — Cotejado en visita';
+      document.getElementById('outFachada').textContent = document.getElementById('inFachada').value.trim() || 'Pendiente de captura de referencias visuales del inmueble.';
+      document.getElementById('outRefLab').textContent = document.getElementById('inRefLab').value.trim() || 'Sin historial laboral previo registrado.';
+      document.getElementById('outRef1').textContent = document.getElementById('inRef1').value.trim() || '--';
+      document.getElementById('outRef2').textContent = document.getElementById('inRef2').value.trim() || '--';
+      document.getElementById('outVerificador').textContent = document.getElementById('inVerificador').value.trim() || '[NOMBRE DEL VERIFICADOR]';
+      document.getElementById('outFechaTexto').textContent = formatearFechaLarga(document.getElementById('inFecha').value);
+
+      const dict = document.getElementById('inDictamen').value;
+      const banner = document.getElementById('outBannerFinal');
+      banner.textContent = 'DICTAMEN SOCIOECONÓMICO Y DE ARRAIGO: ' + dict;
+      if (dict.includes('NO VIABLE')) {
+        banner.style.color = '#991b1b';
+      } else if (dict.includes('RESERVAS')) {
+        banner.style.color = '#92400e';
+      } else {
+        banner.style.color = '#166534';
+      }
+    }
+
+    function guardarRegistro() {
+      const nombre = document.getElementById('inNombre').value.trim();
+      const curp = document.getElementById('inCurp').value.trim();
+      if (!nombre || !curp) {
+        alert('Por favor ingresa el Nombre Completo y CURP/CUIP del elemento.');
+        return;
+      }
+
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      registros.unshift({
+        folio: folioActual,
+        nombre: nombre.toUpperCase(),
+        curp: curp.toUpperCase(),
+        dictamen: document.getElementById('inDictamen').value,
+        fecha: document.getElementById('inFecha').value,
+        data: {
+          edoCivil: document.getElementById('inEdoCivil').value,
+          domicilio: document.getElementById('inDomicilio').value,
+          vivienda: document.getElementById('inVivienda').value,
+          arraigo: document.getElementById('inArraigo').value,
+          comprobante: document.getElementById('inComprobante').value,
+          fachada: document.getElementById('inFachada').value,
+          refLab: document.getElementById('inRefLab').value,
+          ref1: document.getElementById('inRef1').value,
+          ref2: document.getElementById('inRef2').value,
+          verificador: document.getElementById('inVerificador').value,
+          croquisImg: canvas.toDataURL()
+        }
+      });
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+      renderHistorial();
+      alert(`Estudio Socioeconómico ${folioActual} guardado correctamente.`);
+      generarSiguienteFolio();
+    }
+
+    function renderHistorial() {
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      document.getElementById('countHistorial').textContent = registros.length;
+      const tbody = document.getElementById('tablaHistorial');
+
+      if (registros.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b;">No hay registros guardados aún.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = registros.map((r, idx) => `
+        <tr>
+          <td><strong>${r.folio}</strong></td>
+          <td>${r.nombre}</td>
+          <td>${r.curp}</td>
+          <td><span class="badge-status ${r.dictamen.includes('NO VIABLE') ? 'st-alert' : (r.dictamen.includes('RESERVAS') ? 'st-obs' : 'st-ok')}">${r.dictamen}</span></td>
+          <td>${r.fecha}</td>
+          <td>
+            <button class="btn btn-print" style="padding:4px 8px; font-size:0.75rem;" onclick="cargarRegistro(${idx})">Ver</button>
+            <button class="btn" style="padding:4px 8px; font-size:0.75rem; background:#dc2626; color:#fff;" onclick="eliminarRegistro(${idx})">Eliminar</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function cargarRegistro(idx) {
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const r = registros[idx];
+      if (!r) return;
+
+      folioActual = r.folio;
+      document.getElementById('outFolio').textContent = r.folio;
+      document.getElementById('inNombre').value = r.nombre;
+      document.getElementById('inCurp').value = r.curp;
+      document.getElementById('inDictamen').value = r.dictamen;
+      document.getElementById('inFecha').value = r.fecha;
+
+      const d = r.data;
+      document.getElementById('inEdoCivil').value = d.edoCivil || '';
+      document.getElementById('inDomicilio').value = d.domicilio || '';
+      document.getElementById('inVivienda').value = d.vivienda || 'Propia';
+      document.getElementById('inArraigo').value = d.arraigo || '';
+      document.getElementById('inComprobante').value = d.comprobante || 'Recibo CFE (Luz) Vigente';
+      document.getElementById('inFachada').value = d.fachada || '';
+      document.getElementById('inRefLab').value = d.refLab || '';
+      document.getElementById('inRef1').value = d.ref1 || '';
+      document.getElementById('inRef2').value = d.ref2 || '';
+      document.getElementById('inVerificador').value = d.verificador || '';
+
+      limpiarCroquis();
+      if (d.croquisImg) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0);
+        img.src = d.croquisImg;
+      }
+
+      actualizarVista();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function eliminarRegistro(idx) {
+      if (!confirm('¿Eliminar este estudio del historial?')) return;
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      registros.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+      renderHistorial();
+    }
+
+    function nuevoFormato() {
+      document.getElementById('inNombre').value = '';
+      document.getElementById('inCurp').value = '';
+      document.getElementById('inEdoCivil').value = '';
+      document.getElementById('inDomicilio').value = '';
+      document.getElementById('inArraigo').value = '';
+      document.getElementById('inFachada').value = '';
+      document.getElementById('inRefLab').value = '';
+      document.getElementById('inRef1').value = '';
+      document.getElementById('inRef2').value = '';
+      limpiarCroquis();
+      document.getElementById('inFecha').valueAsDate = new Date();
+      generarSiguienteFolio();
+      actualizarVista();
+    }
+
+    generarSiguienteFolio();
+    actualizarVista();
+    renderHistorial();
+  </script>
+</body>
+</html>

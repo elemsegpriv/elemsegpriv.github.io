@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Evaluación Psicológica - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv da contancia de evaluación psicológica y aptitud mental ante RH."/>  
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Evaluacion_psicologica">
+    <meta property="og:title" content="Evaluación Psicológica - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv da contancia de evaluación psicológica y aptitud mental ante RH.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Evaluacion_psicologica">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Evaluación Psicológica - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Evaluacion_psicologica">
+    <meta name="twitter:title" content="Evaluación Psicológica - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv da contancia de evaluación psicológica y aptitud mental ante RH.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <div class="topbar">
+    <div class="topbar-title">Constancia de Evaluación Psicológica - ELEMSEGPRIV</div>
+    <div class="topbar-actions">
+      <button class="btn btn-panel" onclick="window.history.back()">← Panel</button>
+      <button class="btn btn-save" onclick="guardarRegistro()">💾 Guardar Registro</button>
+      <button class="btn btn-print" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+      <button class="btn btn-new" onclick="nuevoFormato()">➕ Nuevo Formato</button>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <!-- Formulario de Captura -->
+    <div class="form-panel">
+      <h2>Datos de Valoración Psicológica</h2>
+
+      <div class="section-label">1. Datos del Evaluado</div>
+      <div class="form-group">
+        <label>Nombre Completo del Elemento *</label>
+        <input type="text" id="inNombre" placeholder="Ej. Laura Gómez Hernández" oninput="actualizarVista()">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>CURP / CUIP *</label>
+          <input type="text" id="inCurp" placeholder="Clave única" oninput="actualizarVista()">
+        </div>
+        <div class="form-group">
+          <label>No. de Empleado</label>
+          <input type="text" id="inEmpleado" placeholder="Ej. EMP-089" oninput="actualizarVista()">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Escolaridad</label>
+          <select id="inEscolaridad" onchange="actualizarVista()">
+            <option value="Secundaria">Secundaria</option>
+            <option value="Bachillerato / Preparatoria" selected>Bachillerato / Preparatoria</option>
+            <option value="Carrera Técnica">Carrera Técnica</option>
+            <option value="Licenciatura">Licenciatura</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Fecha de Evaluación *</label>
+          <input type="date" id="inFecha" onchange="actualizarVista()">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Puesto / Categoría Operativa</label>
+        <select id="inPuesto" onchange="actualizarVista()">
+          <option value="Guardia de Seguridad Intramuros">Guardia de Seguridad Intramuros</option>
+          <option value="Custodio de Valores / Traslado">Custodio de Valores / Traslado</option>
+          <option value="Monitorista CCTV / Centro de Control">Monitorista CCTV / Centro de Control</option>
+          <option value="Supervisor Operativo">Supervisor Operativo</option>
+        </select>
+      </div>
+
+      <div class="section-label">2. Batería Psicométrica Aplicada</div>
+      <div class="checkbox-grid" id="pruebasGrid">
+        <label class="chk-item"><input type="checkbox" value="Test de Matrices Progresivas de Raven" checked onchange="actualizarVista()"> Raven (CI)</label>
+        <label class="chk-item"><input type="checkbox" value="Test Proyectivo de Machover (Figura Humana)" checked onchange="actualizarVista()"> Machover</label>
+        <label class="chk-item"><input type="checkbox" value="Técnica Cleaver (Comportamiento Laboral)" checked onchange="actualizarVista()"> Cleaver</label>
+        <label class="chk-item"><input type="checkbox" value="Inventario Multifásico MMPI-2" onchange="actualizarVista()"> MMPI-2</label>
+        <label class="chk-item"><input type="checkbox" value="Frases Incompletas de Sacks" checked onchange="actualizarVista()"> Sacks</label>
+        <label class="chk-item"><input type="checkbox" value="Entrevista Clínica Estructurada" checked onchange="actualizarVista()"> Entrevista</label>
+      </div>
+
+      <div class="section-label">3. Indicadores Psicolaborales</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nivel Intelectual / Juicio</label>
+          <select id="rasgoJuicio" onchange="actualizarVista()">
+            <option value="Término Medio / Adecuado">Término Medio / Adecuado</option>
+            <option value="Superior al Término Medio">Superior al Término Medio</option>
+            <option value="Inferior / Deficiente">Inferior / Deficiente</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Control de Impulsos</label>
+          <select id="rasgoImpulsos" onchange="actualizarVista()">
+            <option value="Adecuado / Estable">Adecuado / Estable</option>
+            <option value="Moderado (Observación)">Moderado (Observación)</option>
+            <option value="Bajo / Impulsivo">Bajo / Impulsivo</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tolerancia a la Frustración</label>
+          <select id="rasgoFrustracion" onchange="actualizarVista()">
+            <option value="Adecuada para el puesto">Adecuada para el puesto</option>
+            <option value="Limitada bajo presión">Limitada bajo presión</option>
+            <option value="Intolerancia severa">Intolerancia severa</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Apego a Normas y Autoridad</label>
+          <select id="rasgoNormas" onchange="actualizarVista()">
+            <option value="Favorable / Disciplinado">Favorable / Disciplinado</option>
+            <option value="Reticente / Deficiente">Reticente / Deficiente</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Síntesis Diagnóstica / Impresión Clínica</label>
+        <textarea id="inSintesis" rows="3" oninput="actualizarVista()">Evaluado orientado en tiempo, espacio y persona. Presenta estabilidad emocional, adecuado control de impulsos, juicio conservado y apego a normas institucionales, sin indicadores clínicos de psicopatología que interfieran con las labores de vigilancia y seguridad privada.</textarea>
+      </div>
+      <div class="form-group">
+        <label>Dictamen Psicológico Final *</label>
+        <select id="stDictamen" onchange="actualizarVista()">
+          <option value="APTO">APTO PSICOLÓGICAMENTE</option>
+          <option value="APTO CON OBSERVACIONES">APTO CON OBSERVACIONES</option>
+          <option value="NO APTO">NO APTO PSICOLÓGICAMENTE</option>
+        </select>
+      </div>
+
+      <div class="section-label">4. Especialista Responsable</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre del Psicólogo(a) *</label>
+          <input type="text" id="inPsicologo" placeholder="Lic. Nombre Completo" oninput="actualizarVista()">
+        </div>
+        <div class="form-group">
+          <label>Cédula Profesional *</label>
+          <input type="text" id="inCedula" placeholder="No. Cédula" oninput="actualizarVista()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista Previa del Documento Oficial -->
+    <div class="document-sheet" id="documentoImprimible">
+      <div class="doc-header">
+        <div>
+          <h1>Constancia de Evaluación Psicológica y Aptitud Mental</h1>
+          <div class="doc-subtitle">DADIRUGES S.A. DE C.V. • ELEMSEGPRIV • Elemenxium Seguridad Privada • CDMX</div>
+        </div>
+        <div class="folio-box" id="outFolio">PSI-0001</div>
+      </div>
+
+      <div class="doc-date" id="outFechaTexto">Ciudad de México, a ____ de __________ de 2026.</div>
+
+      <p style="margin-top:0;">
+        Por medio de la presente, el(la) suscrito(a) Licenciado(a) en Psicología, legalmente autorizado(a) para ejercer su profesión, hace constar que practicó la evaluación psicométrica y entrevista clínica correspondiente al siguiente elemento operativo:
+      </p>
+
+      <table class="info-grid">
+        <tr>
+          <td class="info-label">Elemento:</td>
+          <td colspan="3"><strong id="outNombre">[NOMBRE COMPLETO DEL ELEMENTO]</strong></td>
+        </tr>
+        <tr>
+          <td class="info-label">CURP / CUIP:</td>
+          <td id="outCurp">[CURP / CUIP]</td>
+          <td class="info-label">No. Empleado:</td>
+          <td id="outEmpleado">[NO. EMPLEADO]</td>
+        </tr>
+        <tr>
+          <td class="info-label">Escolaridad:</td>
+          <td id="outEscolaridad">Bachillerato / Preparatoria</td>
+          <td class="info-label">Puesto:</td>
+          <td id="outPuesto">Guardia de Seguridad Intramuros</td>
+        </tr>
+      </table>
+
+      <div class="doc-section-title">I. Batería de Pruebas Psicométricas y Técnicas Aplicadas</div>
+      <div id="outPruebas" style="border:1px solid #cbd5e1; padding:8px 10px; background:#f8fafc; font-size:0.82rem; margin-bottom:12px;">
+        • Test de Matrices Progresivas de Raven   • Test Proyectivo de Machover (Figura Humana)   • Técnica Cleaver (Comportamiento Laboral)   • Frases Incompletas de Sacks   • Entrevista Clínica Estructurada
+      </div>
+
+      <div class="doc-section-title">II. Resultados por Área de Competencia Psicolaboral</div>
+      <table class="eval-table">
+        <thead>
+          <tr>
+            <th style="width:36%;">Área / Rasgo Evaluado</th>
+            <th style="width:42%;">Nivel / Observación Clínica</th>
+            <th style="width:22%;">Valoración</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Capacidad Intelectual y Juicio</strong></td>
+            <td id="outJuicio">Término Medio / Adecuado</td>
+            <td><span class="badge-status st-apto" id="bdgJuicio">FAVORABLE</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. Control de Impulsos y Emociones</strong></td>
+            <td id="outImpulsos">Adecuado / Estable</td>
+            <td><span class="badge-status st-apto" id="bdgImpulsos">FAVORABLE</span></td>
+          </tr>
+          <tr>
+            <td><strong>3. Tolerancia a la Frustración y Estrés</strong></td>
+            <td id="outFrustracion">Adecuada para el puesto</td>
+            <td><span class="badge-status st-apto" id="bdgFrustracion">FAVORABLE</span></td>
+          </tr>
+          <tr>
+            <td><strong>4. Apego a Normas y Figura de Autoridad</strong></td>
+            <td id="outNormas">Favorable / Disciplinado</td>
+            <td><span class="badge-status st-apto" id="bdgNormas">FAVORABLE</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="doc-section-title">III. Síntesis Diagnóstica e Impresión Clínica</div>
+      <div id="outSintesis" style="border:1px solid #cbd5e1; padding:10px; text-align:justify; font-size:0.83rem; margin-bottom:12px;">
+        Evaluado orientado en tiempo, espacio y persona. Presenta estabilidad emocional, adecuado control de impulsos, juicio conservado y apego a normas institucionales, sin indicadores clínicos de psicopatología que interfieran con las labores de vigilancia y seguridad privada.
+      </div>
+
+      <div class="dictamen-banner">
+        <span id="outDictamenFinal" style="color: #166534;">DICTAMEN PSICOLÓGICO: APTO PARA DESEMPEÑAR FUNCIONES DE SEGURIDAD PRIVADA</span>
+      </div>
+
+      <p class="legal-note">
+        La presente constancia se expide a solicitud de <strong>DADIRUGES S.A. DE C.V. (ELEMSEGPRIV)</strong> en cumplimiento a la Ley de Seguridad Privada para la Ciudad de México. La información contenida es estrictamente confidencial y forma parte del expediente laboral del elemento. Vigencia recomendada: 6 meses a partir de su expedición.
+      </p>
+
+      <div class="signatures-row">
+        <div class="sig-box">
+          <strong id="outPsicologo">[NOMBRE DEL PSICÓLOGO(A)]</strong><br>
+          Psicólogo(a) Evaluador(a)<br>
+          Céd. Prof.: <span id="outCedula">[CÉDULA]</span>
+        </div>
+        <div class="sig-box">
+          <strong id="outNombreFirma">[NOMBRE DEL ELEMENTO]</strong><br>
+          Firma de Conformidad del Evaluado<br>
+          (Huella Pulgar Derecho)
+        </div>
+        <div class="sig-box">
+          <strong>Recursos Humanos / Operaciones</strong><br>
+          Recibió y Validó Expediente<br>
+          DADIRUGES S.A. DE C.V.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historial Inferior -->
+  <div class="history-panel">
+    <h3 style="margin-top:0; font-size:1rem; color:var(--primary);">
+      Historial de Evaluaciones Psicológicas (<span id="countHistorial">0</span>)
+    </h3>
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Folio</th>
+          <th>Elemento</th>
+          <th>CURP / CUIP</th>
+          <th>Dictamen</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaHistorial">
+        <tr>
+          <td colspan="6" style="text-align:center; color:#64748b;">No hay registros guardados aún.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e3a8a;
+      --accent: #059669;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --bg: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #1e293b;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); zoom:75%;}
+
+    /* Barra Superior */
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .topbar-title { font-weight: 700; font-size: 1rem; }
+    .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-panel { background: #334155; color: #fff; }
+    .btn-save { background: var(--accent); color: #fff; }
+    .btn-print { background: #2563eb; color: #fff; }
+    .btn-new { background: #475569; color: #fff; }
+
+    /* Contenedor Principal */
+    .main-layout {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 15px;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 960px) { .main-layout { grid-template-columns: 1fr; } }
+
+    /* Formulario Izquierdo */
+    .form-panel {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      height: fit-content;
+    }
+    .form-panel h2 {
+      margin: 0 0 15px;
+      font-size: 1.05rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 8px;
+    }
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 15px 0 8px;
+      letter-spacing: 0.5px;
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 3px; color: #334155; }
+    input, select, textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.85rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--secondary); }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f8fafc;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+    }
+    .chk-item { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 500; cursor: pointer; }
+    .chk-item input { width: auto; margin: 0; }
+
+    /* Documento Oficial */
+    .document-sheet {
+      background: #fff;
+      padding: 35px 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 15px;
+    }
+    .doc-header h1 { margin: 0; font-size: 1.15rem; color: var(--primary); text-transform: uppercase; }
+    .doc-subtitle { font-size: 0.78rem; color: #475569; font-weight: 600; margin-top: 3px; }
+    .folio-box {
+      border: 1.5px solid var(--primary);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--primary);
+      background: #f8fafc;
+    }
+    .doc-date { text-align: right; font-size: 0.82rem; margin-bottom: 12px; }
+
+    .info-grid, .eval-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+    }
+    .info-grid td, .eval-table td, .eval-table th {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+    }
+    .info-label { background: #f1f5f9; font-weight: 700; width: 20%; color: #1e293b; }
+    .eval-table th { background: #f1f5f9; text-align: left; }
+
+    .doc-section-title {
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 14px 0 8px;
+    }
+
+    .badge-status {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      display: inline-block;
+    }
+    .st-apto { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .st-no-apto { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .st-obs { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+    .dictamen-banner {
+      border: 2px solid var(--primary);
+      padding: 12px;
+      text-align: center;
+      border-radius: 6px;
+      margin: 15px 0;
+      background: #f8fafc;
+    }
+    .dictamen-banner span { font-size: 1.02rem; font-weight: 800; letter-spacing: 0.4px; }
+
+    .legal-note { font-size: 0.74rem; color: #475569; text-align: justify; margin-top: 10px; }
+
+    .signatures-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      margin-top: 45px;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+    .sig-box { border-top: 1px solid #334155; padding-top: 5px; }
+
+    /* Historial Inferior */
+    .history-panel {
+      max-width: 1200px;
+      margin: 20px auto 40px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .history-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
+    .history-table th, .history-table td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+    .history-table th { background: #f8fafc; }
+
+    @media print {
+      body { background: #fff; }
+      .topbar, .form-panel, .history-panel, .no-print { display: none !important; }
+      .main-layout { display: block; margin: 0; padding: 0; max-width: 100%; }
+      .document-sheet { box-shadow: none; border: none; padding: 0; width: 100%; }
+    }
+  </style>
+  <script>
+    const STORAGE_KEY = 'elemsegpriv_evaluaciones_psicologicas';
+    let folioActual = 'PSI-0001';
+
+    document.getElementById('inFecha').valueAsDate = new Date();
+
+    function generarSiguienteFolio() {
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      folioActual = 'PSI-' + String(registros.length + 1).padStart(4, '0');
+      document.getElementById('outFolio').textContent = folioActual;
+    }
+
+    function formatearFechaLarga(fechaStr) {
+      if (!fechaStr) return 'Ciudad de México, a ____ de __________ de 2026.';
+      const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+      const [anio, mes, dia] = fechaStr.split('-');
+      return `Ciudad de México, a ${parseInt(dia)} de ${meses[parseInt(mes) - 1]} de ${anio}.`;
+    }
+
+    function actualizarBadgeRasgo(idBadge, valor) {
+      const el = document.getElementById(idBadge);
+      if (valor.includes('Deficiente') || valor.includes('Bajo') || valor.includes('severa') || valor.includes('Reticente')) {
+        el.textContent = 'DESFAVORABLE';
+        el.className = 'badge-status st-no-apto';
+      } else if (valor.includes('Moderado') || valor.includes('Limitada')) {
+        el.textContent = 'OBSERVACIÓN';
+        el.className = 'badge-status st-obs';
+      } else {
+        el.textContent = 'FAVORABLE';
+        el.className = 'badge-status st-apto';
+      }
+    }
+
+    function actualizarVista() {
+      const nombre = document.getElementById('inNombre').value.trim() || '[NOMBRE COMPLETO DEL ELEMENTO]';
+      const curp = document.getElementById('inCurp').value.trim().toUpperCase() || '[CURP / CUIP]';
+      const emp = document.getElementById('inEmpleado').value.trim() || '[NO. EMPLEADO]';
+
+      document.getElementById('outNombre').textContent = nombre.toUpperCase();
+      document.getElementById('outNombreFirma').textContent = nombre.toUpperCase();
+      document.getElementById('outCurp').textContent = curp;
+      document.getElementById('outEmpleado').textContent = emp;
+      document.getElementById('outEscolaridad').textContent = document.getElementById('inEscolaridad').value;
+      document.getElementById('outPuesto').textContent = document.getElementById('inPuesto').value;
+      document.getElementById('outFechaTexto').textContent = formatearFechaLarga(document.getElementById('inFecha').value);
+
+      const checks = Array.from(document.querySelectorAll('#pruebasGrid input:checked')).map(c => '• ' + c.value);
+      document.getElementById('outPruebas').textContent = checks.length > 0 ? checks.join('   ') : 'Ninguna prueba seleccionada.';
+
+      const juicio = document.getElementById('rasgoJuicio').value;
+      const impulsos = document.getElementById('rasgoImpulsos').value;
+      const frustracion = document.getElementById('rasgoFrustracion').value;
+      const normas = document.getElementById('rasgoNormas').value;
+
+      document.getElementById('outJuicio').textContent = juicio;
+      document.getElementById('outImpulsos').textContent = impulsos;
+      document.getElementById('outFrustracion').textContent = frustracion;
+      document.getElementById('outNormas').textContent = normas;
+
+      actualizarBadgeRasgo('bdgJuicio', juicio);
+      actualizarBadgeRasgo('bdgImpulsos', impulsos);
+      actualizarBadgeRasgo('bdgFrustracion', frustracion);
+      actualizarBadgeRasgo('bdgNormas', normas);
+
+      document.getElementById('outSintesis').textContent = document.getElementById('inSintesis').value;
+      document.getElementById('outPsicologo').textContent = document.getElementById('inPsicologo').value.trim() || '[NOMBRE DEL PSICÓLOGO(A)]';
+      document.getElementById('outCedula').textContent = document.getElementById('inCedula').value.trim() || '[CÉDULA]';
+
+      const dict = document.getElementById('stDictamen').value;
+      const elFinal = document.getElementById('outDictamenFinal');
+      if (dict === 'NO APTO') {
+        elFinal.textContent = 'DICTAMEN PSICOLÓGICO: NO APTO PARA FUNCIONES DE SEGURIDAD PRIVADA';
+        elFinal.style.color = '#991b1b';
+      } else if (dict === 'APTO CON OBSERVACIONES') {
+        elFinal.textContent = 'DICTAMEN PSICOLÓGICO: APTO CON OBSERVACIONES Y SEGUIMIENTO';
+        elFinal.style.color = '#92400e';
+      } else {
+        elFinal.textContent = 'DICTAMEN PSICOLÓGICO: APTO PARA DESEMPEÑAR FUNCIONES DE SEGURIDAD PRIVADA';
+        elFinal.style.color = '#166534';
+      }
+    }
+
+    function guardarRegistro() {
+      const nombre = document.getElementById('inNombre').value.trim();
+      const curp = document.getElementById('inCurp').value.trim();
+      if (!nombre || !curp) {
+        alert('Por favor ingresa el Nombre Completo y CURP/CUIP del elemento.');
+        return;
+      }
+
+      const pruebasSeleccionadas = Array.from(document.querySelectorAll('#pruebasGrid input:checked')).map(c => c.value);
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+      registros.unshift({
+        folio: folioActual,
+        nombre: nombre.toUpperCase(),
+        curp: curp.toUpperCase(),
+        dictamen: document.getElementById('stDictamen').value,
+        fecha: document.getElementById('inFecha').value,
+        data: {
+          empleado: document.getElementById('inEmpleado').value,
+          escolaridad: document.getElementById('inEscolaridad').value,
+          puesto: document.getElementById('inPuesto').value,
+          pruebas: pruebasSeleccionadas,
+          juicio: document.getElementById('rasgoJuicio').value,
+          impulsos: document.getElementById('rasgoImpulsos').value,
+          frustracion: document.getElementById('rasgoFrustracion').value,
+          normas: document.getElementById('rasgoNormas').value,
+          sintesis: document.getElementById('inSintesis').value,
+          psicologo: document.getElementById('inPsicologo').value,
+          cedula: document.getElementById('inCedula').value
+        }
+      });
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+      renderHistorial();
+      alert(`Evaluación Psicológica ${folioActual} guardada correctamente.`);
+      generarSiguienteFolio();
+    }
+
+    function renderHistorial() {
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      document.getElementById('countHistorial').textContent = registros.length;
+      const tbody = document.getElementById('tablaHistorial');
+
+      if (registros.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b;">No hay registros guardados aún.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = registros.map((r, idx) => `
+        <tr>
+          <td><strong>${r.folio}</strong></td>
+          <td>${r.nombre}</td>
+          <td>${r.curp}</td>
+          <td><span class="badge-status ${r.dictamen === 'NO APTO' ? 'st-no-apto' : (r.dictamen.includes('OBSERVACIONES') ? 'st-obs' : 'st-apto')}">${r.dictamen}</span></td>
+          <td>${r.fecha}</td>
+          <td>
+            <button class="btn btn-print" style="padding:4px 8px; font-size:0.75rem;" onclick="cargarRegistro(${idx})">Ver</button>
+            <button class="btn" style="padding:4px 8px; font-size:0.75rem; background:#dc2626; color:#fff;" onclick="eliminarRegistro(${idx})">Eliminar</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function cargarRegistro(idx) {
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const r = registros[idx];
+      if (!r) return;
+
+      folioActual = r.folio;
+      document.getElementById('outFolio').textContent = r.folio;
+      document.getElementById('inNombre').value = r.nombre;
+      document.getElementById('inCurp').value = r.curp;
+      document.getElementById('inFecha').value = r.fecha;
+      document.getElementById('stDictamen').value = r.dictamen;
+
+      const d = r.data;
+      document.getElementById('inEmpleado').value = d.empleado || '';
+      document.getElementById('inEscolaridad').value = d.escolaridad || 'Bachillerato / Preparatoria';
+      document.getElementById('inPuesto').value = d.puesto || 'Guardia de Seguridad Intramuros';
+      document.getElementById('rasgoJuicio').value = d.juicio || 'Término Medio / Adecuado';
+      document.getElementById('rasgoImpulsos').value = d.impulsos || 'Adecuado / Estable';
+      document.getElementById('rasgoFrustracion').value = d.frustracion || 'Adecuada para el puesto';
+      document.getElementById('rasgoNormas').value = d.normas || 'Favorable / Disciplinado';
+      document.getElementById('inSintesis').value = d.sintesis || '';
+      document.getElementById('inPsicologo').value = d.psicologo || '';
+      document.getElementById('inCedula').value = d.cedula || '';
+
+      document.querySelectorAll('#pruebasGrid input').forEach(chk => {
+        chk.checked = (d.pruebas || []).includes(chk.value);
+      });
+
+      actualizarVista();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function eliminarRegistro(idx) {
+      if (!confirm('¿Eliminar esta evaluación psicológica del historial?')) return;
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      registros.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+      renderHistorial();
+    }
+
+    function nuevoFormato() {
+      document.getElementById('inNombre').value = '';
+      document.getElementById('inCurp').value = '';
+      document.getElementById('inEmpleado').value = '';
+      document.getElementById('inFecha').valueAsDate = new Date();
+      generarSiguienteFolio();
+      actualizarVista();
+    }
+
+    generarSiguienteFolio();
+    actualizarVista();
+    renderHistorial();
+  </script>
+</body>
+</html>

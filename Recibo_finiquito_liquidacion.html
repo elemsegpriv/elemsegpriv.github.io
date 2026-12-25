@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Recibo de finiquito - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv da recibo de finiquito y liquidacion laboral ante RH."/>  
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Recibo_finiquito_liquidacion">
+    <meta property="og:title" content="Recibo de finiquito - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv da recibo de finiquito y liquidacion laboral ante RH.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Recibo_finiquito_liquidacion">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Elemsegpriv da recibo de finiquito y liquidacion laboral ante RH.">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Recibo_finiquito_liquidacion">
+    <meta name="twitter:title" content="Recibo de finiquito - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv da recibo de finiquito y liquidacion laboral ante RH.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+<div class="container">
+  <div class="toolbar no-print">
+    <div class="toolbar-group">
+      <button class="btn btn-secondary" onclick="window.history.back()">← Panel</button>
+      <button class="btn btn-primary" onclick="guardarFiniquito()">💾 Guardar Finiquito</button>
+      <button class="btn btn-secondary" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+      <button class="btn btn-secondary" onclick="limpiarFormulario()">➕ Nuevo Cálculo</button>
+    </div>
+    <div class="toolbar-group">
+      <button class="btn btn-accent" onclick="exportarCSV()">📊 Exportar CSV</button>
+    </div>
+  </div>
+
+  <!-- Calculadora de Parámetros -->
+  <div class="calc-card no-print">
+    <div class="calc-title">Parámetros para Cálculo de Finiquito (LFT México)</div>
+    <div class="grid">
+      <div class="form-group">
+        <label>Nombre Completo del Elemento *</label>
+        <input type="text" id="inNombre" placeholder="Nombre(s) y Apellidos" oninput="calcularFiniquito()" />
+      </div>
+      <div class="form-group">
+        <label>No. Empleado / RFC / CURP</label>
+        <input type="text" id="inId" placeholder="Ej. EMP-102" oninput="calcularFiniquito()" />
+      </div>
+      <div class="form-group">
+        <label>Servicio Asignado *</label>
+        <input type="text" id="inServicio" placeholder="Ej. Residencial Lomas" oninput="calcularFiniquito()" />
+      </div>
+      <div class="form-group">
+        <label>Motivo de Baja</label>
+        <select id="inMotivo" onchange="calcularFiniquito()">
+          <option value="Renuncia Voluntaria">Renuncia Voluntaria</option>
+          <option value="Término de Contrato">Término de Contrato</option>
+          <option value="Rescisión Justificada (Art. 47 LFT)">Rescisión Justificada (Art. 47 LFT)</option>
+          <option value="Mutuo Consentimiento">Mutuo Consentimiento</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Fecha de Ingreso *</label>
+        <input type="date" id="inIngreso" onchange="calcularFiniquito()" />
+      </div>
+      <div class="form-group">
+        <label>Fecha de Baja *</label>
+        <input type="date" id="inBaja" onchange="calcularFiniquito()" />
+      </div>
+      <div class="form-group">
+        <label>Salario Diario ($ MXN) *</label>
+        <input type="number" id="inSalario" step="0.01" min="0" value="350.00" oninput="calcularFiniquito()" />
+      </div>
+      <div class="form-group">
+        <label>Días Laborados Pendientes de Pago</label>
+        <input type="number" id="inDiasPendientes" step="0.5" min="0" value="0" oninput="calcularFiniquito()" />
+      </div>
+      <div class="form-group">
+        <label>Días de Aguinaldo Anual (Ley: 15)</label>
+        <input type="number" id="inDiasAguinaldo" min="15" value="15" oninput="calcularFiniquito()" />
+      </div>
+      <div class="form-group">
+        <label>Días Vacaciones Pendientes Año Anterior</label>
+        <input type="number" id="inVacAnteriores" step="0.5" min="0" value="0" oninput="calcularFiniquito()" />
+      </div>
+      <div class="form-group">
+        <label>Descuento Uniforme / Equipo No Devuelto ($)</label>
+        <input type="number" id="inDescEquipo" step="0.01" min="0" value="0" oninput="calcularFiniquito()" />
+      </div>
+      <div class="form-group">
+        <label>Otros Descuentos / Préstamos ($)</label>
+        <input type="number" id="inDescOtros" step="0.01" min="0" value="0" oninput="calcularFiniquito()" />
+      </div>
+      <div class="form-group">
+        <label>Forma de Pago</label>
+        <select id="inFormaPago" onchange="calcularFiniquito()">
+          <option value="Transferencia Electrónica">Transferencia Electrónica</option>
+          <option value="Efectivo">Efectivo</option>
+          <option value="Cheque Nominativo">Cheque Nominativo</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Estado de Entrega de Equipo</label>
+        <select id="inEstadoEquipo" onchange="calcularFiniquito()">
+          <option value="Entregó uniforme completo y equipo operativo sin adeudos.">Entrega completa sin adeudos</option>
+          <option value="Con faltante de uniforme/equipo descontado en este finiquito.">Con faltante de uniforme/equipo</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recibo Formal Imprimible -->
+  <div class="receipt-sheet">
+    <div class="receipt-header">
+      <div>
+        <h2>RECIBO DE FINIQUITO Y LIQUIDACIÓN LABORAL</h2>
+        <p>DADIRUGES S.A. DE C.V. • ELEMSEGPRIV • Elemenxium Seguridad Privada • CDMX</p>
+      </div>
+      <div class="folio-tag" id="outFolio">FIN-0001</div>
+    </div>
+
+    <div class="meta-grid">
+      <div><strong>Elemento:</strong> <span id="outNombre">[NOMBRE DEL ELEMENTO]</span></div>
+      <div><strong>No. Empleado:</strong> <span id="outId">[ID]</span></div>
+      <div><strong>Servicio:</strong> <span id="outServicio">[SERVICIO]</span></div>
+      <div><strong>Motivo de Baja:</strong> <span id="outMotivo">Renuncia Voluntaria</span></div>
+      <div><strong>Fecha de Ingreso:</strong> <span id="outIngreso">--/--/----</span></div>
+      <div><strong>Fecha de Baja:</strong> <span id="outBaja">--/--/----</span></div>
+      <div><strong>Antigüedad:</strong> <span id="outAntiguedad">0 años, 0 días</span></div>
+      <div><strong>Salario Diario:</strong> <span id="outSalario">$0.00 MXN</span></div>
+    </div>
+
+    <p class="legal-intro">
+      Recibí de <strong>DADIRUGES S.A. DE C.V.</strong> la cantidad neta abajo señalada por concepto de <strong>FINIQUITO TOTAL</strong> derivado de la terminación de la relación laboral, cubriendo todas y cada una de las prestaciones ordinarias y extraordinarias devengadas hasta la fecha de mi baja conforme a la Ley Federal del Trabajo:
+    </p>
+
+    <table class="breakdown-table">
+      <thead>
+        <tr>
+          <th>Concepto</th>
+          <th>Base / Días Proporcionales</th>
+          <th class="num">Importe (MXN)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Salarios devengados pendientes de pago</td>
+          <td id="detDiasPend">0.00 días</td>
+          <td class="num" id="valDiasPend">$0.00</td>
+        </tr>
+        <tr>
+          <td>Aguinaldo proporcional del año en curso</td>
+          <td id="detAguinaldo">0.00 días</td>
+          <td class="num" id="valAguinaldo">$0.00</td>
+        </tr>
+        <tr>
+          <td>Vacaciones proporcionales (Tabla LFT vigente)</td>
+          <td id="detVacaciones">0.00 días</td>
+          <td class="num" id="valVacaciones">$0.00</td>
+        </tr>
+        <tr>
+          <td>Vacaciones pendientes de periodos anteriores</td>
+          <td id="detVacAnt">0.00 días</td>
+          <td class="num" id="valVacAnt">$0.00</td>
+        </tr>
+        <tr>
+          <td>Prima vacacional (25% sobre vacaciones)</td>
+          <td>25% de vacaciones totales</td>
+          <td class="num" id="valPrimaVac">$0.00</td>
+        </tr>
+        <tr class="sub-row">
+          <td colspan="2">TOTAL PERCEPCIONES BRUTAS</td>
+          <td class="num" id="valBruto">$0.00</td>
+        </tr>
+        <tr class="deduction-row">
+          <td>Deducción: Uniforme / Equipo táctico no devuelto</td>
+          <td>Inventario operativo</td>
+          <td class="num" id="valDescEquipo">-$0.00</td>
+        </tr>
+        <tr class="deduction-row">
+          <td>Deducción: Adelantos / Préstamos / Otros</td>
+          <td>Control interno</td>
+          <td class="num" id="valDescOtros">-$0.00</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="2">NETO A PAGAR AL ELEMENTO (<span id="outFormaPago">Transferencia Electrónica</span>)</td>
+          <td class="num" id="valNeto">$0.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="equipment-box">
+      <strong>Observaciones de Inventario y Conformidad:</strong>
+      <p id="outEstadoEquipo" style="margin: 4px 0 8px;">Entregó uniforme completo y equipo operativo sin adeudos.</p>
+      <p style="font-size: 0.82rem; color: #374151;">
+        Al firmar el presente recibo, manifiesto mi absoluta conformidad con las cantidades y cálculos aquí detallados, otorgando el finiquito más amplio que en derecho proceda a <strong>DADIRUGES S.A. DE C.V.</strong> y no reservándome acción legal presente o futura por concepto laboral o de seguridad social.
+      </p>
+    </div>
+
+    <!-- Firmas y Huella -->
+    <div class="sign-area">
+      <div class="sign-block">
+        <div class="sign-line"></div>
+        <p><strong>RECIBÍ DE CONFORMIDAD</strong><br><span id="outFirmaNombre">[NOMBRE DEL ELEMENTO]</span><br>Firma del Elemento</p>
+      </div>
+
+      <div class="fingerprint-block">
+        <div class="fingerprint-box"></div>
+        <span>HUELLA PULGAR DERECHO</span>
+      </div>
+
+      <div class="sign-block">
+        <div class="sign-line"></div>
+        <p><strong>AUTORIZÓ Y PAGÓ</strong><br>Recursos Humanos / Administración<br>DADIRUGES S.A. DE C.V.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historial -->
+  <div class="history-card no-print">
+    <h3 style="color: var(--primary); font-size: 1rem;">Historial de Finiquitos Calculados (<span id="countFiniquitos">0</span>)</h3>
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Folio</th>
+          <th>Elemento</th>
+          <th>Servicio</th>
+          <th>Fecha Baja</th>
+          <th>Neto Pagado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaFiniquitos">
+        <tr><td colspan="6" style="text-align:center; color: var(--muted);">No hay finiquitos guardados aún.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+  <style>
+    :root {
+      --primary: #0f2942;
+      --primary-light: #1e4268;
+      --accent: #c59b27;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #d1d9e2;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --danger: #b91c1c;
+      --success: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; line-height: 1.45; zoom:75%;}
+    .container { max-width: 980px; margin: 0 auto; }
+
+    /* Barra superior */
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+      align-items: center; margin-bottom: 18px; background: var(--card);
+      padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border);
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      padding: 8px 14px; border: none; border-radius: 6px; cursor: pointer;
+      font-size: 0.9rem; font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-secondary { background: #e5e7eb; color: var(--text); }
+    .btn-secondary:hover { background: #d1d5db; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: #fee2e2; color: var(--danger); padding: 4px 9px; font-size: 0.8rem; }
+
+    /* Panel de Captura y Cálculo */
+    .calc-card {
+      background: var(--card); padding: 20px; border-radius: 8px;
+      border: 1px solid var(--border); margin-bottom: 22px;
+    }
+    .calc-title {
+      font-size: 1rem; font-weight: 700; color: var(--primary);
+      margin-bottom: 14px; border-bottom: 2px solid var(--border); padding-bottom: 6px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    label { font-size: 0.82rem; font-weight: 600; color: #374151; }
+    input, select {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: 5px; font-size: 0.9rem; background: #fff;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+
+    /* Recibo Imprimible */
+    .receipt-sheet {
+      background: #fff; padding: 36px 42px; border-radius: 8px;
+      border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-bottom: 24px; color: #111827;
+    }
+    .receipt-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      border-bottom: 2.5px solid var(--primary); padding-bottom: 12px; margin-bottom: 18px;
+    }
+    .receipt-header h2 { font-size: 1.2rem; color: var(--primary); }
+    .receipt-header p { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .folio-tag { font-family: monospace; font-weight: 700; color: var(--danger); font-size: 1rem; }
+
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 20px;
+      background: #f8fafc; padding: 12px 16px; border-radius: 6px;
+      border: 1px solid var(--border); margin-bottom: 18px; font-size: 0.88rem;
+    }
+    .meta-grid div strong { color: var(--primary); }
+
+    .legal-intro { text-align: justify; font-size: 0.9rem; margin-bottom: 16px; line-height: 1.55; }
+
+    /* Tabla de Desglose */
+    .breakdown-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.9rem; }
+    .breakdown-table th {
+      background: var(--primary); color: #fff; padding: 8px 12px; text-align: left; font-size: 0.85rem;
+    }
+    .breakdown-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+    .num { text-align: right; font-family: monospace; font-size: 0.95rem; }
+    .sub-row td { background: #f8fafc; font-weight: 700; }
+    .deduction-row td { color: var(--danger); }
+    .total-row td {
+      background: #eff6ff; color: var(--primary); font-weight: 800;
+      font-size: 1.05rem; border-top: 2px solid var(--primary); border-bottom: 2px solid var(--primary);
+    }
+
+    .equipment-box {
+      border: 1px solid var(--border); padding: 10px 14px; border-radius: 6px;
+      font-size: 0.85rem; margin-bottom: 16px; background: #fafafa;
+    }
+
+    /* Firmas y Huella */
+    .sign-area {
+      display: flex; justify-content: space-around; align-items: flex-end;
+      margin-top: 38px; gap: 24px; flex-wrap: wrap;
+    }
+    .sign-block { text-align: center; flex: 1; min-width: 220px; }
+    .sign-line { border-bottom: 1px solid #111827; height: 55px; margin-bottom: 6px; }
+    .sign-block p { font-size: 0.82rem; line-height: 1.35; }
+
+    .fingerprint-block { text-align: center; width: 105px; }
+    .fingerprint-box {
+      width: 90px; height: 108px; border: 1.5px solid #374151;
+      border-radius: 6px; margin: 0 auto 5px; background: #fafafa;
+    }
+    .fingerprint-block span { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+
+    /* Historial */
+    .history-card {
+      background: var(--card); padding: 20px; border-radius: 8px; border: 1px solid var(--border);
+    }
+    .history-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 10px; }
+    .history-table th, .history-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .history-table th { background: #f8fafc; color: var(--primary); }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .receipt-sheet { box-shadow: none; border: none; padding: 10px 20px; margin: 0; }
+    }
+  </style>
+<script>
+  const KEY_FINIQUITOS = 'elemsegpriv_finiquitos_v1';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const hoy = new Date().toISOString().split('T')[0];
+    document.getElementById('inBaja').value = hoy;
+    actualizarFolio();
+    calcularFiniquito();
+    renderTabla();
+  });
+
+  function formatoMoneda(num) {
+    return '$' + Number(num || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  // Tabla Vacaciones Dignas LFT México
+  function obtenerDiasVacacionesLFT(aniosCumplidos) {
+    const anio = Math.floor(aniosCumplidos) + 1;
+    if (anio <= 1) return 12;
+    if (anio === 2) return 14;
+    if (anio === 3) return 16;
+    if (anio === 4) return 18;
+    if (anio === 5) return 20;
+    if (anio >= 6 && anio <= 10) return 22;
+    if (anio >= 11 && anio <= 15) return 24;
+    if (anio >= 16 && anio <= 20) return 26;
+    if (anio >= 21 && anio <= 25) return 28;
+    return 30;
+  }
+
+  function calcularFiniquito() {
+    const nombre = document.getElementById('inNombre').value.trim().toUpperCase() || '[NOMBRE DEL ELEMENTO]';
+    const id = document.getElementById('inId').value.trim().toUpperCase() || '[ID]';
+    const servicio = document.getElementById('inServicio').value.trim() || '[SERVICIO]';
+    const motivo = document.getElementById('inMotivo').value;
+    const ingresoStr = document.getElementById('inIngreso').value;
+    const bajaStr = document.getElementById('inBaja').value;
+    const salario = parseFloat(document.getElementById('inSalario').value) || 0;
+    const diasPend = parseFloat(document.getElementById('inDiasPendientes').value) || 0;
+    const diasAguiAnual = parseFloat(document.getElementById('inDiasAguinaldo').value) || 15;
+    const vacAnt = parseFloat(document.getElementById('inVacAnteriores').value) || 0;
+    const descEquipo = parseFloat(document.getElementById('inDescEquipo').value) || 0;
+    const descOtros = parseFloat(document.getElementById('inDescOtros').value) || 0;
+
+    document.getElementById('outNombre').textContent = nombre;
+    document.getElementById('outFirmaNombre').textContent = nombre;
+    document.getElementById('outId').textContent = id;
+    document.getElementById('outServicio').textContent = servicio;
+    document.getElementById('outMotivo').textContent = motivo;
+    document.getElementById('outIngreso').textContent = ingresoStr || '--/--/----';
+    document.getElementById('outBaja').textContent = bajaStr || '--/--/----';
+    document.getElementById('outSalario').textContent = formatoMoneda(salario) + ' MXN';
+    document.getElementById('outFormaPago').textContent = document.getElementById('inFormaPago').value;
+    document.getElementById('outEstadoEquipo').textContent = document.getElementById('inEstadoEquipo').value;
+
+    let diasAguiProp = 0;
+    let diasVacProp = 0;
+    let textoAntiguedad = '0 años, 0 días';
+
+    if (ingresoStr && bajaStr) {
+      const fIngreso = new Date(ingresoStr + 'T00:00:00');
+      const fBaja = new Date(bajaStr + 'T00:00:00');
+
+      if (fBaja >= fIngreso) {
+        const diffMs = fBaja - fIngreso;
+        const totalDiasLaborados = Math.floor(diffMs / (1000 * 60 * 60 * 24)) + 1;
+        const aniosCompletos = Math.floor(totalDiasLaborados / 365);
+        const diasSobrantesAnio = totalDiasLaborados % 365;
+        textoAntiguedad = `${aniosCompletos} año(s), ${diasSobrantesAnio} día(s)`;
+
+        // Aguinaldo proporcional en el año calendario de baja
+        const inicioAnioBaja = new Date(fBaja.getFullYear(), 0, 1);
+        const inicioCalculoAgui = fIngreso > inicioAnioBaja ? fIngreso : inicioAnioBaja;
+        const diasAnioActual = Math.floor((fBaja - inicioCalculoAgui) / (1000 * 60 * 60 * 24)) + 1;
+        diasAguiProp = (diasAnioActual / 365) * diasAguiAnual;
+
+        // Vacaciones proporcionales del aniversario en curso
+        const diasVacCorrespondientes = obtenerDiasVacacionesLFT(aniosCompletos);
+        diasVacProp = (diasSobrantesAnio / 365) * diasVacCorrespondientes;
+      }
+    }
+
+    document.getElementById('outAntiguedad').textContent = textoAntiguedad;
+
+    const pagoDiasPend = diasPend * salario;
+    const pagoAguinaldo = diasAguiProp * salario;
+    const pagoVacaciones = diasVacProp * salario;
+    const pagoVacAnt = vacAnt * salario;
+    const pagoPrimaVac = (pagoVacaciones + pagoVacAnt) * 0.25;
+    const bruto = pagoDiasPend + pagoAguinaldo + pagoVacaciones + pagoVacAnt + pagoPrimaVac;
+    const neto = Math.max(0, bruto - descEquipo - descOtros);
+
+    document.getElementById('detDiasPend').textContent = `${diasPend.toFixed(2)} días`;
+    document.getElementById('valDiasPend').textContent = formatoMoneda(pagoDiasPend);
+
+    document.getElementById('detAguinaldo').textContent = `${diasAguiProp.toFixed(2)} días`;
+    document.getElementById('valAguinaldo').textContent = formatoMoneda(pagoAguinaldo);
+
+    document.getElementById('detVacaciones').textContent = `${diasVacProp.toFixed(2)} días`;
+    document.getElementById('valVacaciones').textContent = formatoMoneda(pagoVacaciones);
+
+    document.getElementById('detVacAnt').textContent = `${vacAnt.toFixed(2)} días`;
+    document.getElementById('valVacAnt').textContent = formatoMoneda(pagoVacAnt);
+
+    document.getElementById('valPrimaVac').textContent = formatoMoneda(pagoPrimaVac);
+    document.getElementById('valBruto').textContent = formatoMoneda(bruto);
+    document.getElementById('valDescEquipo').textContent = '-' + formatoMoneda(descEquipo);
+    document.getElementById('valDescOtros').textContent = '-' + formatoMoneda(descOtros);
+    document.getElementById('valNeto').textContent = formatoMoneda(neto);
+
+    return neto;
+  }
+
+  function obtenerRegistros() {
+    return JSON.parse(localStorage.getItem(KEY_FINIQUITOS) || '[]');
+  }
+
+  function actualizarFolio() {
+    const lista = obtenerRegistros();
+    document.getElementById('outFolio').textContent = 'FIN-' + String(lista.length + 1).padStart(4, '0');
+  }
+
+  function guardarFiniquito() {
+    const nombre = document.getElementById('inNombre').value.trim();
+    const servicio = document.getElementById('inServicio').value.trim();
+    const ingreso = document.getElementById('inIngreso').value;
+    const baja = document.getElementById('inBaja').value;
+
+    if (!nombre || !servicio || !ingreso || !baja) {
+      alert('Completa Nombre, Servicio, Fecha de Ingreso y Fecha de Baja antes de guardar.');
+      return;
+    }
+
+    const neto = calcularFiniquito();
+    const registro = {
+      folio: document.getElementById('outFolio').textContent,
+      nombre: nombre.toUpperCase(),
+      id: document.getElementById('inId').value.trim(),
+      servicio,
+      motivo: document.getElementById('inMotivo').value,
+      ingreso,
+      baja,
+      salario: document.getElementById('inSalario').value,
+      diasPend: document.getElementById('inDiasPendientes').value,
+      diasAgui: document.getElementById('inDiasAguinaldo').value,
+      vacAnt: document.getElementById('inVacAnteriores').value,
+      descEquipo: document.getElementById('inDescEquipo').value,
+      descOtros: document.getElementById('inDescOtros').value,
+      formaPago: document.getElementById('inFormaPago').value,
+      estadoEquipo: document.getElementById('inEstadoEquipo').value,
+      neto
+    };
+
+    const lista = obtenerRegistros();
+    lista.unshift(registro);
+    localStorage.setItem(KEY_FINIQUITOS, JSON.stringify(lista));
+
+    alert(`Finiquito ${registro.folio} guardado correctamente.`);
+    renderTabla();
+    actualizarFolio();
+  }
+
+  function cargarFiniquito(idx) {
+    const r = obtenerRegistros()[idx];
+    if (!r) return;
+    document.getElementById('outFolio').textContent = r.folio;
+    document.getElementById('inNombre').value = r.nombre;
+    document.getElementById('inId').value = r.id;
+    document.getElementById('inServicio').value = r.servicio;
+    document.getElementById('inMotivo').value = r.motivo;
+    document.getElementById('inIngreso').value = r.ingreso;
+    document.getElementById('inBaja').value = r.baja;
+    document.getElementById('inSalario').value = r.salario;
+    document.getElementById('inDiasPendientes').value = r.diasPend;
+    document.getElementById('inDiasAguinaldo').value = r.diasAgui;
+    document.getElementById('inVacAnteriores').value = r.vacAnt;
+    document.getElementById('inDescEquipo').value = r.descEquipo;
+    document.getElementById('inDescOtros').value = r.descOtros;
+    document.getElementById('inFormaPago').value = r.formaPago;
+    document.getElementById('inEstadoEquipo').value = r.estadoEquipo;
+    calcularFiniquito();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function eliminarFiniquito(idx) {
+    if (!confirm('¿Eliminar este finiquito del historial?')) return;
+    const lista = obtenerRegistros();
+    lista.splice(idx, 1);
+    localStorage.setItem(KEY_FINIQUITOS, JSON.stringify(lista));
+    renderTabla();
+    actualizarFolio();
+  }
+
+  function limpiarFormulario() {
+    document.getElementById('inNombre').value = '';
+    document.getElementById('inId').value = '';
+    document.getElementById('inServicio').value = '';
+    document.getElementById('inIngreso').value = '';
+    document.getElementById('inDiasPendientes').value = '0';
+    document.getElementById('inVacAnteriores').value = '0';
+    document.getElementById('inDescEquipo').value = '0';
+    document.getElementById('inDescOtros').value = '0';
+    actualizarFolio();
+    calcularFiniquito();
+  }
+
+  function renderTabla() {
+    const lista = obtenerRegistros();
+    const tbody = document.getElementById('tablaFiniquitos');
+    document.getElementById('countFiniquitos').textContent = lista.length;
+
+    if (lista.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color: var(--muted);">No hay finiquitos guardados aún.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = lista.map((r, i) => `
+      <tr>
+        <td><strong>${r.folio}</strong></td>
+        <td>${r.nombre}</td>
+        <td>${r.servicio}</td>
+        <td>${r.baja}</td>
+        <td><strong>${formatoMoneda(r.neto)}</strong></td>
+        <td>
+          <button type="button" class="btn btn-secondary" style="padding:4px 8px; font-size:0.8rem;" onclick="cargarFiniquito(${i})">Ver</button>
+          <button type="button" class="btn btn-danger" onclick="eliminarFiniquito(${i})">✕</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function exportarCSV() {
+    const lista = obtenerRegistros();
+    if (lista.length === 0) {
+      alert('No hay registros para exportar.');
+      return;
+    }
+    const headers = ['Folio', 'Elemento', 'ID', 'Servicio', 'Motivo', 'Ingreso', 'Baja', 'Salario Diario', 'Neto Pagado'];
+    const rows = lista.map(r => [
+      r.folio, `"${r.nombre}"`, r.id, `"${r.servicio}"`, `"${r.motivo}"`, r.ingreso, r.baja, r.salario, r.neto.toFixed(2)
+    ]);
+    const csv = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Finiquitos_ELEMSEGPRIV_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+  }
+</script>
+
+</body>
+</html>
+

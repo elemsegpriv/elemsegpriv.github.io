@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Certificado Médico y Dictamen Integral - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv da certificado médico y dictamen integral de aptitud ante RH."/>  
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Certificado_medico">
+    <meta property="og:title" content="Certificado Médico y Dictamen Integral - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv da certificado médico y dictamen integral de aptitud ante RH.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Certificado_medico">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Certificado Médico y Dictamen Integral - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Certificado_medico">
+    <meta name="twitter:title" content="Certificado Médico y Dictamen Integral - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv da certificado médico y dictamen integral de aptitud ante RH.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <div class="topbar">
+    <div class="topbar-title">Certificado Médico y Dictamen Integral - ELEMSEGPRIV</div>
+    <div class="topbar-actions">
+      <button class="btn btn-panel" onclick="window.history.back()">← Panel</button>
+      <button class="btn btn-save" onclick="guardarRegistro()">💾 Guardar Registro</button>
+      <button class="btn btn-print" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+      <button class="btn btn-new" onclick="nuevoFormato()">➕ Nuevo Formato</button>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <!-- Formulario de Captura -->
+    <div class="form-panel">
+      <h2>Datos de Valoración Clínica</h2>
+
+      <div class="section-label">1. Datos del Elemento</div>
+      <div class="form-group">
+        <label>Nombre Completo del Elemento *</label>
+        <input type="text" id="inNombre" placeholder="Ej. Carlos Mendoza Ruiz" oninput="actualizarVista()">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>CURP / CUIP *</label>
+          <input type="text" id="inCurp" placeholder="Clave única" oninput="actualizarVista()">
+        </div>
+        <div class="form-group">
+          <label>No. de Empleado</label>
+          <input type="text" id="inEmpleado" placeholder="Ej. EMP-042" oninput="actualizarVista()">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Edad / Sexo</label>
+          <input type="text" id="inEdadSexo" placeholder="Ej. 32 años / M" oninput="actualizarVista()">
+        </div>
+        <div class="form-group">
+          <label>Grupo Sanguíneo</label>
+          <select id="inSangre" onchange="actualizarVista()">
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Puesto / Categoría</label>
+          <select id="inPuesto" onchange="actualizarVista()">
+            <option value="Guardia de Seguridad Intramuros">Guardia Intramuros</option>
+            <option value="Custodio de Valores / Traslado">Custodio / Traslado</option>
+            <option value="Monitorista CCTV">Monitorista CCTV</option>
+            <option value="Supervisor Operativo">Supervisor Operativo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Fecha de Evaluación *</label>
+          <input type="date" id="inFecha" onchange="actualizarVista()">
+        </div>
+      </div>
+
+      <div class="section-label">2. Somatometría y Signos Vitales</div>
+      <div class="form-row-3">
+        <div class="form-group">
+          <label>Peso (kg)</label>
+          <input type="number" step="0.1" id="inPeso" placeholder="75" oninput="calcularIMC()">
+        </div>
+        <div class="form-group">
+          <label>Talla (m)</label>
+          <input type="number" step="0.01" id="inTalla" placeholder="1.72" oninput="calcularIMC()">
+        </div>
+        <div class="form-group">
+          <label>IMC</label>
+          <input type="text" id="inImc" value="--" readonly>
+        </div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group">
+          <label>T/A (mmHg)</label>
+          <input type="text" id="inTa" value="120/80" oninput="actualizarVista()">
+        </div>
+        <div class="form-group">
+          <label>FC (lpm)</label>
+          <input type="number" id="inFc" value="74" oninput="actualizarVista()">
+        </div>
+        <div class="form-group">
+          <label>Temp (°C)</label>
+          <input type="number" step="0.1" id="inTemp" value="36.5" oninput="actualizarVista()">
+        </div>
+      </div>
+
+      <div class="section-label">3. Exploración Física y Sensorial</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Agudeza Visual</label>
+          <select id="inVista" onchange="actualizarVista()">
+            <option value="20/20 Sin corrección">20/20 Sin corrección</option>
+            <option value="20/20 Con lentes">20/20 Con lentes</option>
+            <option value="Disminuida">Disminuida</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Agudeza Auditiva</label>
+          <select id="inOido" onchange="actualizarVista()">
+            <option value="Conservada bilateral">Conservada bilateral</option>
+            <option value="Hipoacusia leve">Hipoacusia leve</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Observaciones / Antecedentes Clínicos</label>
+        <textarea id="inObsMed" rows="2" oninput="actualizarVista()">Sin datos patológicos aparentes al momento de la exploración física. Integridad osteomuscular y neurológica conservada.</textarea>
+      </div>
+
+      <div class="section-label">4. Cruce de Dictamen Integral</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Evaluación Médica</label>
+          <select id="stMedico" onchange="actualizarVista()">
+            <option value="APTO">APTO</option>
+            <option value="APTO CON RESTRICCIONES">APTO C/ RESTRICCIONES</option>
+            <option value="NO APTO">NO APTO</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Panel Toxicológico</label>
+          <select id="stToxico" onchange="actualizarVista()">
+            <option value="NEGATIVO">NEGATIVO (APTO)</option>
+            <option value="POSITIVO">POSITIVO (NO APTO)</option>
+            <option value="PENDIENTE">PENDIENTE</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Alcoholimetría</label>
+          <select id="stAlcohol" onchange="actualizarVista()">
+            <option value="0.00 mg/L (NEGATIVO)">0.00 mg/L (NEGATIVO)</option>
+            <option value="POSITIVO">POSITIVO (NO APTO)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Evaluación Psicológica</label>
+          <select id="stPsico" onchange="actualizarVista()">
+            <option value="APTO">APTO</option>
+            <option value="NO APTO">NO APTO</option>
+            <option value="PENDIENTE">PENDIENTE</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-label">5. Médico Certificador</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre del Médico *</label>
+          <input type="text" id="inMedico" placeholder="Dr. / Dra. Nombre" oninput="actualizarVista()">
+        </div>
+        <div class="form-group">
+          <label>Cédula Profesional *</label>
+          <input type="text" id="inCedula" placeholder="No. Cédula" oninput="actualizarVista()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista Previa del Documento Oficial -->
+    <div class="document-sheet" id="documentoImprimible">
+      <div class="doc-header">
+        <div>
+          <h1>Certificado Médico y Dictamen Integral de Aptitud</h1>
+          <div class="doc-subtitle">DADIRUGES S.A. DE C.V. • ELEMSEGPRIV • Elemenxium Seguridad Privada • CDMX</div>
+        </div>
+        <div class="folio-box" id="outFolio">MED-0001</div>
+      </div>
+
+      <div class="doc-date" id="outFechaTexto">Ciudad de México, a ____ de __________ de 2026.</div>
+
+      <p style="margin-top:0;">
+        El que suscribe, Médico Cirujano legalmente autorizado para ejercer su profesión, hace constar que habiendo practicado el examen clínico integral correspondiente, certifica el estado de salud físico y funcional del siguiente elemento:
+      </p>
+
+      <table class="info-grid">
+        <tr>
+          <td class="info-label">Elemento:</td>
+          <td colspan="3"><strong id="outNombre">[NOMBRE COMPLETO DEL ELEMENTO]</strong></td>
+        </tr>
+        <tr>
+          <td class="info-label">CURP / CUIP:</td>
+          <td id="outCurp">[CURP / CUIP]</td>
+          <td class="info-label">No. Empleado:</td>
+          <td id="outEmpleado">[NO. EMPLEADO]</td>
+        </tr>
+        <tr>
+          <td class="info-label">Edad / Sexo:</td>
+          <td id="outEdadSexo">--</td>
+          <td class="info-label">Grupo Sang.:</td>
+          <td><strong id="outSangre">O+</strong></td>
+        </tr>
+        <tr>
+          <td class="info-label">Puesto:</td>
+          <td colspan="3" id="outPuesto">Guardia de Seguridad Intramuros</td>
+        </tr>
+      </table>
+
+      <div class="doc-section-title">I. Somatometría y Signos Vitales</div>
+      <table class="vitals-table">
+        <thead>
+          <tr>
+            <th>Peso</th>
+            <th>Talla</th>
+            <th>IMC</th>
+            <th>Tensión Arterial</th>
+            <th>Frec. Cardíaca</th>
+            <th>Temperatura</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td id="outPeso">-- kg</td>
+            <td id="outTalla">-- m</td>
+            <td id="outImc">--</td>
+            <td id="outTa">120/80 mmHg</td>
+            <td id="outFc">74 lpm</td>
+            <td id="outTemp">36.5 °C</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="doc-section-title">II. Exploración Física y Agudeza Sensorial</div>
+      <table class="info-grid">
+        <tr>
+          <td class="info-label">Agudeza Visual:</td>
+          <td id="outVista">20/20 Sin corrección</td>
+          <td class="info-label">Audición:</td>
+          <td id="outOido">Conservada bilateral</td>
+        </tr>
+        <tr>
+          <td class="info-label">Hallazgos:</td>
+          <td colspan="3" id="outObsMed">Sin datos patológicos aparentes al momento de la exploración física. Integridad osteomuscular y neurológica conservada.</td>
+        </tr>
+      </table>
+
+      <div class="doc-section-title">III. Dictamen Integral de Aptitud (Seguridad Privada)</div>
+      <table class="integral-table">
+        <thead>
+          <tr>
+            <th style="width:28%;">Área Evaluada</th>
+            <th style="width:48%;">Criterio Normativo (LFT / Ley Seguridad Privada CDMX)</th>
+            <th style="width:24%;">Resultado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Valoración Médica</strong></td>
+            <td>Capacidad física, visual, auditiva y motriz para el puesto</td>
+            <td><span class="badge-status st-apto" id="badgeMedico">APTO</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. Examen Toxicológico</strong></td>
+            <td>Ausencia de metabolitos de sustancias psicotrópicas/enervantes</td>
+            <td><span class="badge-status st-apto" id="badgeToxico">NEGATIVO</span></td>
+          </tr>
+          <tr>
+            <td><strong>3. Alcoholimetría</strong></td>
+            <td>Concentración en aire espirado (0.00 mg/L requerido en servicio)</td>
+            <td><span class="badge-status st-apto" id="badgeAlcohol">0.00 mg/L (NEGATIVO)</span></td>
+          </tr>
+          <tr>
+            <td><strong>4. Evaluación Psicológica</strong></td>
+            <td>Estabilidad emocional, control de impulsos y tolerancia al estrés</td>
+            <td><span class="badge-status st-apto" id="badgePsico">APTO</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="dictamen-banner">
+        <span id="outDictamenFinal" style="color: #166534;">DICTAMEN FINAL OPERATIVO: APTO PARA DESEMPEÑAR FUNCIONES DE SEGURIDAD PRIVADA</span>
+      </div>
+
+      <p class="legal-note">
+        El presente certificado se expide a petición de <strong>DADIRUGES S.A. DE C.V. (ELEMSEGPRIV)</strong> para integración de expediente operativo en cumplimiento a la Ley de Seguridad Privada para la Ciudad de México y el artículo 134 fracción X de la Ley Federal del Trabajo. Vigencia recomendada: 6 meses a partir de su fecha de expedición, salvo incidente médico u operativo previo.
+      </p>
+
+      <div class="signatures-row">
+        <div class="sig-box">
+          <strong id="outMedico">[NOMBRE DEL MÉDICO]</strong><br>
+          Médico Responsable<br>
+          Céd. Prof.: <span id="outCedula">[CÉDULA]</span>
+        </div>
+        <div class="sig-box">
+          <strong id="outNombreFirma">[NOMBRE DEL ELEMENTO]</strong><br>
+          Firma de Conformidad del Elemento<br>
+          (Huella Pulgar Derecho)
+        </div>
+        <div class="sig-box">
+          <strong>Recursos Humanos / Operaciones</strong><br>
+          Recibió y Validó Expediente<br>
+          DADIRUGES S.A. DE C.V.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="history-panel">
+    <h3 style="margin-top:0; font-size:1rem; color:var(--primary);">
+      Historial de Certificados Médicos Emitidos (<span id="countHistorial">0</span>)
+    </h3>
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Folio</th>
+          <th>Elemento</th>
+          <th>CURP / CUIP</th>
+          <th>Dictamen Final</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaHistorial">
+        <tr>
+          <td colspan="6" style="text-align:center; color:#64748b;">No hay registros guardados aún.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e3a8a;
+      --accent: #059669;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --bg: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #1e293b;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); zoom:75%;}
+
+    /* Barra Superior de Navegación */
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .topbar-title { font-weight: 700; font-size: 1rem; letter-spacing: 0.3px; }
+    .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-panel { background: #334155; color: #fff; }
+    .btn-save { background: var(--accent); color: #fff; }
+    .btn-print { background: #2563eb; color: #fff; }
+    .btn-new { background: #475569; color: #fff; }
+
+    /* Contenedor Principal */
+    .main-layout {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 15px;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .main-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Panel Izquierdo: Formulario */
+    .form-panel {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      height: fit-content;
+    }
+    .form-panel h2 {
+      margin: 0 0 15px;
+      font-size: 1.05rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 8px;
+    }
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 15px 0 8px;
+      letter-spacing: 0.5px;
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 3px; color: #334155; }
+    input, select, textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.85rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--secondary); }
+    input[readonly] { background: #f8fafc; font-weight: 600; }
+
+    /* Hoja Oficial (Vista Previa / Impresión) */
+    .document-sheet {
+      background: #fff;
+      padding: 35px 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 15px;
+    }
+    .doc-header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+    .doc-subtitle { font-size: 0.78rem; color: #475569; font-weight: 600; margin-top: 3px; }
+    .folio-box {
+      border: 1.5px solid var(--primary);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .doc-date { text-align: right; font-size: 0.82rem; margin-bottom: 12px; }
+
+    .info-grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+    }
+    .info-grid td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 8px;
+    }
+    .info-label { background: #f1f5f9; font-weight: 700; width: 18%; color: #1e293b; }
+
+    .doc-section-title {
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 14px 0 8px;
+    }
+
+    .vitals-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+    .vitals-table th { background: #e2e8f0; padding: 5px; border: 1px solid #cbd5e1; }
+    .vitals-table td { padding: 6px; border: 1px solid #cbd5e1; font-weight: 600; }
+
+    .integral-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+    .integral-table th { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 6px; text-align: left; }
+    .integral-table td { border: 1px solid #cbd5e1; padding: 6px; }
+
+    .badge-status {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      display: inline-block;
+    }
+    .st-apto { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .st-no-apto { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .st-pendiente { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+    .dictamen-banner {
+      border: 2px solid var(--primary);
+      padding: 12px;
+      text-align: center;
+      border-radius: 6px;
+      margin: 15px 0;
+      background: #f8fafc;
+    }
+    .dictamen-banner span { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.5px; }
+
+    .legal-note { font-size: 0.74rem; color: #475569; text-align: justify; margin-top: 10px; }
+
+    .signatures-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      margin-top: 45px;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+    .sig-box { border-top: 1px solid #334155; padding-top: 5px; }
+
+    /* Historial Inferior */
+    .history-panel {
+      max-width: 1200px;
+      margin: 20px auto 40px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .history-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
+    .history-table th, .history-table td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+    .history-table th { background: #f8fafc; }
+
+    /* Reglas de Impresión */
+    @media print {
+      body { background: #fff; }
+      .topbar, .form-panel, .history-panel, .no-print { display: none !important; }
+      .main-layout { display: block; margin: 0; padding: 0; max-width: 100%; }
+      .document-sheet {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        width: 100%;
+      }
+    }
+  </style>
+  <script>
+    const STORAGE_KEY = 'elemsegpriv_certificados_medicos';
+    let folioActual = 'MED-0001';
+
+    document.getElementById('inFecha').valueAsDate = new Date();
+
+    function generarSiguienteFolio() {
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const num = registros.length + 1;
+      folioActual = 'MED-' + String(num).padStart(4, '0');
+      document.getElementById('outFolio').textContent = folioActual;
+    }
+
+    function calcularIMC() {
+      const peso = parseFloat(document.getElementById('inPeso').value);
+      const talla = parseFloat(document.getElementById('inTalla').value);
+      const outImcInput = document.getElementById('inImc');
+
+      if (peso > 0 && talla > 0) {
+        const imc = (peso / (talla * talla)).toFixed(1);
+        let cat = 'Normal';
+        if (imc < 18.5) cat = 'Bajo peso';
+        else if (imc >= 25 && imc < 30) cat = 'Sobrepeso';
+        else if (imc >= 30) cat = 'Obesidad';
+        outImcInput.value = `${imc} (${cat})`;
+      } else {
+        outImcInput.value = '--';
+      }
+      actualizarVista();
+    }
+
+    function formatearFechaLarga(fechaStr) {
+      if (!fechaStr) return 'Ciudad de México, a ____ de __________ de 2026.';
+      const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+      const [anio, mes, dia] = fechaStr.split('-');
+      return `Ciudad de México, a ${parseInt(dia)} de ${meses[parseInt(mes) - 1]} de ${anio}.`;
+    }
+
+    function actualizarVista() {
+      const nombre = document.getElementById('inNombre').value.trim() || '[NOMBRE COMPLETO DEL ELEMENTO]';
+      const curp = document.getElementById('inCurp').value.trim().toUpperCase() || '[CURP / CUIP]';
+      const emp = document.getElementById('inEmpleado').value.trim() || '[NO. EMPLEADO]';
+      const edadSexo = document.getElementById('inEdadSexo').value.trim() || '--';
+      const sangre = document.getElementById('inSangre').value;
+      const puesto = document.getElementById('inPuesto').value;
+      const fecha = document.getElementById('inFecha').value;
+
+      document.getElementById('outNombre').textContent = nombre.toUpperCase();
+      document.getElementById('outNombreFirma').textContent = nombre.toUpperCase();
+      document.getElementById('outCurp').textContent = curp;
+      document.getElementById('outEmpleado').textContent = emp;
+      document.getElementById('outEdadSexo').textContent = edadSexo;
+      document.getElementById('outSangre').textContent = sangre;
+      document.getElementById('outPuesto').textContent = puesto;
+      document.getElementById('outFechaTexto').textContent = formatearFechaLarga(fecha);
+
+      const peso = document.getElementById('inPeso').value;
+      const talla = document.getElementById('inTalla').value;
+      document.getElementById('outPeso').textContent = peso ? `${peso} kg` : '-- kg';
+      document.getElementById('outTalla').textContent = talla ? `${talla} m` : '-- m';
+      document.getElementById('outImc').textContent = document.getElementById('inImc').value || '--';
+      document.getElementById('outTa').textContent = (document.getElementById('inTa').value || '--') + ' mmHg';
+      document.getElementById('outFc').textContent = (document.getElementById('inFc').value || '--') + ' lpm';
+      document.getElementById('outTemp').textContent = (document.getElementById('inTemp').value || '--') + ' °C';
+
+      document.getElementById('outVista').textContent = document.getElementById('inVista').value;
+      document.getElementById('outOido').textContent = document.getElementById('inOido').value;
+      document.getElementById('outObsMed').textContent = document.getElementById('inObsMed').value;
+
+      document.getElementById('outMedico').textContent = document.getElementById('inMedico').value.trim() || '[NOMBRE DEL MÉDICO]';
+      document.getElementById('outCedula').textContent = document.getElementById('inCedula').value.trim() || '[CÉDULA]';
+
+      const stMed = document.getElementById('stMedico').value;
+      const stTox = document.getElementById('stToxico').value;
+      const stAlc = document.getElementById('stAlcohol').value;
+      const stPsi = document.getElementById('stPsico').value;
+
+      aplicarEstiloBadge('badgeMedico', stMed, stMed === 'NO APTO', stMed === 'APTO CON RESTRICCIONES');
+      aplicarEstiloBadge('badgeToxico', stTox, stTox === 'POSITIVO', stTox === 'PENDIENTE');
+      aplicarEstiloBadge('badgeAlcohol', stAlc, stAlc === 'POSITIVO');
+      aplicarEstiloBadge('badgePsico', stPsi, stPsi === 'NO APTO', stPsi === 'PENDIENTE');
+
+      const elFinal = document.getElementById('outDictamenFinal');
+      if (stMed === 'NO APTO' || stTox === 'POSITIVO' || stAlc === 'POSITIVO' || stPsi === 'NO APTO') {
+        elFinal.textContent = 'DICTAMEN FINAL OPERATIVO: NO APTO PARA DESEMPEÑAR FUNCIONES DE SEGURIDAD PRIVADA';
+        elFinal.style.color = '#991b1b';
+      } else if (stTox === 'PENDIENTE' || stPsi === 'PENDIENTE') {
+        elFinal.textContent = 'DICTAMEN CONDICIONADO A RESULTADOS PENDIENTES';
+        elFinal.style.color = '#92400e';
+      } else if (stMed === 'APTO CON RESTRICCIONES') {
+        elFinal.textContent = 'DICTAMEN FINAL OPERATIVO: APTO CON RESTRICCIONES (VER OBSERVACIONES)';
+        elFinal.style.color = '#92400e';
+      } else {
+        elFinal.textContent = 'DICTAMEN FINAL OPERATIVO: APTO PARA DESEMPEÑAR FUNCIONES DE SEGURIDAD PRIVADA';
+        elFinal.style.color = '#166534';
+      }
+    }
+
+    function aplicarEstiloBadge(id, texto, esNegativo, esPendiente = false) {
+      const el = document.getElementById(id);
+      el.textContent = texto;
+      el.className = 'badge-status ' + (esNegativo ? 'st-no-apto' : (esPendiente ? 'st-pendiente' : 'st-apto'));
+    }
+
+    function guardarRegistro() {
+      const nombre = document.getElementById('inNombre').value.trim();
+      const curp = document.getElementById('inCurp').value.trim();
+      if (!nombre || !curp) {
+        alert('Por favor ingresa al menos el Nombre Completo y CURP/CUIP del elemento.');
+        return;
+      }
+
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const nuevo = {
+        folio: folioActual,
+        nombre: nombre.toUpperCase(),
+        curp: curp.toUpperCase(),
+        dictamen: document.getElementById('outDictamenFinal').textContent,
+        fecha: document.getElementById('inFecha').value,
+        data: {
+          empleado: document.getElementById('inEmpleado').value,
+          edadSexo: document.getElementById('inEdadSexo').value,
+          sangre: document.getElementById('inSangre').value,
+          puesto: document.getElementById('inPuesto').value,
+          peso: document.getElementById('inPeso').value,
+          talla: document.getElementById('inTalla').value,
+          ta: document.getElementById('inTa').value,
+          fc: document.getElementById('inFc').value,
+          temp: document.getElementById('inTemp').value,
+          vista: document.getElementById('inVista').value,
+          oido: document.getElementById('inOido').value,
+          obsMed: document.getElementById('inObsMed').value,
+          stMedico: document.getElementById('stMedico').value,
+          stToxico: document.getElementById('stToxico').value,
+          stAlcohol: document.getElementById('stAlcohol').value,
+          stPsico: document.getElementById('stPsico').value,
+          medico: document.getElementById('inMedico').value,
+          cedula: document.getElementById('inCedula').value
+        }
+      };
+
+      registros.unshift(nuevo);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+      renderHistorial();
+      alert(`Certificado ${folioActual} guardado correctamente.`);
+      generarSiguienteFolio();
+    }
+
+    function renderHistorial() {
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      document.getElementById('countHistorial').textContent = registros.length;
+      const tbody = document.getElementById('tablaHistorial');
+
+      if (registros.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b;">No hay registros guardados aún.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = registros.map((r, idx) => `
+        <tr>
+          <td><strong>${r.folio}</strong></td>
+          <td>${r.nombre}</td>
+          <td>${r.curp}</td>
+          <td>${r.dictamen.includes('NO APTO')
+            ? '<span class="badge-status st-no-apto">NO APTO</span>'
+            : '<span class="badge-status st-apto">APTO</span>'}</td>
+          <td>${r.fecha}</td>
+          <td>
+            <button class="btn btn-print" style="padding:4px 8px; font-size:0.75rem;" onclick="cargarRegistro(${idx})">Ver</button>
+            <button class="btn" style="padding:4px 8px; font-size:0.75rem; background:#dc2626; color:#fff;" onclick="eliminarRegistro(${idx})">Eliminar</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function cargarRegistro(idx) {
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const r = registros[idx];
+      if (!r) return;
+
+      folioActual = r.folio;
+      document.getElementById('outFolio').textContent = r.folio;
+      document.getElementById('inNombre').value = r.nombre;
+      document.getElementById('inCurp').value = r.curp;
+      document.getElementById('inFecha').value = r.fecha;
+
+      const d = r.data;
+      document.getElementById('inEmpleado').value = d.empleado || '';
+      document.getElementById('inEdadSexo').value = d.edadSexo || '';
+      document.getElementById('inSangre').value = d.sangre || 'O+';
+      document.getElementById('inPuesto').value = d.puesto || 'Guardia de Seguridad Intramuros';
+      document.getElementById('inPeso').value = d.peso || '';
+      document.getElementById('inTalla').value = d.talla || '';
+      document.getElementById('inTa').value = d.ta || '120/80';
+      document.getElementById('inFc').value = d.fc || '74';
+      document.getElementById('inTemp').value = d.temp || '36.5';
+      document.getElementById('inVista').value = d.vista || '20/20 Sin corrección';
+      document.getElementById('inOido').value = d.oido || 'Conservada bilateral';
+      document.getElementById('inObsMed').value = d.obsMed || '';
+      document.getElementById('stMedico').value = d.stMedico || 'APTO';
+      document.getElementById('stToxico').value = d.stToxico || 'NEGATIVO';
+      document.getElementById('stAlcohol').value = d.stAlcohol || '0.00 mg/L (NEGATIVO)';
+      document.getElementById('stPsico').value = d.stPsico || 'APTO';
+      document.getElementById('inMedico').value = d.medico || '';
+      document.getElementById('inCedula').value = d.cedula || '';
+
+      calcularIMC();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function eliminarRegistro(idx) {
+      if (!confirm('¿Eliminar este certificado del historial?')) return;
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      registros.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+      renderHistorial();
+    }
+
+    function nuevoFormato() {
+      document.getElementById('inNombre').value = '';
+      document.getElementById('inCurp').value = '';
+      document.getElementById('inEmpleado').value = '';
+      document.getElementById('inEdadSexo').value = '';
+      document.getElementById('inPeso').value = '';
+      document.getElementById('inTalla').value = '';
+      document.getElementById('inImc').value = '--';
+      document.getElementById('inFecha').valueAsDate = new Date();
+      generarSiguienteFolio();
+      actualizarVista();
+    }
+
+    generarSiguienteFolio();
+    actualizarVista();
+    renderHistorial();
+  </script>
+</body>
+</html>

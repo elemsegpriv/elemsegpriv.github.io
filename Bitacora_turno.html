@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Bitácora operativa de turno y accesos | Elemenxium Seguridad Privada</title>
+<meta name="description" content="Elemsegpriv da bitácora operativa de novedades y control de accesos."/>  
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Bitacora_turno">
+    <meta property="og:title" content="Bitácora operativa de turno y accesos | Elemenxium Seguridad Privada">
+    <meta property="og:description" content="Elemsegpriv da bitácora operativa de novedades y control de accesos.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Bitacora_turno">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Bitácora operativa de turno y accesos | Elemenxium Seguridad Privada">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Bitacora_turno">
+    <meta name="twitter:title" content="Bitácora operativa de turno y accesos | Elemenxium Seguridad Privada">
+    <meta name="twitter:description" content="Elemsegpriv da bitácora operativa de novedades y control de accesos.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div>
+      <h1>Bitácora Operativa de Novedades y Control de Accesos</h1>
+      <p>Registro cronológico de turno, relevos, rondines e incidencias</p>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-outline" id="btnClearLog">Nuevo Turno (Limpiar)</button>
+      <button class="btn btn-success" id="btnExportCSV">Exportar Excel (.CSV)</button>
+      <button class="btn btn-primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Datos del Servicio y Relevo -->
+    <section class="service-card">
+      <div class="service-grid">
+        <div class="field">
+          <label>Servicio / Instalación</label>
+          <input type="text" id="srvNombre" placeholder="Ej. Planta Industrial / Caseta Principal" />
+        </div>
+        <div class="field">
+          <label>Fecha del Turno</label>
+          <input type="date" id="srvFecha" />
+        </div>
+        <div class="field">
+          <label>Horario / Turno</label>
+          <select id="srvTurno">
+            <option value="Diurno (07:00 - 19:00)">Diurno (07:00 - 19:00)</option>
+            <option value="Nocturno (19:00 - 07:00)">Nocturno (19:00 - 07:00)</option>
+            <option value="24x24 Horas (08:00 - 08:00)">24x24 Horas (08:00 - 08:00)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Elemento Entrante (Recibe)</label>
+          <input type="text" id="srvEntrante" placeholder="Nombre del guardia en turno" />
+        </div>
+        <div class="field">
+          <label>Elemento Saliente (Entrega)</label>
+          <input type="text" id="srvSaliente" placeholder="Nombre del guardia que releva" />
+        </div>
+        <div class="field">
+          <label>Equipo Recibido (Estado)</label>
+          <input type="text" id="srvEquipo" value="2 Radios, 1 Lámpara, Llaves y Bitácora S/N" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario de Nuevo Registro -->
+    <section class="entry-card">
+      <h2>Registrar Evento en Bitácora</h2>
+      <form class="entry-form" id="logForm">
+        <div class="field">
+          <label>Tipo de Registro</label>
+          <select id="inTipo">
+            <option value="Novedad">Novedad / Relevo</option>
+            <option value="Acceso">Acceso Peatonal / Vehicular</option>
+            <option value="Rondín">Rondín Perimetral</option>
+            <option value="Incidencia">Incidencia / Alerta</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Hora</label>
+          <input type="time" id="inHora" required />
+        </div>
+        <div class="field full-span">
+          <label>Descripción Detallada (Nombre, Placas, Empresa, Área o Consigna)</label>
+          <input type="text" id="inDetalle" placeholder="Ej. Ingresa visita Juan Pérez (Proveedor) hacia almacén, identificación INE en caseta, gafete #04..." required />
+        </div>
+        <div class="field">
+          <label>Folio / Autoriza</label>
+          <input type="text" id="inAutoriza" placeholder="Ej. Ing. Ramírez / S/N" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="height: 36px;">+ Anotar</button>
+      </form>
+    </section>
+
+    <!-- Pestañas de Filtro -->
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab-btn active" data-type="ALL">Todos (<span id="cntAll">0</span>)</button>
+        <button class="tab-btn" data-type="Acceso">Accesos</button>
+        <button class="tab-btn" data-type="Rondín">Rondines</button>
+        <button class="tab-btn" data-type="Novedad">Novedades</button>
+        <button class="tab-btn" data-type="Incidencia">Incidencias</button>
+      </div>
+      <div style="font-size: 0.82rem; color: var(--muted);">
+        Guardado automático activo en este navegador
+      </div>
+    </div>
+
+    <!-- Tabla Cronológica -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 75px;">Folio</th>
+            <th style="width: 85px;">Hora</th>
+            <th style="width: 130px;">Categoría</th>
+            <th>Descripción de Novedad / Control de Acceso</th>
+            <th style="width: 165px;">Autoriza / Ref.</th>
+            <th style="width: 55px;" class="no-print"></th>
+          </tr>
+        </thead>
+        <tbody id="logBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Firmas de Entrega - Recepción (Solo visible al imprimir) -->
+    <section class="print-signatures">
+      <div>
+        <div class="sig-line">Entrega Turno (Guardia Saliente)</div>
+        <small>Nombre y Firma</small>
+      </div>
+      <div>
+        <div class="sig-line">Recibe Turno (Guardia Entrante)</div>
+        <small>Nombre y Firma</small>
+      </div>
+      <div>
+        <div class="sig-line">Vo. Bo. Supervisor / Cliente</div>
+        <small>Revisión de Bitácora</small>
+      </div>
+    </section>
+  </main>
+
+  <style>
+    :root {
+      --primary: #0f2942;
+      --secondary: #1e4b7a;
+      --accent: #0077b6;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --success: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    body { background: var(--bg); color: var(--text); line-height: 1.45;zoom:75%; }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .topbar h1 { font-size: 1.2rem; font-weight: 600; }
+    .topbar p { font-size: 0.82rem; color: #cbd5e1; }
+    .topbar-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .btn {
+      padding: 0.5rem 0.95rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: #0284c7; color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid #94a3b8; color: #fff; }
+    .btn-del { background: #fee2e2; color: var(--danger); padding: 0.2rem 0.5rem; font-size: 0.75rem; border-radius: 4px; }
+
+    .container { max-width: 1220px; margin: 1.5rem auto; padding: 0 1rem; }
+
+    /* Tarjeta Encabezado de Servicio / Relevo */
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+    }
+    .field label { display: block; font-size: 0.74rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 0.25rem; }
+    .field input, .field select {
+      width: 100%;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    /* Panel de Captura Rápida */
+    .entry-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .entry-card h2 { font-size: 0.92rem; color: var(--primary); margin-bottom: 0.75rem; text-transform: uppercase; }
+    .entry-form {
+      display: grid;
+      grid-template-columns: 150px 110px 1fr 180px auto;
+      gap: 0.65rem;
+      align-items: end;
+    }
+
+    /* Filtros y Resumen */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Tabla de Registros */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th {
+      background: var(--primary);
+      color: #fff;
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      font-weight: 600;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    tr:hover { background: #f8fafc; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .b-acceso { background: #e0f2fe; color: #0369a1; }
+    .b-rondin { background: #dcfce7; color: #15803d; }
+    .b-novedad { background: #f1f5f9; color: #334155; }
+    .b-incidencia { background: #fee2e2; color: #b91c1c; }
+
+    .print-signatures { display: none; }
+
+    @media (max-width: 920px) {
+      .entry-form { grid-template-columns: 1fr 1fr; }
+      .entry-form .full-span { grid-column: 1 / -1; }
+    }
+
+    @media print {
+      body { background: #fff; font-size: 10pt; }
+      .topbar, .entry-card, .toolbar, .no-print { display: none !important; }
+      .container { margin: 0; padding: 0; max-width: 100%; }
+      .service-card { border: 1px solid #94a3b8; box-shadow: none; margin-bottom: 1rem; }
+      .service-card input, .service-card select { border: none; border-bottom: 1px solid #64748b; border-radius: 0; padding: 0.15rem 0; font-weight: 600; }
+      .table-wrap { box-shadow: none; border: 1px solid #94a3b8; }
+      .print-signatures {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+        margin-top: 2.5rem;
+        text-align: center;
+        font-size: 0.82rem;
+        break-inside: avoid;
+      }
+      .sig-line { border-top: 1px solid #111827; padding-top: 0.3rem; font-weight: 700; }
+    }
+  </style>
+  <script>
+    const srvFecha = document.getElementById("srvFecha");
+    const inHora = document.getElementById("inHora");
+    srvFecha.valueAsDate = new Date();
+
+    function setNowTime() {
+      const now = new Date();
+      inHora.value = now.toTimeString().slice(0, 5);
+    }
+    setNowTime();
+
+    let logs = JSON.parse(localStorage.getItem("bitacora_operativa_logs")) || [
+      {
+        folio: "001",
+        hora: "07:00",
+        tipo: "Novedad",
+        detalle: "Apertura de bitácora y relevo de turno sin novedad. Se recibe consigna, llaves y equipo de radiocomunicación operando al 100%.",
+        autoriza: "Relevo en caseta"
+      }
+    ];
+
+    let activeType = "ALL";
+
+    // Guardar y restaurar cabecera del servicio
+    const headerInputs = ["srvNombre", "srvTurno", "srvEntrante", "srvSaliente", "srvEquipo"];
+    const savedHeader = JSON.parse(localStorage.getItem("bitacora_header")) || {};
+    headerInputs.forEach(id => {
+      if (savedHeader[id]) document.getElementById(id).value = savedHeader[id];
+      document.getElementById(id).addEventListener("input", () => {
+        const current = {};
+        headerInputs.forEach(k => current[k] = document.getElementById(k).value);
+        localStorage.setItem("bitacora_header", JSON.stringify(current));
+      });
+    });
+
+    function getBadgeClass(tipo) {
+      if (tipo === "Acceso") return "b-acceso";
+      if (tipo === "Rondín") return "b-rondin";
+      if (tipo === "Incidencia") return "b-incidencia";
+      return "b-novedad";
+    }
+
+    function renderLogs() {
+      const tbody = document.getElementById("logBody");
+      tbody.innerHTML = "";
+      document.getElementById("cntAll").textContent = logs.length;
+
+      const filtered = activeType === "ALL" ? logs : logs.filter(l => l.tipo === activeType);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b; padding:1.5rem;">Sin registros en esta categoría.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const realIdx = logs.indexOf(item);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>#${item.folio}</strong></td>
+          <td>${item.hora} hrs</td>
+          <td><span class="badge ${getBadgeClass(item.tipo)}">${item.tipo}</span></td>
+          <td>${item.detalle}</td>
+          <td>${item.autoriza || "—"}</td>
+          <td class="no-print"><button class="btn-del" onclick="deleteLog(${realIdx})" title="Eliminar registro">✕</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      localStorage.setItem("bitacora_operativa_logs", JSON.stringify(logs));
+    }
+
+    document.getElementById("logForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nextFolio = String(logs.length + 1).padStart(3, "0");
+      logs.push({
+        folio: nextFolio,
+        hora: inHora.value,
+        tipo: document.getElementById("inTipo").value,
+        detalle: document.getElementById("inDetalle").value.trim(),
+        autoriza: document.getElementById("inAutoriza").value.trim()
+      });
+
+      document.getElementById("inDetalle").value = "";
+      document.getElementById("inAutoriza").value = "";
+      setNowTime();
+      renderLogs();
+    });
+
+    window.deleteLog = function(idx) {
+      logs.splice(idx, 1);
+      renderLogs();
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeType = btn.dataset.type;
+        renderLogs();
+      });
+    });
+
+    // Exportar a CSV (Excel)
+    document.getElementById("btnExportCSV").addEventListener("click", () => {
+      const headers = ["Folio", "Hora", "Categoria", "Descripcion", "Autoriza"];
+      const rows = logs.map(l => [
+        l.folio,
+        l.hora,
+        l.tipo,
+        `"${l.detalle.replace(/"/g, '""')}"`,
+        `"${(l.autoriza || "").replace(/"/g, '""')}"`
+      ]);
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Bitacora_${srvFecha.value || "turno"}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnClearLog").addEventListener("click", () => {
+      if (!confirm("¿Iniciar un turno nuevo? Se borrarán los registros actuales de la bitácora.")) return;
+      logs = [];
+      localStorage.removeItem("bitacora_operativa_logs");
+      setNowTime();
+      renderLogs();
+    });
+
+    renderLogs();
+  </script>
+</body>
+</html>

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Formato de baja, devolución y finiquito | Elemenxium Seguridad Privada</title>
+<meta name="description" content="Elemsegpriv da acta de baja, liberación de equipo y recibo finiquito."/>  
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Formato_baja">
+    <meta property="og:title" content="Formato de baja, devolución y finiquito | Elemenxium Seguridad Privada">
+    <meta property="og:description" content="Elemsegpriv da acta de baja, liberación de equipo y recibo finiquito.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Formato_baja">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Formato de baja, devolución y finiquito | Elemenxium Seguridad Privada">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Formato_baja">
+    <meta name="twitter:title" content="Formato de baja, devolución y finiquito | Elemenxium Seguridad Privada">
+    <meta name="twitter:description" content="Elemsegpriv da acta de baja, liberación de equipo y recibo finiquito.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>Formato de Baja, Entrega de Equipo y Finiquito</h1>
+    <div class="topbar-actions">
+      <button class="btn btn-outline" id="btnReset">Reiniciar</button>
+      <button class="btn btn-primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- PANEL DE CAPTURA -->
+    <aside class="editor-panel">
+      <div class="editor-section">
+        <h2>1. Datos de Baja del Elemento</h2>
+        <div class="form-group">
+          <label>Razón Social de la Empresa</label>
+          <input type="text" id="inEmpresa" placeholder="Ej. Seguridad Privada Integral S.A. de C.V." />
+        </div>
+        <div class="form-group">
+          <label>Nombre Completo del Trabajador</label>
+          <input type="text" id="inTrabajador" placeholder="Nombre(s) y apellidos" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>CURP / No. Empleado</label>
+            <input type="text" id="inCurp" placeholder="Clave CURP o matrícula" />
+          </div>
+          <div class="form-group">
+            <label>Puesto / Servicio</label>
+            <input type="text" id="inPuesto" placeholder="Guardia Intramuros" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fecha de Ingreso</label>
+            <input type="date" id="inIngreso" />
+          </div>
+          <div class="form-group">
+            <label>Fecha de Baja</label>
+            <input type="date" id="inBaja" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Motivo de la Baja</label>
+          <select id="inMotivo">
+            <option value="Renuncia Voluntaria">Renuncia Voluntaria</option>
+            <option value="Término de Contrato / Periodo de Prueba">Término de Contrato</option>
+            <option value="Mutuo Consentimiento">Mutuo Consentimiento</option>
+            <option value="Rescisión Laboral (Art. 47 LFT)">Rescisión Laboral</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="editor-section">
+        <h2>2. Recepción de Uniforme y Credencial</h2>
+        <div id="equipControls"></div>
+      </div>
+
+      <div class="editor-section">
+        <h2>3. Cálculo de Finiquito ($ MXN)</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Días laborados pendientes</label>
+            <input type="number" id="inDiasPend" value="0" min="0" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label>Salario Diario ($)</label>
+            <input type="number" id="inSalDiario" value="316.67" min="0" step="0.01" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Aguinaldo Proporcional ($)</label>
+            <input type="number" id="inAguinaldo" value="0" min="0" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Vacaciones + Prima Vac. ($)</label>
+            <input type="number" id="inVacaciones" value="0" min="0" step="0.01" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Otras Deducciones / Préstamos ($)</label>
+          <input type="number" id="inOtrasDed" value="0" min="0" step="0.01" />
+        </div>
+      </div>
+    </aside>
+
+    <!-- HOJA IMPRIMIBLE -->
+    <main class="sheet">
+      <div class="doc-header">
+        <div>
+          <h2>Acta de Baja, Liberación de Equipo y Recibo Finiquito</h2>
+          <p id="outEmpresa">RAZÓN SOCIAL DE LA EMPRESA</p>
+        </div>
+        <div class="folio-tag">BAJA-<span id="folioBaja"></span></div>
+      </div>
+
+         <div class="info-grid">
+        <div><strong>Elemento:</strong> <span id="outTrabajador">—</span></div>
+        <div><strong>CURP / Matrícula:</strong> <span id="outCurp">—</span></div>
+        <div><strong>Puesto / Servicio:</strong> <span id="outPuesto">—</span></div>
+        <div><strong>Motivo de Baja:</strong> <span id="outMotivo">Renuncia Voluntaria</span></div>
+        <div><strong>Fecha de Ingreso:</strong> <span id="outIngreso">—</span></div>
+        <div><strong>Fecha de Baja Efectiva:</strong> <span id="outBaja">—</span></div>
+      </div>
+
+      <div class="sec-title">I. Liberación de Almacén y Credencialización</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Artículo / Documento Bajo Resguardo</th>
+            <th style="width: 185px;">Estatus Entrega</th>
+            <th style="width: 140px;" class="right">Cargo Reposición</th>
+          </tr>
+        </thead>
+        <tbody id="equipTableBody"></tbody>
+      </table>
+
+      <div class="sec-title">II. Desglose de Liquidación / Finiquito</div>
+      <div class="finiquito-grid">
+        <table>
+          <thead>
+            <tr>
+              <th>Percepciones</th>
+              <th class="right">Importe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Salarios devengados (<span id="outDiasText">0</span> días)</td>
+              <td class="right" id="outMontoDias">$0.00</td>
+            </tr>
+            <tr>
+              <td>Aguinaldo proporcional</td>
+              <td class="right" id="outMontoAgui">$0.00</td>
+            </tr>
+            <tr>
+              <td>Vacaciones y Prima Vacacional</td>
+              <td class="right" id="outMontoVac">$0.00</td>
+            </tr>
+            <tr>
+              <td><strong>Subtotal Percepciones</strong></td>
+              <td class="right"><strong id="outSubPer">$0.00</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Deducciones / Descuentos</th>
+              <th class="right">Importe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Equipo / Uniforme no devuelto</td>
+              <td class="right" id="outDedEquipo">$0.00</td>
+            </tr>
+            <tr>
+              <td>Otras deducciones / Préstamos</td>
+              <td class="right" id="outDedOtras">$0.00</td>
+            </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+            </tr>
+            <tr>
+              <td><strong>Subtotal Deducciones</strong></td>
+              <td class="right"><strong id="outSubDed">$0.00</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="neto-bar">
+        <span>NETO A RECIBIR POR EL TRABAJADOR:</span>
+        <span id="outNeto">$0.00 MXN</span>
+      </div>
+
+      <div class="legal-text">
+        <strong>MANIFESTACIÓN DE CONFORMIDAD Y FINIQUITO:</strong> Con esta fecha doy por terminada voluntariamente y de común acuerdo la relación laboral que me unía con <strong id="outEmpresaLegal">LA EMPRESA</strong>, haciendo entrega de la credencial y equipo institucional arriba detallados. Recibo a mi entera satisfacción la cantidad neta señalada por concepto de finiquito total de todas mis prestaciones ordinarias y extraordinarias devengadas conforme a la Ley Federal del Trabajo (salarios, aguinaldo, vacaciones, prima vacacional y séptimos días), otorgando el más amplio finiquito que en derecho proceda y no reservándome acción ni derecho alguno que ejercitar en el futuro.
+      </div>
+
+      <div class="signatures">
+        <div>
+          <div class="sig-line" id="sigTrab">FIRMA Y HUELLA DEL TRABAJADOR</div>
+          <small>Recibí conformidad y finiquito</small>
+        </div>
+        <div>
+          <div class="sig-line">Vo. Bo. ALMACÉN / OPERACIONES</div>
+          <small>Validación de entrega de equipo</small>
+        </div>
+        <div>
+          <div class="sig-line">RECURSOS HUMANOS</div>
+          <small>Autorización y pago</small>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <style>
+    :root {
+      --primary: #0f2942;
+      --secondary: #1e4b7a;
+      --accent: #0077b6;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    body { background: var(--bg); color: var(--text); line-height: 1.45; zoom:75%;}
+
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .topbar h1 { font-size: 1.15rem; font-weight: 600; }
+    .topbar-actions { display: flex; gap: 0.6rem; }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: #0284c7; color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid #94a3b8; color: #fff; }
+
+    .workspace {
+      max-width: 1380px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .editor-panel {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      max-height: calc(100vh - 105px);
+      overflow-y: auto;
+    }
+    .editor-section { margin-bottom: 1.25rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; }
+    .editor-section:last-child { border-bottom: none; margin-bottom: 0; }
+    .editor-section h2 { font-size: 0.88rem; color: var(--primary); margin-bottom: 0.65rem; text-transform: uppercase; letter-spacing: 0.4px; }
+
+    .form-group { margin-bottom: 0.6rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    label { display: block; font-size: 0.74rem; font-weight: 600; color: var(--muted); margin-bottom: 0.2rem; }
+    input[type="text"], input[type="number"], input[type="date"], select {
+      width: 100%;
+      padding: 0.42rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    /* Hoja Imprimible */
+    .sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 2rem 2.25rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border-radius: 4px;
+      color: #111827;
+      font-size: 0.86rem;
+    }
+
+    .doc-header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .doc-header h2 { font-size: 1.15rem; color: var(--primary); text-transform: uppercase; }
+    .doc-header p { font-size: 0.78rem; color: var(--muted); }
+    .folio-tag {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.45rem 1.25rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 0.75rem 1rem;
+      border-radius: 5px;
+      margin-bottom: 1.15rem;
+      font-size: 0.83rem;
+    }
+    .info-grid strong { color: var(--primary); }
+
+    .sec-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 0.25rem;
+      margin: 1rem 0 0.6rem;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: 0.82rem; }
+    th {
+      background: var(--primary);
+      color: #fff;
+      text-align: left;
+      padding: 0.45rem 0.6rem;
+      font-weight: 600;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    td { padding: 0.42rem 0.6rem; border-bottom: 1px solid #cbd5e1; }
+    .right { text-align: right; }
+    .center { text-align: center; }
+
+    .finiquito-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .neto-bar {
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      padding: 0.65rem 1rem;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .legal-text {
+      font-size: 0.78rem;
+      color: #334155;
+      text-align: justify;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 0.75rem 0.9rem;
+      border-radius: 4px;
+      margin-bottom: 2rem;
+    }
+
+    .signatures {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      text-align: center;
+      font-size: 0.78rem;
+      margin-top: 1.25rem;
+      break-inside: avoid;
+    }
+    .sig-line {
+      border-top: 1px solid #111827;
+      padding-top: 0.3rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+      .editor-panel { max-height: none; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .topbar, .editor-panel { display: none !important; }
+      .workspace { display: block; margin: 0; padding: 0; max-width: 100%; }
+      .sheet { box-shadow: none; max-width: 100%; padding: 0.25rem 0.5rem; font-size: 9.5pt; }
+    }
+  </style>
+  <script>
+    const checklistEquipo = [
+      { id: "cred", nombre: "Credencial interna y porta-gafete oficial", costo: 100, estado: "Entregado" },
+      { id: "cam", nombre: "Camisolas tácticas institucionales", costo: 450, estado: "Entregado" },
+      { id: "pant", nombre: "Pantalones tácticos cargo", costo: 520, estado: "Entregado" },
+      { id: "bot", nombre: "Par de botas tácticas", costo: 850, estado: "No Aplica / Desgaste" },
+      { id: "rad", nombre: "Radio portátil / Fornitura / Accesorios", costo: 1800, estado: "No Asignado" }
+    ];
+
+    document.getElementById("folioBaja").textContent = Math.floor(1000 + Math.random() * 9000);
+    document.getElementById("inBaja").valueAsDate = new Date();
+
+    function buildEquipControls() {
+      const container = document.getElementById("equipControls");
+      container.innerHTML = "";
+      checklistEquipo.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "form-row";
+        div.style.marginBottom = "0.55rem";
+        div.innerHTML = `
+          <div class="form-group">
+            <label>${item.nombre}</label>
+            <select onchange="updateEquip(${idx}, 'estado', this.value)">
+              <option value="Entregado" ${item.estado === "Entregado" ? "selected" : ""}>Entregado</option>
+              <option value="No Entregado" ${item.estado === "No Entregado" ? "selected" : ""}>No Entregado (Cobrar)</option>
+              <option value="No Asignado" ${item.estado === "No Asignado" ? "selected" : ""}>No Asignado</option>
+              <option value="No Aplica / Desgaste" ${item.estado === "No Aplica / Desgaste" ? "selected" : ""}>Desgaste Normal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Costo Rep. ($)</label>
+            <input type="number" value="${item.costo}" min="0" step="10" onchange="updateEquip(${idx}, 'costo', this.value)" />
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    window.updateEquip = function(idx, key, val) {
+      checklistEquipo[idx][key] = key === "costo" ? Number(val) : val;
+      syncAll();
+    };
+
+    function fmtMoney(num) {
+      return "$" + (Number(num) || 0).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtDate(val) {
+      if (!val) return "—";
+      const [y, m, d] = val.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function syncAll() {
+      const emp = document.getElementById("inEmpresa").value.trim() || "RAZÓN SOCIAL DE LA EMPRESA";
+      const trab = document.getElementById("inTrabajador").value.trim() || "—";
+      document.getElementById("outEmpresa").textContent = emp;
+      document.getElementById("outEmpresaLegal").textContent = emp;
+      document.getElementById("outTrabajador").textContent = trab;
+      document.getElementById("outCurp").textContent = document.getElementById("inCurp").value.trim() || "—";
+      document.getElementById("outPuesto").textContent = document.getElementById("inPuesto").value.trim() || "—";
+      document.getElementById("outMotivo").textContent = document.getElementById("inMotivo").value;
+      document.getElementById("outIngreso").textContent = fmtDate(document.getElementById("inIngreso").value);
+      document.getElementById("outBaja").textContent = fmtDate(document.getElementById("inBaja").value);
+      document.getElementById("sigTrab").textContent = trab !== "—" ? trab.toUpperCase() : "FIRMA Y HUELLA DEL TRABAJADOR";
+
+      const tbody = document.getElementById("equipTableBody");
+      tbody.innerHTML = "";
+      let cargoEquipo = 0;
+
+      checklistEquipo.forEach(item => {
+        const cobra = item.estado === "No Entregado" ? item.costo : 0;
+        cargoEquipo += cobra;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${item.nombre}</td>
+          <td><strong>${item.estado}</strong></td>
+          <td class="right">${fmtMoney(cobra)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const dias = Number(document.getElementById("inDiasPend").value) || 0;
+      const sd = Number(document.getElementById("inSalDiario").value) || 0;
+      const montoDias = dias * sd;
+      const agui = Number(document.getElementById("inAguinaldo").value) || 0;
+      const vac = Number(document.getElementById("inVacaciones").value) || 0;
+      const otrasDed = Number(document.getElementById("inOtrasDed").value) || 0;
+
+      const subPer = montoDias + agui + vac;
+      const subDed = cargoEquipo + otrasDed;
+      const neto = Math.max(0, subPer - subDed);
+
+      document.getElementById("outDiasText").textContent = dias;
+      document.getElementById("outMontoDias").textContent = fmtMoney(montoDias);
+      document.getElementById("outMontoAgui").textContent = fmtMoney(agui);
+      document.getElementById("outMontoVac").textContent = fmtMoney(vac);
+      document.getElementById("outSubPer").textContent = fmtMoney(subPer);
+
+      document.getElementById("outDedEquipo").textContent = fmtMoney(cargoEquipo);
+      document.getElementById("outDedOtras").textContent = fmtMoney(otrasDed);
+      document.getElementById("outSubDed").textContent = fmtMoney(subDed);
+      document.getElementById("outNeto").textContent = fmtMoney(neto) + " MXN";
+    }
+
+    document.querySelectorAll(".editor-panel input, .editor-panel select").forEach(el => {
+      el.addEventListener("input", syncAll);
+      el.addEventListener("change", syncAll);
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      document.querySelectorAll(".editor-panel input[type='text']").forEach(i => i.value = "");
+      document.getElementById("inDiasPend").value = 0;
+      document.getElementById("inAguinaldo").value = 0;
+      document.getElementById("inVacaciones").value = 0;
+      document.getElementById("inOtrasDed").value = 0;
+      document.getElementById("inBaja").valueAsDate = new Date();
+      syncAll();
+    });
+
+    buildEquipControls();
+    syncAll();
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Control de incapacidades IMSS - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv da control y registro de incapacidades IMSS ante RH."/>  
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Control_Registro_Incapacidades_IMSS">
+    <meta property="og:title" content="Control de incapacidades IMSS - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv da control y registro de incapacidades IMSS ante RH.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Control_Registro_Incapacidades_IMSS">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Control de incapacidades IMSS - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Control_Registro_Incapacidades_IMSS">
+    <meta name="twitter:title" content="Control de incapacidades IMSS - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv da control y registro de incapacidades IMSS ante RH.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+<div class="container">
+  <!-- Barra superior -->
+  <div class="toolbar no-print">
+    <div class="toolbar-group">
+      <button class="btn btn-secondary" onclick="window.history.back()">← Panel</button>
+      <button class="btn btn-primary" onclick="guardarRegistro()">💾 Guardar Incapacidad</button>
+      <button class="btn btn-secondary" onclick="window.print()">🖨 Imprimir / PDF</button>
+      <button class="btn btn-secondary" onclick="nuevoFormulario()">➕ Nuevo Registro</button>
+    </div>
+    <div class="toolbar-group">
+      <button class="btn btn-accent" onclick="exportarCSV()">📊 Exportar Historial CSV</button>
+    </div>
+  </div>
+
+  <!-- Documento Principal -->
+  <div class="sheet" id="printableArea">
+    <div class="doc-header">
+      <div class="doc-title">
+        <h1>CONTROL Y REGISTRO DE INCAPACIDADES IMSS</h1>
+        <p>DADIRUGES S.A. DE C.V. • ELEMSEGPRIV • Elemenxium Seguridad Privada • CDMX</p>
+      </div>
+      <div class="folio-box">
+        <span>Folio Interno</span>
+        <strong id="folioDisplay">INC-0001</strong>
+      </div>
+    </div>
+
+    <form id="incapacidadForm">
+      <!-- Sección 1 -->
+      <div class="section-title">1. Datos del Elemento Incapacitado</div>
+      <div class="grid">
+        <div class="form-group">
+          <label>Nombre Completo del Elemento <span class="req">*</span></label>
+          <input type="text" id="nombreElemento" placeholder="Apellido Paterno, Materno y Nombre(s)" required />
+        </div>
+        <div class="form-group">
+          <label>No. de Empleado</label>
+          <input type="text" id="numEmpleado" placeholder="Ej. EMP-104" />
+        </div>
+        <div class="form-group">
+          <label>Número de Seguridad Social (NSS) <span class="req">*</span></label>
+          <input type="text" id="nss" maxlength="11" placeholder="11 dígitos" required />
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top: 12px;">
+        <div class="form-group">
+          <label>Servicio / Instalación Asignada <span class="req">*</span></label>
+          <input type="text" id="servicio" placeholder="Nombre del residencial o empresa" required />
+        </div>
+        <div class="form-group">
+          <label>Turno Habitual</label>
+          <select id="turno">
+            <option value="12x12 Diurno">12×12 Diurno</option>
+            <option value="12x12 Nocturno">12×12 Nocturno</option>
+            <option value="24x24">24×24</option>
+            <option value="Administrativo / Supervisor">Administrativo / Supervisor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Fecha de Recepción en RH <span class="req">*</span></label>
+          <input type="date" id="fechaRecepcion" required />
+        </div>
+      </div>
+
+      <!-- Sección 2 -->
+      <div class="section-title">2. Datos del Certificado de Incapacidad (IMSS)</div>
+      <div class="grid">
+        <div class="form-group">
+          <label>Folio del Certificado IMSS <span class="req">*</span></label>
+          <input type="text" id="folioImss" placeholder="Ej. AB123456" style="text-transform: uppercase;" required />
+        </div>
+        <div class="form-group">
+          <label>Ramo de Seguro <span class="req">*</span></label>
+          <select id="ramoSeguro" onchange="actualizarInfoImss()">
+            <option value="Enfermedad General">Enfermedad General</option>
+            <option value="Riesgo de Trabajo">Riesgo de Trabajo (Accidente / Trayecto)</option>
+            <option value="Maternidad">Maternidad</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tipo de Incapacidad <span class="req">*</span></label>
+          <select id="tipoIncapacidad">
+            <option value="Inicial">Inicial</option>
+            <option value="Subsecuente">Subsecuente</option>
+            <option value="Recaída">Recaída</option>
+            <option value="Enlace / Única">Enlace / Única</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top: 12px;">
+        <div class="form-group">
+          <label>Fecha de Inicio (A partir del) <span class="req">*</span></label>
+          <input type="date" id="fechaInicio" onchange="calcularFechas()" required />
+        </div>
+        <div class="form-group">
+          <label>Días Autorizados <span class="req">*</span></label>
+          <input type="number" id="diasAutorizados" min="1" max="84" value="1" oninput="calcularFechas()" required />
+        </div>
+        <div class="form-group">
+          <label>Fecha de Término (Último día cubierto)</label>
+          <input type="date" id="fechaTermino" readonly />
+        </div>
+        <div class="form-group">
+          <label>Fecha de Reincorporación al Servicio</label>
+          <input type="date" id="fechaRegreso" readonly />
+        </div>
+      </div>
+
+      <div class="imss-info" id="imssInfoBox">
+        <strong>Regla IMSS / Nómina (Enfermedad General):</strong> El IMSS subsidia el <strong>60%</strong> del salario registrado a partir del <strong>4.º día</strong> de incapacidad (los primeros 3 días no generan subsidio del instituto). Requiere captura en SUA.
+      </div>
+
+      <!-- Sección 3 -->
+      <div class="section-title">3. Seguimiento Operativo y Evidencia Documental</div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Clínica / UMF Expedidora y Diagnóstico (Opcional)</label>
+          <input type="text" id="clinicaDiagnostico" placeholder="Ej. UMF 42 - Lumbalgia mecánica" />
+        </div>
+        <div class="form-group">
+          <label>Formato ST-7 / ST-2 (Solo Riesgo de Trabajo)</label>
+          <select id="estatusSt">
+            <option value="No aplica">No aplica</option>
+            <option value="Pendiente de entregar por trabajador">Pendiente de entregar por trabajador</option>
+            <option value="ST-7 Entregado y firmado por empresa">ST-7 Entregado y firmado por empresa</option>
+            <option value="ST-2 Alta médica recibida">ST-2 Alta médica recibida</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top: 12px;">
+        <label>Observaciones Operativas (Cobertura de turno / Relevo asignado)</label>
+        <textarea id="observaciones" rows="3" placeholder="Indique quién cubre el servicio durante la ausencia del elemento o notas adicionales..."></textarea>
+      </div>
+
+      <div class="form-group no-print" style="margin-top: 12px;">
+        <label>Adjuntar Foto del Certificado IMSS (Hoja Rosa / Comprobante Digital)</label>
+        <input type="file" id="fotoCertificado" accept="image/*" onchange="previsualizarImagen(event)" />
+        <div class="preview-box" id="previewBox"></div>
+      </div>
+
+      <!-- Firmas -->
+      <div class="signatures">
+        <div class="sig-box">
+          <div class="sig-line"></div>
+          <p>Nombre y Firma del Elemento<br>(Entrega Certificado Original)</p>
+        </div>
+        <div class="sig-box">
+          <div class="sig-line"></div>
+          <p>Recibió: Recursos Humanos / Operaciones<br>DADIRUGES S.A. DE C.V.</p>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Historial -->
+  <div class="history-card no-print">
+    <div class="history-header">
+      <h3>Historial de Incapacidades Registradas (<span id="totalCount">0</span>)</h3>
+      <input type="text" id="buscador" placeholder="Buscar por nombre, NSS o folio..." onkeyup="renderizarTabla()" style="max-width: 280px;" />
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Folio Int.</th>
+            <th>Elemento / NSS</th>
+            <th>Folio IMSS</th>
+            <th>Ramo</th>
+            <th>Periodo (Días)</th>
+            <th>Reincorporación</th>
+            <th>Estatus</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaHistorial">
+          <tr><td colspan="8" style="text-align:center; color: var(--muted);">No hay incapacidades registradas aún.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+  <style>
+    :root {
+      --primary: #0f2942;
+      --primary-light: #1e4268;
+      --accent: #c59b27;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #d1d9e2;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --warning: #b45309;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; line-height: 1.45; zoom:75%;}
+
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    /* Barra de herramientas */
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+      align-items: center; margin-bottom: 18px; background: var(--card);
+      padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border);
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      padding: 8px 14px; border: none; border-radius: 6px; cursor: pointer;
+      font-size: 0.9rem; font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-secondary { background: #e5e7eb; color: var(--text); }
+    .btn-secondary:hover { background: #d1d5db; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { opacity: 0.9; }
+    .btn-danger { background: #fee2e2; color: var(--danger); padding: 5px 10px; font-size: 0.8rem; }
+
+    /* Hoja principal */
+    .sheet {
+      background: var(--card); padding: 28px; border-radius: 8px;
+      border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      margin-bottom: 24px;
+    }
+
+    .doc-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 3px solid var(--primary); padding-bottom: 16px; margin-bottom: 20px;
+      flex-wrap: wrap; gap: 15px;
+    }
+    .doc-title h1 { font-size: 1.35rem; color: var(--primary); letter-spacing: 0.5px; }
+    .doc-title p { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
+    .folio-box {
+      background: #f8fafc; border: 2px solid var(--primary); padding: 8px 14px;
+      border-radius: 6px; text-align: right;
+    }
+    .folio-box span { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+    .folio-box strong { font-size: 1.15rem; color: var(--danger); font-family: monospace; }
+
+    .section-title {
+      background: var(--primary); color: #fff; padding: 7px 12px;
+      font-size: 0.95rem; font-weight: 600; border-radius: 4px; margin: 20px 0 14px;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.85rem; font-weight: 600; color: #374151; }
+    label .req { color: var(--danger); }
+
+    input, select, textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border);
+      border-radius: 5px; font-size: 0.92rem; background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(15,41,66,0.12);
+    }
+    input[readonly] { background: #f1f5f9; font-weight: 600; color: var(--primary); }
+
+    /* Caja informativa IMSS */
+    .imss-info {
+      margin-top: 12px; padding: 12px 14px; border-radius: 6px;
+      background: #eff6ff; border-left: 4px solid var(--primary);
+      font-size: 0.88rem; color: #1e3a8a;
+    }
+
+    /* Vista previa imagen */
+    .preview-box { margin-top: 8px; }
+    .preview-box img { max-height: 150px; border-radius: 6px; border: 1px solid var(--border); }
+
+    /* Firmas */
+    .signatures {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px; margin-top: 30px; padding-top: 20px; border-top: 1px dashed var(--border);
+    }
+    .sig-box { text-align: center; }
+    .sig-line { border-bottom: 1px solid #374151; height: 55px; margin-bottom: 6px; }
+    .sig-box p { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+    /* Tabla Historial */
+    .history-card {
+      background: var(--card); padding: 22px; border-radius: 8px; border: 1px solid var(--border);
+    }
+    .history-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; color: var(--primary); font-weight: 700; }
+    .badge {
+      padding: 3px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; display: inline-block;
+    }
+    .badge-active { background: #fef3c7; color: var(--warning); }
+    .badge-done { background: #dcfce7; color: var(--success); }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar, .history-card, .no-print { display: none !important; }
+      .sheet { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+<script>
+  const STORAGE_KEY = 'elemsegpriv_incapacidades_v1';
+  let imagenBase64 = '';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const hoy = new Date().toISOString().split('T')[0];
+    document.getElementById('fechaRecepcion').value = hoy;
+    document.getElementById('fechaInicio').value = hoy;
+    calcularFechas();
+    actualizarFolio();
+    renderizarTabla();
+  });
+
+  function obtenerRegistros() {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  }
+
+  function actualizarFolio() {
+    const registros = obtenerRegistros();
+    const siguiente = registros.length + 1;
+    document.getElementById('folioDisplay').textContent = 'INC-' + String(siguiente).padStart(4, '0');
+  }
+
+  function calcularFechas() {
+    const inicioVal = document.getElementById('fechaInicio').value;
+    const dias = parseInt(document.getElementById('diasAutorizados').value, 10);
+    if (!inicioVal || isNaN(dias) || dias < 1) return;
+
+    const [y, m, d] = inicioVal.split('-').map(Number);
+    const fechaInicio = new Date(y, m - 1, d);
+
+    // Último día cubierto = inicio + (dias - 1)
+    const fechaTermino = new Date(fechaInicio);
+    fechaTermino.setDate(fechaTermino.getDate() + (dias - 1));
+
+    // Reincorporación = inicio + dias
+    const fechaRegreso = new Date(fechaInicio);
+    fechaRegreso.setDate(fechaRegreso.getDate() + dias);
+
+    document.getElementById('fechaTermino').value = formatearFechaISO(fechaTermino);
+    document.getElementById('fechaRegreso').value = formatearFechaISO(fechaRegreso);
+  }
+
+  function formatearFechaISO(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function actualizarInfoImss() {
+    const ramo = document.getElementById('ramoSeguro').value;
+    const box = document.getElementById('imssInfoBox');
+    if (ramo === 'Enfermedad General') {
+      box.innerHTML = '<strong>Regla IMSS / Nómina (Enfermedad General):</strong> El IMSS subsidia el <strong>60%</strong> del salario registrado a partir del <strong>4.º día</strong> de incapacidad (los primeros 3 días no generan subsidio del instituto). Requiere captura en SUA.';
+    } else if (ramo === 'Riesgo de Trabajo') {
+      box.innerHTML = '<strong>Regla IMSS / Nómina (Riesgo de Trabajo):</strong> El IMSS cubre el <strong>100%</strong> del salario desde el <strong>1.er día</strong>. Es obligatorio dar seguimiento al formato <strong>ST-7</strong> y solicitar alta médica (<strong>ST-2</strong>) antes de reincorporar al guardia.';
+    } else {
+      box.innerHTML = '<strong>Regla IMSS / Nómina (Maternidad):</strong> El IMSS cubre el <strong>100%</strong> del salario durante <strong>84 días naturales</strong> (certificado único).';
+    }
+  }
+
+  function previsualizarImagen(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      imagenBase64 = e.target.result;
+      document.getElementById('previewBox').innerHTML = `<img src="${imagenBase64}" alt="Comprobante IMSS" />`;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function guardarRegistro() {
+    const form = document.getElementById('incapacidadForm');
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const registro = {
+      folioInterno: document.getElementById('folioDisplay').textContent,
+      nombreElemento: document.getElementById('nombreElemento').value.trim(),
+      numEmpleado: document.getElementById('numEmpleado').value.trim(),
+      nss: document.getElementById('nss').value.trim(),
+      servicio: document.getElementById('servicio').value.trim(),
+      turno: document.getElementById('turno').value,
+      fechaRecepcion: document.getElementById('fechaRecepcion').value,
+      folioImss: document.getElementById('folioImss').value.trim().toUpperCase(),
+      ramoSeguro: document.getElementById('ramoSeguro').value,
+      tipoIncapacidad: document.getElementById('tipoIncapacidad').value,
+      fechaInicio: document.getElementById('fechaInicio').value,
+      diasAutorizados: document.getElementById('diasAutorizados').value,
+      fechaTermino: document.getElementById('fechaTermino').value,
+      fechaRegreso: document.getElementById('fechaRegreso').value,
+      clinicaDiagnostico: document.getElementById('clinicaDiagnostico').value.trim(),
+      estatusSt: document.getElementById('estatusSt').value,
+      observaciones: document.getElementById('observaciones').value.trim(),
+      imagen: imagenBase64
+    };
+
+    const registros = obtenerRegistros();
+    registros.unshift(registro);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+
+    alert(`Incapacidad ${registro.folioInterno} guardada correctamente.`);
+    renderizarTabla();
+    actualizarFolio();
+  }
+
+  function nuevoFormulario() {
+    document.getElementById('incapacidadForm').reset();
+    imagenBase64 = '';
+    document.getElementById('previewBox').innerHTML = '';
+    const hoy = new Date().toISOString().split('T')[0];
+    document.getElementById('fechaRecepcion').value = hoy;
+    document.getElementById('fechaInicio').value = hoy;
+    document.getElementById('diasAutorizados').value = 1;
+    calcularFechas();
+    actualizarInfoImss();
+    actualizarFolio();
+  }
+
+  function cargarRegistro(index) {
+    const reg = obtenerRegistros()[index];
+    if (!reg) return;
+    document.getElementById('folioDisplay').textContent = reg.folioInterno;
+    document.getElementById('nombreElemento').value = reg.nombreElemento;
+    document.getElementById('numEmpleado').value = reg.numEmpleado;
+    document.getElementById('nss').value = reg.nss;
+    document.getElementById('servicio').value = reg.servicio;
+    document.getElementById('turno').value = reg.turno;
+    document.getElementById('fechaRecepcion').value = reg.fechaRecepcion;
+    document.getElementById('folioImss').value = reg.folioImss;
+    document.getElementById('ramoSeguro').value = reg.ramoSeguro;
+    document.getElementById('tipoIncapacidad').value = reg.tipoIncapacidad;
+    document.getElementById('fechaInicio').value = reg.fechaInicio;
+    document.getElementById('diasAutorizados').value = reg.diasAutorizados;
+    document.getElementById('fechaTermino').value = reg.fechaTermino;
+    document.getElementById('fechaRegreso').value = reg.fechaRegreso;
+    document.getElementById('clinicaDiagnostico').value = reg.clinicaDiagnostico;
+    document.getElementById('estatusSt').value = reg.estatusSt;
+    document.getElementById('observaciones').value = reg.observaciones;
+    imagenBase64 = reg.imagen || '';
+    document.getElementById('previewBox').innerHTML = imagenBase64
+      ? `<img src="${imagenBase64}" alt="Comprobante IMSS" />`
+      : '';
+    actualizarInfoImss();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function eliminarRegistro(index) {
+    if (!confirm('¿Eliminar este registro de incapacidad?')) return;
+    const registros = obtenerRegistros();
+    registros.splice(index, 1);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+    renderizarTabla();
+    actualizarFolio();
+  }
+
+  function renderizarTabla() {
+    const registros = obtenerRegistros();
+    const filtro = document.getElementById('buscador').value.toLowerCase();
+    const tbody = document.getElementById('tablaHistorial');
+    document.getElementById('totalCount').textContent = registros.length;
+
+    const filtrados = registros
+      .map((r, originalIndex) => ({ ...r, originalIndex }))
+      .filter(r =>
+        r.nombreElemento.toLowerCase().includes(filtro) ||
+        r.nss.includes(filtro) ||
+        r.folioImss.toLowerCase().includes(filtro) ||
+        r.folioInterno.toLowerCase().includes(filtro)
+      );
+
+    if (filtrados.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color: var(--muted);">Sin registros que coincidan.</td></tr>';
+      return;
+    }
+
+    const hoy = new Date().toISOString().split('T')[0];
+    tbody.innerHTML = filtrados.map(r => {
+      const vigente = hoy <= r.fechaTermino;
+      const badge = vigente
+        ? '<span class="badge badge-active">Vigente</span>'
+        : '<span class="badge badge-done">Concluida</span>';
+
+      return `
+        <tr>
+          <td><strong>${r.folioInterno}</strong></td>
+          <td>${r.nombreElemento}<br><small style="color:var(--muted)">NSS: ${r.nss}</small></td>
+          <td><code>${r.folioImss}</code></td>
+          <td>${r.ramoSeguro}<br><small>${r.tipoIncapacidad}</small></td>
+          <td>${r.fechaInicio} al ${r.fechaTermino}<br><strong>(${r.diasAutorizados} días)</strong></td>
+          <td><strong>${r.fechaRegreso}</strong></td>
+          <td>${badge}</td>
+          <td>
+            <button type="button" class="btn btn-secondary" style="padding:5px 9px; font-size:0.8rem;" onclick="cargarRegistro(${r.originalIndex})">Ver</button>
+            <button type="button" class="btn btn-danger" onclick="eliminarRegistro(${r.originalIndex})">✕</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function exportarCSV() {
+    const registros = obtenerRegistros();
+    if (registros.length === 0) {
+      alert('No hay registros para exportar.');
+      return;
+    }
+
+    const headers = [
+      'Folio Interno', 'Empleado', 'No Empleado', 'NSS', 'Servicio',
+      'Turno', 'Folio IMSS', 'Ramo', 'Tipo', 'Inicio',
+      'Dias', 'Termino', 'Reincorporacion', 'Estatus ST', 'Observaciones'
+    ];
+
+    const rows = registros.map(r => [
+      r.folioInterno,
+      `"${r.nombreElemento.replace(/"/g, '""')}"`,
+      r.numEmpleado,
+      `"\t${r.nss}"`,
+      `"${r.servicio.replace(/"/g, '""')}"`,
+      r.turno,
+      r.folioImss,
+      r.ramoSeguro,
+      r.tipoIncapacidad,
+      r.fechaInicio,
+      r.diasAutorizados,
+      r.fechaTermino,
+      r.fechaRegreso,
+      `"${r.estatusSt}"`,
+      `"${r.observaciones.replace(/"/g, '""')}"`
+    ]);
+
+    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Incapacidades_IMSS_ELEMSEGPRIV_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+</script>
+
+</body>
+</html>

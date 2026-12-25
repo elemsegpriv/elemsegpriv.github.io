@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Carta de renuncia voluntaria - ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv da carta de renuncia voluntaria ante RH."/>  
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Carta_renuncia">
+    <meta property="og:title" content="Carta de renuncia voluntaria - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv da carta de renuncia voluntaria ante RH.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Carta_renuncia">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Carta de renuncia voluntaria - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Carta_renuncia">
+    <meta name="twitter:title" content="Carta de renuncia voluntaria - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv da carta de renuncia voluntaria ante RH.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+<div class="container">
+  <div class="toolbar no-print">
+    <div class="toolbar-group">
+      <button class="btn btn-secondary" onclick="window.history.back()">← Panel</button>
+      <button class="btn btn-primary" onclick="guardarRenuncia()">💾 Guardar Registro</button>
+      <button class="btn btn-secondary" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+      <button class="btn btn-secondary" onclick="limpiarFormulario()">➕ Nueva Renuncia</button>
+    </div>
+  </div>
+
+  <!-- Formulario de captura rápida -->
+  <div class="capture-card no-print">
+    <div class="capture-title">Datos del Elemento para Generar Carta de Renuncia</div>
+    <div class="grid">
+      <div class="form-group">
+        <label>Nombre Completo del Elemento *</label>
+        <input type="text" id="inNombre" placeholder="Nombre(s) y Apellidos" oninput="actualizarCarta()" />
+      </div>
+      <div class="form-group">
+        <label>No. de Empleado / CURP</label>
+        <input type="text" id="inId" placeholder="Ej. EMP-089" oninput="actualizarCarta()" />
+      </div>
+      <div class="form-group">
+        <label>Puesto / Categoría</label>
+        <input type="text" id="inPuesto" value="Guardia de Seguridad Intramuros" oninput="actualizarCarta()" />
+      </div>
+      <div class="form-group">
+        <label>Servicio / Instalación Asignada *</label>
+        <input type="text" id="inServicio" placeholder="Ej. Residencial Bosques" oninput="actualizarCarta()" />
+      </div>
+      <div class="form-group">
+        <label>Fecha de Ingreso</label>
+        <input type="date" id="inIngreso" oninput="actualizarCarta()" />
+      </div>
+      <div class="form-group">
+        <label>Fecha Efectiva de Baja (Último día) *</label>
+        <input type="date" id="inBaja" oninput="actualizarCarta()" />
+      </div>
+      <div class="form-group">
+        <label>Motivo de Separación (Control interno)</label>
+        <select id="inMotivo">
+          <option value="Motivos personales">Motivos personales</option>
+          <option value="Cambio de domicilio">Cambio de domicilio</option>
+          <option value="Nueva oferta laboral">Nueva oferta laboral</option>
+          <option value="Motivos familiares / salud">Motivos familiares / salud</option>
+          <option value="Estudios">Estudios</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Estatus de Entrega de Uniforme/Equipo</label>
+        <select id="inEquipo" onchange="actualizarCarta()">
+          <option value="Entrego completo el uniforme y equipo asignado sin adeudo.">Entrega completa sin adeudo</option>
+          <option value="Queda pendiente de descuento en finiquito el equipo no devuelto.">Con adeudo de uniforme/equipo</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Documento Imprimible -->
+  <div class="letter-sheet">
+    <div class="letter-header">
+      <div>
+        <h2>CARTA DE RENUNCIA VOLUNTARIA</h2>
+        <p>DADIRUGES S.A. DE C.V. • ELEMSEGPRIV • Elemenxium Seguridad Privada</p>
+      </div>
+      <div class="folio-tag" id="outFolio">REN-0001</div>
+    </div>
+
+    <div class="letter-date">
+      Ciudad de México, a <span id="outFechaTexto">____ de __________ de 2026</span>.
+    </div>
+
+    <div class="letter-recipient">
+      DADIRUGES S.A. DE C.V. / ELEMSEGPRIV<br>
+      DEPARTAMENTO DE RECURSOS HUMANOS Y OPERACIONES<br>
+      P R E S E N T E.
+    </div>
+
+    <div class="letter-body">
+      <p>
+        Por medio de la presente, el (la) que suscribe C. <span class="highlight" id="outNombre">[NOMBRE COMPLETO DEL ELEMENTO]</span>, con identificación interna <span class="highlight" id="outId">[NO. EMPLEADO]</span>, desempeñándome como <span class="highlight" id="outPuesto">Guardia de Seguridad Intramuros</span> en el servicio denominado <span class="highlight" id="outServicio">[SERVICIO ASIGNADO]</span>, me dirijo a ustedes de la manera más atenta para presentar mi <strong>RENUNCIA VOLUNTARIA</strong> con carácter de irrevocable al puesto que venía desempeñando, con fecha efectiva a partir del día <span class="highlight" id="outFechaBaja">[FECHA DE BAJA]</span>, dando así por terminada la relación laboral que nos unía en términos de lo dispuesto por el artículo 53, fracción I, de la Ley Federal del Trabajo.
+      </p>
+
+      <p>
+        Manifiesto expresamente que esta decisión obedece única y exclusivamente a intereses personales, sin que medie coacción, presión, engaño o vicio alguno de la voluntad. Asimismo, hago constar que durante el tiempo que presté mis servicios para <strong>DADIRUGES S.A. DE C.V.</strong> (desde mi fecha de ingreso el <span class="highlight" id="outFechaIngreso">[FECHA INGRESO]</span> hasta el día de hoy), siempre me fueron cubiertos puntual e íntegramente todos mis salarios ordinarios, tiempos extraordinarios, descansos, vacaciones, prima vacacional, aguinaldo y demás prestaciones legales y contractuales a las que tuve derecho, por lo que <strong>no se me adeuda cantidad alguna</strong> por ningún concepto.
+      </p>
+
+      <p>
+        De igual forma, declaro bajo protesta de decir verdad que durante la vigencia de la relación laboral no sufrí accidente de trabajo ni enfermedad profesional alguna, otorgando a la empresa el más amplio finiquito que en derecho proceda y no reservándome acción o derecho alguno que ejercitar en su contra, ni de sus representantes legales, clientes o empresas relacionadas.
+      </p>
+
+      <div class="checklist-equipo">
+        <strong>Constancia de Entrega de Uniforme y Equipo Operativo:</strong>
+        <p id="outEquipo" style="margin-bottom: 8px;">Entrego completo el uniforme y equipo asignado sin adeudo.</p>
+        <div class="checklist-items">
+          <span>[ &nbsp; ] Camisola / Playera</span>
+          <span>[ &nbsp; ] Pantalón táctico</span>
+          <span>[ &nbsp; ] Fornitura / Accesorios</span>
+          <span>[ &nbsp; ] Credencial / Gafete</span>
+          <span>[ &nbsp; ] Equipo de radiocomunicación</span>
+        </div>
+      </div>
+
+      <p>
+        Agradezco las atenciones y facilidades brindadas durante mi permanencia en la corporación.
+      </p>
+    </div>
+
+    <!-- Firmas y Huella -->
+    <div class="sign-area">
+      <div class="sign-block">
+        <div class="sign-line"></div>
+        <p><strong>ATENTAMENTE</strong><br><span id="outFirmaNombre">[NOMBRE COMPLETO DEL ELEMENTO]</span><br>Firma Autógrafa del Trabajador</p>
+      </div>
+
+      <div class="fingerprint-block">
+        <div class="fingerprint-box"></div>
+        <span>HUELLA PULGAR DERECHO</span>
+      </div>
+
+      <div class="sign-block">
+        <div class="sign-line"></div>
+        <p><strong>RECIBIÓ DE CONFORMIDAD</strong><br>Recursos Humanos / Operaciones<br>DADIRUGES S.A. DE C.V.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historial -->
+  <div class="history-card no-print">
+    <h3 style="color: var(--primary); font-size: 1rem;">Historial de Renuncias Registradas (<span id="countRenuncias">0</span>)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Folio</th>
+          <th>Elemento</th>
+          <th>Servicio</th>
+          <th>Fecha Baja</th>
+          <th>Motivo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaRenuncias">
+        <tr><td colspan="6" style="text-align:center; color: var(--muted);">No hay renuncias registradas aún.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+  <style>
+    :root {
+      --primary: #0f2942;
+      --primary-light: #1e4268;
+      --accent: #c59b27;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #d1d9e2;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --danger: #b91c1c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; line-height: 1.5; zoom:75%;}
+    .container { max-width: 960px; margin: 0 auto; }
+
+    /* Barra superior */
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+      align-items: center; margin-bottom: 18px; background: var(--card);
+      padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border);
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      padding: 8px 14px; border: none; border-radius: 6px; cursor: pointer;
+      font-size: 0.9rem; font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-secondary { background: #e5e7eb; color: var(--text); }
+    .btn-secondary:hover { background: #d1d5db; }
+    .btn-danger { background: #fee2e2; color: var(--danger); padding: 4px 9px; font-size: 0.8rem; }
+
+    /* Panel de captura */
+    .capture-card {
+      background: var(--card); padding: 20px; border-radius: 8px;
+      border: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .capture-title {
+      font-size: 1rem; font-weight: 700; color: var(--primary);
+      margin-bottom: 14px; border-bottom: 2px solid var(--border); padding-bottom: 6px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    label { font-size: 0.82rem; font-weight: 600; color: #374151; }
+    input, select {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: 5px; font-size: 0.9rem; background: #fff;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+
+    /* Hoja Carta Formal */
+    .letter-sheet {
+      background: #fff; padding: 45px 50px; border-radius: 8px;
+      border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-bottom: 24px; color: #111827;
+    }
+    .letter-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 24px;
+    }
+    .letter-header h2 { font-size: 1.15rem; color: var(--primary); }
+    .letter-header p { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .folio-tag { font-family: monospace; font-weight: 700; color: var(--danger); font-size: 0.95rem; }
+
+    .letter-date { text-align: right; font-size: 0.95rem; margin-bottom: 24px; font-weight: 500; }
+    .letter-recipient { font-weight: 700; font-size: 0.98rem; margin-bottom: 20px; line-height: 1.4; }
+    .letter-body p {
+      text-align: justify; margin-bottom: 16px; font-size: 0.96rem; line-height: 1.65;
+    }
+    .highlight { font-weight: 700; text-decoration: underline; }
+
+    .checklist-equipo {
+      background: #f8fafc; border: 1px solid var(--border); padding: 12px 16px;
+      border-radius: 6px; margin: 18px 0; font-size: 0.88rem;
+    }
+    .checklist-equipo strong { display: block; margin-bottom: 6px; color: var(--primary); }
+    .checklist-items { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    /* Zona de Firma y Huella */
+    .sign-area {
+      display: flex; justify-content: space-around; align-items: flex-end;
+      margin-top: 45px; gap: 30px; flex-wrap: wrap;
+    }
+    .sign-block { text-align: center; flex: 1; min-width: 240px; }
+    .sign-line { border-bottom: 1px solid #111827; height: 65px; margin-bottom: 8px; }
+    .sign-block p { font-size: 0.85rem; line-height: 1.35; }
+
+    .fingerprint-block { text-align: center; width: 110px; }
+    .fingerprint-box {
+      width: 95px; height: 115px; border: 1.5px solid #374151;
+      border-radius: 6px; margin: 0 auto 6px; background: #fafafa;
+    }
+    .fingerprint-block span { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+
+    /* Historial */
+    .history-card {
+      background: var(--card); padding: 20px; border-radius: 8px; border: 1px solid var(--border);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 10px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; color: var(--primary); }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .letter-sheet {
+        box-shadow: none; border: none; padding: 15px 25px; margin: 0;
+      }
+    }
+  </style>
+<script>
+  const KEY_RENUNCIAS = 'elemsegpriv_renuncias_v1';
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const hoy = new Date().toISOString().split('T')[0];
+    document.getElementById('inBaja').value = hoy;
+    actualizarFolio();
+    actualizarCarta();
+    renderTabla();
+  });
+
+  function fechaALetra(isoStr) {
+    if (!isoStr) return '____ de __________ de ____';
+    const [y, m, d] = isoStr.split('-').map(Number);
+    return `${d} de ${MESES[m - 1]} de ${y}`;
+  }
+
+  function actualizarCarta() {
+    const nombre = document.getElementById('inNombre').value.trim().toUpperCase() || '[NOMBRE COMPLETO DEL ELEMENTO]';
+    const id = document.getElementById('inId').value.trim().toUpperCase() || '[NO. EMPLEADO]';
+    const puesto = document.getElementById('inPuesto').value.trim() || 'Guardia de Seguridad Intramuros';
+    const servicio = document.getElementById('inServicio').value.trim() || '[SERVICIO ASIGNADO]';
+    const ingreso = document.getElementById('inIngreso').value;
+    const baja = document.getElementById('inBaja').value;
+    const equipo = document.getElementById('inEquipo').value;
+
+    document.getElementById('outNombre').textContent = nombre;
+    document.getElementById('outFirmaNombre').textContent = nombre;
+    document.getElementById('outId').textContent = id;
+    document.getElementById('outPuesto').textContent = puesto;
+    document.getElementById('outServicio').textContent = servicio;
+    document.getElementById('outFechaIngreso').textContent = fechaALetra(ingreso);
+    document.getElementById('outFechaBaja').textContent = fechaALetra(baja);
+    document.getElementById('outFechaTexto').textContent = fechaALetra(baja);
+    document.getElementById('outEquipo').textContent = equipo;
+  }
+
+  function obtenerRegistros() {
+    return JSON.parse(localStorage.getItem(KEY_RENUNCIAS) || '[]');
+  }
+
+  function actualizarFolio() {
+    const lista = obtenerRegistros();
+    document.getElementById('outFolio').textContent = 'REN-' + String(lista.length + 1).padStart(4, '0');
+  }
+
+  function guardarRenuncia() {
+    const nombre = document.getElementById('inNombre').value.trim();
+    const servicio = document.getElementById('inServicio').value.trim();
+    const baja = document.getElementById('inBaja').value;
+
+    if (!nombre || !servicio || !baja) {
+      alert('Por favor completa Nombre del Elemento, Servicio Asignado y Fecha de Baja.');
+      return;
+    }
+
+    const registro = {
+      folio: document.getElementById('outFolio').textContent,
+      nombre: nombre.toUpperCase(),
+      id: document.getElementById('inId').value.trim().toUpperCase(),
+      puesto: document.getElementById('inPuesto').value.trim(),
+      servicio,
+      ingreso: document.getElementById('inIngreso').value,
+      baja,
+      motivo: document.getElementById('inMotivo').value,
+      equipo: document.getElementById('inEquipo').value
+    };
+
+    const lista = obtenerRegistros();
+    lista.unshift(registro);
+    localStorage.setItem(KEY_RENUNCIAS, JSON.stringify(lista));
+
+    alert(`Renuncia ${registro.folio} guardada en el historial.`);
+    renderTabla();
+    actualizarFolio();
+  }
+
+  function cargarRenuncia(idx) {
+    const r = obtenerRegistros()[idx];
+    if (!r) return;
+    document.getElementById('outFolio').textContent = r.folio;
+    document.getElementById('inNombre').value = r.nombre;
+    document.getElementById('inId').value = r.id;
+    document.getElementById('inPuesto').value = r.puesto;
+    document.getElementById('inServicio').value = r.servicio;
+    document.getElementById('inIngreso').value = r.ingreso;
+    document.getElementById('inBaja').value = r.baja;
+    document.getElementById('inMotivo').value = r.motivo;
+    document.getElementById('inEquipo').value = r.equipo;
+    actualizarCarta();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function eliminarRenuncia(idx) {
+    if (!confirm('¿Eliminar este registro de renuncia?')) return;
+    const lista = obtenerRegistros();
+    lista.splice(idx, 1);
+    localStorage.setItem(KEY_RENUNCIAS, JSON.stringify(lista));
+    renderTabla();
+    actualizarFolio();
+  }
+
+  function limpiarFormulario() {
+    document.getElementById('inNombre').value = '';
+    document.getElementById('inId').value = '';
+    document.getElementById('inServicio').value = '';
+    document.getElementById('inIngreso').value = '';
+    document.getElementById('inBaja').value = new Date().toISOString().split('T')[0];
+    actualizarFolio();
+    actualizarCarta();
+  }
+
+  function renderTabla() {
+    const lista = obtenerRegistros();
+    const tbody = document.getElementById('tablaRenuncias');
+    document.getElementById('countRenuncias').textContent = lista.length;
+
+    if (lista.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color: var(--muted);">No hay renuncias registradas aún.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = lista.map((r, i) => `
+      <tr>
+        <td><strong>${r.folio}</strong></td>
+        <td>${r.nombre}</td>
+        <td>${r.servicio}</td>
+        <td>${r.baja}</td>
+        <td>${r.motivo}</td>
+        <td>
+          <button type="button" class="btn btn-secondary" style="padding:4px 8px; font-size:0.8rem;" onclick="cargarRenuncia(${i})">Ver</button>
+          <button type="button" class="btn btn-danger" onclick="eliminarRenuncia(${i})">✕</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+</script>
+
+</body>
+</html>

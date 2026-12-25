@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Reporte de resultados toxicológicos y alcoholimetría - ELEMSEGPRIV</title>  
+<meta name="description" content="Elemsegpriv da reporte de resultados toxicológicos y alcoholimetría ante RH."/>  
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Reporte_toxicologico">
+    <meta property="og:title" content="Reporte de resultados toxicológicos y alcoholimetría - ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv da reporte de resultados toxicológicos y alcoholimetría ante RH.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Reporte_toxicologico">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Reporte de resultados toxicológicos y alcoholimetría - ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Reporte_toxicologico">
+    <meta name="twitter:title" content="Reporte de resultados toxicológicos y alcoholimetría - ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv da reporte de resultados toxicológicos y alcoholimetría ante RH.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <div class="topbar">
+    <div class="topbar-title">Reporte de Resultados Toxicológicos y Alcoholimetría - ELEMSEGPRIV</div>
+    <div class="topbar-actions">
+      <button class="btn btn-panel" onclick="window.history.back()">← Panel</button>
+      <button class="btn btn-save" onclick="guardarRegistro()">💾 Guardar Registro</button>
+      <button class="btn btn-print" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+      <button class="btn btn-new" onclick="nuevoFormato()">➕ Nuevo Formato</button>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <!-- Formulario Izquierdo -->
+    <div class="form-panel">
+      <h2>Captura de Resultados de Prueba</h2>
+
+      <div class="section-label">1. Datos del Elemento y Toma</div>
+      <div class="form-group">
+        <label>Nombre Completo del Elemento *</label>
+        <input type="text" id="inNombre" placeholder="Ej. Roberto Sánchez Díaz" oninput="actualizarVista()">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>CURP / CUIP *</label>
+          <input type="text" id="inCurp" placeholder="Clave única" oninput="actualizarVista()">
+        </div>
+        <div class="form-group">
+          <label>Folio Consentimiento</label>
+          <input type="text" id="inFolioConsent" placeholder="Ej. TOX-0001" oninput="actualizarVista()">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Motivo de Aplicación</label>
+          <select id="inMotivo" onchange="actualizarVista()">
+            <option value="Nuevo Ingreso">Nuevo Ingreso</option>
+            <option value="Aleatoria / Sorpresa en Servicio">Aleatoria en Servicio</option>
+            <option value="Periódica / Revalidación">Periódica / Revalidación</option>
+            <option value="Extraordinaria / Incidente">Extraordinaria / Incidente</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Fecha y Hora de Toma *</label>
+          <input type="date" id="inFecha" onchange="actualizarVista()">
+        </div>
+      </div>
+
+      <div class="section-label">2. Alcoholimetría en Aire Espirado</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Lectura (mg/L) *</label>
+          <input type="number" step="0.01" min="0" id="inAlcoholVal" value="0.00" oninput="actualizarVista()">
+        </div>
+        <div class="form-group">
+          <label>Equipo / Serie Alcoholímetro</label>
+          <input type="text" id="inEquipoAlc" placeholder="Ej. AlcoSensor IV #4821" oninput="actualizarVista()">
+        </div>
+      </div>
+
+      <div class="section-label">3. Panel Toxicológico (6 Metabolitos)</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tipo de Muestra</label>
+          <select id="inMuestra" onchange="actualizarVista()">
+            <option value="Orina (Inmunoensayo rápido 6 parámetros)">Orina (6 parámetros)</option>
+            <option value="Saliva (Panel oral rápido)">Saliva (Panel oral)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Lote y Caducidad Kit</label>
+          <input type="text" id="inLote" placeholder="Lote: 2026-A / Cad: 12/2027" oninput="actualizarVista()">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Marihuana (THC)</label>
+          <select id="toxThc" onchange="actualizarVista()">
+            <option value="NEGATIVO">NEGATIVO</option>
+            <option value="POSITIVO">POSITIVO</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Cocaína (COC)</label>
+          <select id="toxCoc" onchange="actualizarVista()">
+            <option value="NEGATIVO">NEGATIVO</option>
+            <option value="POSITIVO">POSITIVO</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Anfetaminas (AMP)</label>
+          <select id="toxAmp" onchange="actualizarVista()">
+            <option value="NEGATIVO">NEGATIVO</option>
+            <option value="POSITIVO">POSITIVO</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Metanfetaminas (MET)</label>
+          <select id="toxMet" onchange="actualizarVista()">
+            <option value="NEGATIVO">NEGATIVO</option>
+            <option value="POSITIVO">POSITIVO</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Benzodiacepinas (BZO)</label>
+          <select id="toxBzo" onchange="actualizarVista()">
+            <option value="NEGATIVO">NEGATIVO</option>
+            <option value="POSITIVO">POSITIVO</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Opiáceos (OPI)</label>
+          <select id="toxOpi" onchange="actualizarVista()">
+            <option value="NEGATIVO">NEGATIVO</option>
+            <option value="POSITIVO">POSITIVO</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Observaciones / Medicamentos Declarados</label>
+        <textarea id="inObs" rows="2" oninput="actualizarVista()">Muestra íntegra, temperatura y control de validez dentro de rango normal. Sin consumo de medicamentos reportado.</textarea>
+      </div>
+
+      <div class="section-label">4. Responsable de Toma / Químico</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre del Evaluador *</label>
+          <input type="text" id="inEvaluador" placeholder="QFB / Dr. Nombre Completo" oninput="actualizarVista()">
+        </div>
+        <div class="form-group">
+          <label>Cédula / Cargo *</label>
+          <input type="text" id="inCedula" placeholder="Cédula o Puesto" oninput="actualizarVista()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista Previa del Documento Oficial -->
+    <div class="document-sheet" id="documentoImprimible">
+      <div class="doc-header">
+        <div>
+          <h1>Reporte de Resultados Toxicológicos y Alcoholimetría</h1>
+          <div class="doc-subtitle">DADIRUGES S.A. DE C.V. • ELEMSEGPRIV • Elemenxium Seguridad Privada • CDMX</div>
+        </div>
+        <div class="folio-box" id="outFolio">LAB-0001</div>
+      </div>
+
+      <div class="doc-date" id="outFechaTexto">Ciudad de México, a ____ de __________ de 2026.</div>
+
+      <table class="info-grid">
+        <tr>
+          <td class="info-label">Elemento:</td>
+          <td colspan="3"><strong id="outNombre">[NOMBRE COMPLETO DEL ELEMENTO]</strong></td>
+        </tr>
+        <tr>
+          <td class="info-label">CURP / CUIP:</td>
+          <td id="outCurp">[CURP / CUIP]</td>
+          <td class="info-label">Consentimiento:</td>
+          <td id="outFolioConsent">TOX-0001</td>
+        </tr>
+        <tr>
+          <td class="info-label">Motivo Prueba:</td>
+          <td id="outMotivo">Nuevo Ingreso</td>
+          <td class="info-label">Tipo Muestra:</td>
+          <td id="outMuestra">Orina (Inmunoensayo rápido 6 parámetros)</td>
+        </tr>
+        <tr>
+          <td class="info-label">Cadena Custodia:</td>
+          <td colspan="3" id="outLote">Kit sellado verificado al momento de la toma</td>
+        </tr>
+      </table>
+
+      <div class="doc-section-title">I. Prueba de Detección de Alcohol en Aliento (Alcoholimetría)</div>
+      <table class="lab-table">
+        <thead>
+          <tr>
+            <th style="width:42%;">Equipo Utilizado / Serie</th>
+            <th style="width:20%;">Límite Permitido</th>
+            <th style="width:20%;">Lectura Obtenida</th>
+            <th style="width:18%;">Resultado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td id="outEquipoAlc">Alcoholímetro Digital Calibrado</td>
+            <td>0.00 mg/L</td>
+            <td><strong id="outAlcoholVal">0.00 mg/L</strong></td>
+            <td><span class="badge-status st-negativo" id="bdgAlcohol">NEGATIVO</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="doc-section-title">II. Panel Toxicológico Multidrogas (6 Parámetros)</div>
+      <table class="lab-table">
+        <thead>
+          <tr>
+            <th style="width:52%;">Sustancia / Metabolito Evaluado</th>
+            <th style="width:28%;">Punto de Corte (Cut-Off)</th>
+            <th style="width:20%;">Resultado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Marihuana / Cannabinoides (THC)</strong></td>
+            <td>50 ng/mL</td>
+            <td><span class="badge-status st-negativo" id="bdgThc">NEGATIVO</span></td>
+          </tr>
+          <tr>
+            <td><strong>Cocaína / Benzoilecgonina (COC)</strong></td>
+            <td>300 ng/mL</td>
+            <td><span class="badge-status st-negativo" id="bdgCoc">NEGATIVO</span></td>
+          </tr>
+          <tr>
+            <td><strong>Anfetaminas (AMP)</strong></td>
+            <td>1,000 ng/mL</td>
+            <td><span class="badge-status st-negativo" id="bdgAmp">NEGATIVO</span></td>
+          </tr>
+          <tr>
+            <td><strong>Metanfetaminas (MET)</strong></td>
+            <td>1,000 ng/mL</td>
+            <td><span class="badge-status st-negativo" id="bdgMet">NEGATIVO</span></td>
+          </tr>
+          <tr>
+            <td><strong>Benzodiacepinas (BZO)</strong></td>
+            <td>300 ng/mL</td>
+            <td><span class="badge-status st-negativo" id="bdgBzo">NEGATIVO</span></td>
+          </tr>
+          <tr>
+            <td><strong>Opiáceos / Morfina (OPI)</strong></td>
+            <td>2,000 ng/mL</td>
+            <td><span class="badge-status st-negativo" id="bdgOpi">NEGATIVO</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="doc-section-title">III. Observaciones Técnicas y Cadena de Custodia</div>
+      <div id="outObs" style="border:1px solid #cbd5e1; padding:10px; font-size:0.83rem; margin-bottom:12px;">
+        Muestra íntegra, temperatura y control de validez dentro de rango normal. Sin consumo de medicamentos reportado.
+      </div>
+
+      <div class="dictamen-banner">
+        <span id="outDictamenFinal" style="color: #166534;">RESULTADO GLOBAL: NEGATIVO A ALCOHOL Y SUSTANCIAS PSICOTRÓPICAS (APTO)</span>
+      </div>
+
+      <p class="legal-note">
+        El presente reporte respalda la evaluación practicada con previo consentimiento expreso del elemento, en cumplimiento al artículo 47 fracción XIII y artículo 134 fracción X de la Ley Federal del Trabajo, así como la Ley de Seguridad Privada para la Ciudad de México. Datos personales sensibles resguardados bajo la LFPDPPP.
+      </p>
+
+      <div class="signatures-row">
+        <div class="sig-box">
+          <strong id="outEvaluador">[NOMBRE DEL EVALUADOR]</strong><br>
+          Aplicó y Validó Prueba<br>
+          <span id="outCedula">[CÉDULA / CARGO]</span>
+        </div>
+        <div class="sig-box">
+          <strong id="outNombreFirma">[NOMBRE DEL ELEMENTO]</strong><br>
+          Firma de Conformidad de Resultado<br>
+          (Huella Pulgar Derecho)
+        </div>
+        <div class="sig-box">
+          <strong>Recursos Humanos / Operaciones</strong><br>
+          Recibió Reporte de Laboratorio<br>
+          DADIRUGES S.A. DE C.V.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historial Inferior -->
+  <div class="history-panel">
+    <h3 style="margin-top:0; font-size:1rem; color:var(--primary);">
+      Historial de Reportes Toxicológicos y Alcoholimetría (<span id="countHistorial">0</span>)
+    </h3>
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Folio</th>
+          <th>Elemento</th>
+          <th>CURP / CUIP</th>
+          <th>Resultado Global</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaHistorial">
+        <tr>
+          <td colspan="6" style="text-align:center; color:#64748b;">No hay registros guardados aún.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e3a8a;
+      --accent: #059669;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --bg: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #1e293b;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text);zoom:75%; }
+
+    /* Barra Superior */
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .topbar-title { font-weight: 700; font-size: 1rem; }
+    .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-panel { background: #334155; color: #fff; }
+    .btn-save { background: var(--accent); color: #fff; }
+    .btn-print { background: #2563eb; color: #fff; }
+    .btn-new { background: #475569; color: #fff; }
+
+    /* Contenedor Principal */
+    .main-layout {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 15px;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 960px) { .main-layout { grid-template-columns: 1fr; } }
+
+    /* Formulario Izquierdo */
+    .form-panel {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      height: fit-content;
+    }
+    .form-panel h2 {
+      margin: 0 0 15px;
+      font-size: 1.05rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 8px;
+    }
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 15px 0 8px;
+      letter-spacing: 0.5px;
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 3px; color: #334155; }
+    input, select, textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.85rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--secondary); }
+
+    /* Documento Oficial */
+    .document-sheet {
+      background: #fff;
+      padding: 35px 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 15px;
+    }
+    .doc-header h1 { margin: 0; font-size: 1.15rem; color: var(--primary); text-transform: uppercase; }
+    .doc-subtitle { font-size: 0.78rem; color: #475569; font-weight: 600; margin-top: 3px; }
+    .folio-box {
+      border: 1.5px solid var(--primary);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--primary);
+      background: #f8fafc;
+    }
+    .doc-date { text-align: right; font-size: 0.82rem; margin-bottom: 12px; }
+
+    .info-grid, .lab-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+    }
+    .info-grid td, .lab-table td, .lab-table th {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+    }
+    .info-label { background: #f1f5f9; font-weight: 700; width: 22%; color: #1e293b; }
+    .lab-table th { background: #f1f5f9; text-align: left; }
+
+    .doc-section-title {
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 14px 0 8px;
+    }
+
+    .badge-status {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      display: inline-block;
+    }
+    .st-negativo { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .st-positivo { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    .dictamen-banner {
+      border: 2px solid var(--primary);
+      padding: 12px;
+      text-align: center;
+      border-radius: 6px;
+      margin: 15px 0;
+      background: #f8fafc;
+    }
+    .dictamen-banner span { font-size: 1.02rem; font-weight: 800; letter-spacing: 0.4px; }
+
+    .legal-note { font-size: 0.74rem; color: #475569; text-align: justify; margin-top: 10px; }
+
+    .signatures-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      margin-top: 45px;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+    .sig-box { border-top: 1px solid #334155; padding-top: 5px; }
+
+    /* Historial Inferior */
+    .history-panel {
+      max-width: 1200px;
+      margin: 20px auto 40px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .history-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
+    .history-table th, .history-table td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+    .history-table th { background: #f8fafc; }
+
+    @media print {
+      body { background: #fff; }
+      .topbar, .form-panel, .history-panel, .no-print { display: none !important; }
+      .main-layout { display: block; margin: 0; padding: 0; max-width: 100%; }
+      .document-sheet { box-shadow: none; border: none; padding: 0; width: 100%; }
+    }
+  </style>
+  <script>
+    const STORAGE_KEY = 'elemsegpriv_reportes_toxicologicos';
+    let folioActual = 'LAB-0001';
+
+    document.getElementById('inFecha').valueAsDate = new Date();
+
+    function generarSiguienteFolio() {
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      folioActual = 'LAB-' + String(registros.length + 1).padStart(4, '0');
+      document.getElementById('outFolio').textContent = folioActual;
+    }
+
+    function formatearFechaLarga(fechaStr) {
+      if (!fechaStr) return 'Ciudad de México, a ____ de __________ de 2026.';
+      const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+      const [anio, mes, dia] = fechaStr.split('-');
+      return `Ciudad de México, a ${parseInt(dia)} de ${meses[parseInt(mes) - 1]} de ${anio}.`;
+    }
+
+    function pintarBadge(id, valor) {
+      const el = document.getElementById(id);
+      el.textContent = valor;
+      el.className = 'badge-status ' + (valor === 'POSITIVO' ? 'st-positivo' : 'st-negativo');
+    }
+
+    function actualizarVista() {
+      const nombre = document.getElementById('inNombre').value.trim() || '[NOMBRE COMPLETO DEL ELEMENTO]';
+      const curp = document.getElementById('inCurp').value.trim().toUpperCase() || '[CURP / CUIP]';
+
+      document.getElementById('outNombre').textContent = nombre.toUpperCase();
+      document.getElementById('outNombreFirma').textContent = nombre.toUpperCase();
+      document.getElementById('outCurp').textContent = curp;
+      document.getElementById('outFolioConsent').textContent = document.getElementById('inFolioConsent').value.trim() || 'TOX-0001';
+      document.getElementById('outMotivo').textContent = document.getElementById('inMotivo').value;
+      document.getElementById('outMuestra').textContent = document.getElementById('inMuestra').value;
+      document.getElementById('outLote').textContent = document.getElementById('inLote').value.trim() || 'Kit sellado verificado al momento de la toma';
+      document.getElementById('outFechaTexto').textContent = formatearFechaLarga(document.getElementById('inFecha').value);
+
+      const alcVal = parseFloat(document.getElementById('inAlcoholVal').value) || 0;
+      const alcPositivo = alcVal > 0;
+      document.getElementById('outAlcoholVal').textContent = alcVal.toFixed(2) + ' mg/L';
+      document.getElementById('outEquipoAlc').textContent = document.getElementById('inEquipoAlc').value.trim() || 'Alcoholímetro Digital Calibrado';
+      pintarBadge('bdgAlcohol', alcPositivo ? 'POSITIVO' : 'NEGATIVO');
+
+      const sustancias = ['Thc', 'Coc', 'Amp', 'Met', 'Bzo', 'Opi'];
+      let hayPositivo = alcPositivo;
+
+      sustancias.forEach(s => {
+        const val = document.getElementById('tox' + s).value;
+        pintarBadge('bdg' + s, val);
+        if (val === 'POSITIVO') hayPositivo = true;
+      });
+
+      document.getElementById('outObs').textContent = document.getElementById('inObs').value;
+      document.getElementById('outEvaluador').textContent = document.getElementById('inEvaluador').value.trim() || '[NOMBRE DEL EVALUADOR]';
+      document.getElementById('outCedula').textContent = document.getElementById('inCedula').value.trim() || '[CÉDULA / CARGO]';
+
+      const elFinal = document.getElementById('outDictamenFinal');
+      if (hayPositivo) {
+        elFinal.textContent = 'RESULTADO GLOBAL: POSITIVO DETECTADO (NO APTO PARA EL SERVICIO)';
+        elFinal.style.color = '#991b1b';
+      } else {
+        elFinal.textContent = 'RESULTADO GLOBAL: NEGATIVO A ALCOHOL Y SUSTANCIAS PSICOTRÓPICAS (APTO)';
+        elFinal.style.color = '#166534';
+      }
+    }
+
+    function guardarRegistro() {
+      const nombre = document.getElementById('inNombre').value.trim();
+      const curp = document.getElementById('inCurp').value.trim();
+      if (!nombre || !curp) {
+        alert('Por favor ingresa el Nombre Completo y CURP/CUIP del elemento.');
+        return;
+      }
+
+      const esPositivo = document.getElementById('outDictamenFinal').textContent.includes('POSITIVO DETECTADO');
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+      registros.unshift({
+        folio: folioActual,
+        nombre: nombre.toUpperCase(),
+        curp: curp.toUpperCase(),
+        resultado: esPositivo ? 'POSITIVO' : 'NEGATIVO',
+        fecha: document.getElementById('inFecha').value,
+        data: {
+          folioConsent: document.getElementById('inFolioConsent').value,
+          motivo: document.getElementById('inMotivo').value,
+          muestra: document.getElementById('inMuestra').value,
+          lote: document.getElementById('inLote').value,
+          alcoholVal: document.getElementById('inAlcoholVal').value,
+          equipoAlc: document.getElementById('inEquipoAlc').value,
+          thc: document.getElementById('toxThc').value,
+          coc: document.getElementById('toxCoc').value,
+          amp: document.getElementById('toxAmp').value,
+          met: document.getElementById('toxMet').value,
+          bzo: document.getElementById('toxBzo').value,
+          opi: document.getElementById('toxOpi').value,
+          obs: document.getElementById('inObs').value,
+          evaluador: document.getElementById('inEvaluador').value,
+          cedula: document.getElementById('inCedula').value
+        }
+      });
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+      renderHistorial();
+      alert(`Reporte ${folioActual} guardado correctamente.`);
+      generarSiguienteFolio();
+    }
+
+    function renderHistorial() {
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      document.getElementById('countHistorial').textContent = registros.length;
+      const tbody = document.getElementById('tablaHistorial');
+
+      if (registros.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b;">No hay registros guardados aún.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = registros.map((r, idx) => `
+        <tr>
+          <td><strong>${r.folio}</strong></td>
+          <td>${r.nombre}</td>
+          <td>${r.curp}</td>
+          <td><span class="badge-status ${r.resultado === 'POSITIVO' ? 'st-positivo' : 'st-negativo'}">${r.resultado}</span></td>
+          <td>${r.fecha}</td>
+          <td>
+            <button class="btn btn-print" style="padding:4px 8px; font-size:0.75rem;" onclick="cargarRegistro(${idx})">Ver</button>
+            <button class="btn" style="padding:4px 8px; font-size:0.75rem; background:#dc2626; color:#fff;" onclick="eliminarRegistro(${idx})">Eliminar</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function cargarRegistro(idx) {
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const r = registros[idx];
+      if (!r) return;
+
+      folioActual = r.folio;
+      document.getElementById('outFolio').textContent = r.folio;
+      document.getElementById('inNombre').value = r.nombre;
+      document.getElementById('inCurp').value = r.curp;
+      document.getElementById('inFecha').value = r.fecha;
+
+      const d = r.data;
+      document.getElementById('inFolioConsent').value = d.folioConsent || '';
+      document.getElementById('inMotivo').value = d.motivo || 'Nuevo Ingreso';
+      document.getElementById('inMuestra').value = d.muestra || 'Orina (Inmunoensayo rápido 6 parámetros)';
+      document.getElementById('inLote').value = d.lote || '';
+      document.getElementById('inAlcoholVal').value = d.alcoholVal || '0.00';
+      document.getElementById('inEquipoAlc').value = d.equipoAlc || '';
+      document.getElementById('toxThc').value = d.thc || 'NEGATIVO';
+      document.getElementById('toxCoc').value = d.coc || 'NEGATIVO';
+      document.getElementById('toxAmp').value = d.amp || 'NEGATIVO';
+      document.getElementById('toxMet').value = d.met || 'NEGATIVO';
+      document.getElementById('toxBzo').value = d.bzo || 'NEGATIVO';
+      document.getElementById('toxOpi').value = d.opi || 'NEGATIVO';
+      document.getElementById('inObs').value = d.obs || '';
+      document.getElementById('inEvaluador').value = d.evaluador || '';
+      document.getElementById('inCedula').value = d.cedula || '';
+
+      actualizarVista();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function eliminarRegistro(idx) {
+      if (!confirm('¿Eliminar este reporte del historial?')) return;
+      const registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      registros.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+      renderHistorial();
+    }
+
+    function nuevoFormato() {
+      document.getElementById('inNombre').value = '';
+      document.getElementById('inCurp').value = '';
+      document.getElementById('inFolioConsent').value = '';
+      document.getElementById('inAlcoholVal').value = '0.00';
+      ['Thc','Coc','Amp','Met','Bzo','Opi'].forEach(s => document.getElementById('tox' + s).value = 'NEGATIVO');
+      document.getElementById('inFecha').valueAsDate = new Date();
+      generarSiguienteFolio();
+      actualizarVista();
+    }
+
+    generarSiguienteFolio();
+    actualizarVista();
+    renderHistorial();
+  </script>
+</body>
+</html>
