@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Croquis - Elemenxium Seguridad Privada</title>
+<meta name="description" content="Elemsegpriv da un croquis para su elemento elaborado para trabajo laboral." />  
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Croquis">
+    <meta property="og:title" content="Croquis - Elemenxium Seguridad Privada">
+    <meta property="og:description" content="Elemsegpriv da un croquis para su elemento elaborado para trabajo laboral.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Croquis">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Croquis - Elemenxium Seguridad Privada">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Croquis">
+    <meta name="twitter:title" content="Croquis - Elemenxium Seguridad Privada">
+    <meta name="twitter:description" content="Elemsegpriv da un croquis para su elemento elaborado para trabajo laboral.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+    <!--  adsense-->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8616709924287043"
+     crossorigin="anonymous"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+  <header>
+    <div class="group">
+      <button data-tool="mover">Mover</button>
+      <button data-tool="pan">Panorámica</button>
+      <button data-tool="borrar">Borrar</button>
+    </div>
+
+    <div class="group">
+      <button data-tool="carretera">Carretera</button>
+      <button data-tool="cajones">Cajones Est.</button>
+      <button data-tool="flecha">Flecha Sentido</button>
+      <button data-tool="glorieta">Glorieta</button>
+      <button data-tool="cebra">Paso Cebra</button>
+      <button data-tool="semaforo">Semáforo</button>
+      <button data-tool="transporte">Transporte / Metro</button>
+      <button data-tool="norte">Brújula (N)</button>
+      <button data-tool="escala">Regla Escala</button>
+    </div>
+
+    <div class="group">
+      <button data-tool="pared" class="active">Pared</button>
+      <button data-tool="caseta">Caseta Vig.</button>
+      <button data-tool="zona">Zona</button>
+      <button data-tool="riesgo">Zona Riesgo</button>
+      <button data-tool="arbol">Árbol</button>
+      <button data-tool="referencia">Local / Ref.</button>
+      <button data-tool="texto">Texto</button>
+    </div>
+
+    <div class="group">
+      <button data-tool="destino">Bandera Destino</button>
+      <button data-tool="camara">Cámara</button>
+      <button data-tool="guardia">Guardia</button>
+      <button data-tool="acceso">Acceso</button>
+      <button data-tool="alarma">Alarma</button>
+      <button data-tool="extintor">Extintor</button>
+      <button data-tool="reunion">Pto. Reunión</button>
+      <button data-tool="rondin">Ruta Rondín</button>
+    </div>
+
+    <div class="group">
+      <button id="btnZoomOut" title="Alejar">Zoom -</button>
+      <button id="btnZoomReset" title="Restablecer Zoom">100%</button>
+      <button id="btnZoomIn" title="Acercar">Zoom +</button>
+      <select id="pageSize" title="Tamaño y orientación de hoja">
+        <option value="1040x640">Hoja: Panorámico</option>
+        <option value="1056x816">Carta Horizontal</option>
+        <option value="816x1056">Carta Vertical</option>
+        <option value="1344x816">Oficio Horizontal</option>
+        <option value="816x1344">Oficio Vertical</option>
+      </select>
+      <button id="btnUndo">Deshacer</button>
+      <button id="btnGrid">Cuadrícula: Sí</button>
+      <button id="btnExport">Exportar PNG</button>
+      <button id="btnClear" class="danger">Hoja Nueva</button>
+            <button id="btnHeaderData">Datos del Servicio</button>
+      <button id="btnPrint">Imprimir / PDF</button>
+
+    </div>
+  </header>
+
+  <div class="workspace">
+    <div class="canvas-wrap" id="canvasWrap">
+      <div class="canvas-holder" id="canvasHolder">
+        <canvas id="croquis" width="1040" height="640"></canvas>
+      </div>
+    </div>
+    <aside>
+      <div>
+        <strong>Simbología</strong>
+        <div class="legend-item"><span class="dot" style="background:#334155; border-radius:2px"></span> Carretera / Glorieta / Cajones</div>
+        <div class="legend-item"><span class="dot" style="background:#1e3a8a; border-radius:2px"></span> Caseta de Vigilancia</div>
+        <div class="legend-item"><span class="dot" style="background:#0284c7; border-radius:2px"></span> Parada Metro / Metrobús</div>
+        <div class="legend-item"><span class="dot" style="background:#2563eb; border-radius:2px"></span> Flecha de sentido</div>
+        <div class="legend-item"><span class="dot" style="background:#ef4444; opacity:.5; border-radius:2px"></span> Zona de riesgo / Punto ciego</div>
+        <div class="legend-item"><span class="dot" style="background:#15803d"></span> Árbol / Área verde</div>
+        <div class="legend-item"><span class="dot" style="background:#6366f1; border-radius:2px"></span> Local / Referencia</div>
+        <div class="legend-item"><span class="dot" style="background:#e11d48; border-radius:2px"></span> Bandera: Aquí es tu destino</div>
+        <div class="legend-item"><span class="dot" style="background:#0284c7"></span> Cámara CCTV</div>
+        <div class="legend-item"><span class="dot" style="background:#16a34a"></span> Guardia / Puesto</div>
+        <div class="legend-item"><span class="dot" style="background:#d97706"></span> Acceso / Torniquete</div>
+        <div class="legend-item"><span class="dot" style="background:#dc2626"></span> Alarma / Extintor</div>
+        <div class="legend-item"><span class="dot" style="background:#059669"></span> Punto de Reunión</div>
+        <div class="legend-item"><span class="dot" style="background:#7c3aed"></span> Ruta de rondín</div>
+      </div>
+
+      <div class="tip">
+        <strong>Atajos y extras:</strong><br><br>
+        • <b>Editar texto:</b> Haz <b>doble clic</b> sobre cualquier elemento con etiqueta para cambiar su texto.<br>
+        • <b>Cajones Est.:</b> Arrastra para dibujar cajones paralelos.<br>
+        • <b>Panorámica:</b> Usa el botón o mantén <code>Espacio + Arrastrar</code> para mover la vista.<br>
+        • <b>Deshacer:</b> Botón o <code>Ctrl + Z</code>.
+      </div>
+    </aside>
+  </div>
+
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #e2e8f0; display: flex; flex-direction: column; zoom:75%;}
+    header {
+      padding: 8px 12px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding-right: 8px;
+      margin-right: 2px;
+      border-right: 1px solid #334155;
+      align-items: center;
+    }
+    .group:last-child { border-right: none; }
+    button, select {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 5px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    button:hover, select:hover { background: #475569; }
+    button.active { background: #2563eb; border-color: #3b82f6; font-weight: 600; }
+    button.danger:hover { background: #dc2626; border-color: #ef4444; }
+    .workspace { display: flex; flex: 1; overflow: hidden; }
+    .canvas-wrap {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 24px;
+      overflow: auto;
+      background: #0b1120;
+    }
+    .canvas-holder {
+      margin: auto;
+      transform-origin: top left;
+    }
+    canvas {
+      background: #ffffff;
+      border-radius: 4px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.55);
+      cursor: crosshair;
+      display: block;
+    }
+    aside {
+      width: 245px;
+      background: #1e293b;
+      border-left: 1px solid #334155;
+      padding: 12px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+    .legend-item { display: flex; align-items: center; gap: 7px; margin-top: 5px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .tip { background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 9px; color: #cbd5e1; line-height: 1.45; }
+        @media print {
+      body { background: #ffffff; height: auto; }
+      header, aside { display: none !important; }
+      .workspace { overflow: visible; }
+      .canvas-wrap { padding: 0; background: #ffffff; overflow: visible; }
+      canvas {
+        box-shadow: none;
+        border-radius: 0;
+        width: 100% !important;
+        height: auto !important;
+      }
+    }
+
+  </style>
+  <script>
+    const canvas = document.getElementById('croquis');
+    const ctx = canvas.getContext('2d');
+    const canvasWrap = document.getElementById('canvasWrap');
+    const canvasHolder = document.getElementById('canvasHolder');
+
+    let tool = 'pared';
+    let showGrid = true;
+    let zoom = 1;
+     let serviceHeader = null; // <-- Aquí va
+
+    function drawServiceHeader() {
+      if (!serviceHeader) return;
+      const boxW = 350;
+      const boxH = 86;
+      const x = canvas.width - boxW - 16;
+      const y = canvas.height - boxH - 16;
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(x, y, boxW, boxH, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(x, y, boxW, 20);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 10.5px system-ui';
+      ctx.fillText('CROQUIS OPERATIVO · SEGURIDAD PRIVADA', x + 10, y + 14);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 11px system-ui';
+      ctx.fillText(`Servicio: ${serviceHeader.servicio}`, x + 10, y + 36);
+      ctx.font = '10.5px system-ui';
+      ctx.fillText(`Ubicación: ${serviceHeader.ubicacion}`, x + 10, y + 52);
+      ctx.fillText(`Turno: ${serviceHeader.turno}   |   Fecha: ${serviceHeader.fecha}`, x + 10, y + 67);
+      ctx.fillText(`Elaboró: ${serviceHeader.elaboro}`, x + 10, y + 80);
+      ctx.restore();
+    }
+    let items = [];
+    let isDrawing = false;
+    let startPt = null;
+    let currentPt = null;
+    let activeRoute = null;
+    let draggingItem = null;
+    let dragOffset = { x: 0, y: 0 };
+
+    // Variables para Panorámica (Pan)
+    let isPanning = false;
+    let spacePressed = false;
+    let panStart = { x: 0, y: 0, scrollLeft: 0, scrollTop: 0 };
+
+    const GRID = 20;
+    const DRAG_TOOLS = ['carretera', 'flecha', 'pared', 'zona', 'riesgo', 'glorieta', 'escala', 'cajones'];
+
+    const markerStyles = {
+      camara:   { color: '#0284c7', label: 'CAM' },
+      guardia:  { color: '#16a34a', label: 'GUA' },
+      acceso:   { color: '#d97706', label: 'ACC' },
+      alarma:   { color: '#dc2626', label: 'ALM' },
+      extintor: { color: '#b91c1c', label: 'EXT' },
+      reunion:  { color: '#059669', label: 'P.R.' }
+    };
+
+    const snap = (v) => Math.round(v / GRID) * GRID;
+
+    function applyZoom() {
+      canvas.style.width = `${canvas.width * zoom}px`;
+      canvas.style.height = `${canvas.height * zoom}px`;
+      document.getElementById('btnZoomReset').textContent = `${Math.round(zoom * 100)}%`;
+    }
+
+    document.getElementById('btnZoomIn').addEventListener('click', () => {
+      zoom = Math.min(2.5, +(zoom + 0.2).toFixed(2));
+      applyZoom();
+    });
+
+    document.getElementById('btnZoomOut').addEventListener('click', () => {
+      zoom = Math.max(0.4, +(zoom - 0.2).toFixed(2));
+      applyZoom();
+    });
+
+    document.getElementById('btnZoomReset').addEventListener('click', () => {
+      zoom = 1;
+      applyZoom();
+    });
+
+    function getCoords(e, useSnap = true) {
+      const rect = canvas.getBoundingClientRect();
+      const rawX = (e.clientX - rect.left) / zoom;
+      const rawY = (e.clientY - rect.top) / zoom;
+      return useSnap ? { x: snap(rawX), y: snap(rawY) } : { x: Math.round(rawX), y: Math.round(rawY) };
+    }
+
+    document.getElementById('pageSize').addEventListener('change', (e) => {
+      const [w, h] = e.target.value.split('x').map(Number);
+      canvas.width = w;
+      canvas.height = h;
+      applyZoom();
+      render();
+    });
+
+    document.querySelectorAll('header button[data-tool]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('header button[data-tool]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeRoute = null;
+        tool = btn.dataset.tool;
+        canvas.style.cursor = (tool === 'mover' || tool === 'pan') ? 'grab' : 'crosshair';
+        render();
+      });
+    });
+
+    function drawBackground() {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (!showGrid) return;
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= canvas.width; x += GRID) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+      }
+      for (let y = 0; y <= canvas.height; y += GRID) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+      }
+    }
+
+    function drawParkingStalls(x1, y1, x2, y2) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 10) return;
+
+      const angle = Math.atan2(dy, dx);
+      const stallWidth = 22;
+      const stallDepth = 34;
+
+      ctx.save();
+      ctx.translate(x1, y1);
+      ctx.rotate(angle);
+
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.16)';
+      ctx.fillRect(0, 0, len, stallDepth);
+
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(len, 0);
+      for (let x = 0; x <= len + 1; x += stallWidth) {
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, stallDepth);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawGuardhouse(x, y, note) {
+      ctx.save();
+      ctx.fillStyle = '#dbeafe';
+      ctx.strokeStyle = '#1e3a8a';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(x - 24, y - 18, 48, 36, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(x - 18, y - 18, 36, 6);
+
+      ctx.fillStyle = '#1e3a8a';
+      ctx.font = 'bold 9.5px system-ui';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('CASETA', x, y + 3);
+
+      const label = note || 'VIGILANCIA';
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 10.5px system-ui';
+      ctx.fillText(label.toUpperCase(), x, y + 28);
+      ctx.restore();
+    }
+
+    function drawScaleBar(x1, y1, x2, y2, label) {
+      const angle = Math.atan2(y2 - y1, x2 - x1);
+      const tick = 6;
+      const nx = -Math.sin(angle) * tick;
+      const ny = Math.cos(angle) * tick;
+
+      ctx.save();
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x1 - nx, y1 - ny); ctx.lineTo(x1 + nx, y1 + ny); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x2 - nx, y2 - ny); ctx.lineTo(x2 + nx, y2 + ny); ctx.stroke();
+
+      const text = label || '100 m';
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      ctx.font = 'bold 11px system-ui';
+      const tw = ctx.measureText(text).width + 10;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(mx - tw / 2, my - 18, tw, 16);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(mx - tw / 2, my - 18, tw, 16);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, mx, my - 10);
+      ctx.restore();
+    }
+
+    function drawTransit(x, y, note) {
+      ctx.save();
+      ctx.fillStyle = '#0369a1';
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(x - 14, y - 14, 28, 28, 6); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x - 7, y - 8, 14, 12);
+      ctx.fillStyle = '#0369a1';
+      ctx.fillRect(x - 5, y - 6, 10, 5);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(x - 4, y + 6, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + 4, y + 6, 2, 0, Math.PI * 2); ctx.fill();
+
+      const label = note || 'PARADA / METRO';
+      ctx.font = 'bold 10.5px system-ui';
+      const w = ctx.measureText(label).width + 10;
+      ctx.fillStyle = '#e0f2fe';
+      ctx.strokeStyle = '#0284c7';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(x - w / 2, y + 17, w, 17, 4); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#0c4a6e';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label.toUpperCase(), x, y + 25.5);
+      ctx.restore();
+    }
+
+    function drawArrow(x1, y1, x2, y2) {
+      const angle = Math.atan2(y2 - y1, x2 - x1);
+      const headLen = 14;
+      ctx.save();
+      ctx.strokeStyle = '#2563eb';
+      ctx.fillStyle = '#2563eb';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawCompass(x, y) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath(); ctx.moveTo(0, -20); ctx.lineTo(5, 0); ctx.lineTo(-5, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#64748b';
+      ctx.beginPath(); ctx.moveTo(0, 20); ctx.lineTo(5, 0); ctx.lineTo(-5, 0); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 11px system-ui';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('N', 0, -33);
+      ctx.font = 'bold 9px system-ui';
+      ctx.fillText('S', 0, 32);
+      ctx.fillText('E', 32, 0);
+      ctx.fillText('O', -32, 0);
+      ctx.restore();
+    }
+
+    function drawTrafficLight(x, y) {
+      ctx.save();
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath(); ctx.roundRect(x - 8, y - 20, 16, 40, 4); ctx.fill();
+      const lights = ['#ef4444', '#facc15', '#22c55e'];
+      lights.forEach((c, i) => {
+        ctx.fillStyle = c;
+        ctx.beginPath(); ctx.arc(x, y - 12 + i * 12, 4, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawCrosswalk(x, y) {
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 1;
+      for (let i = -12; i <= 12; i += 8) {
+        ctx.fillRect(x - 14, y + i - 2, 28, 4);
+        ctx.strokeRect(x - 14, y + i - 2, 28, 4);
+      }
+      ctx.restore();
+    }
+
+    function drawTree(x, y) {
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.15)';
+      ctx.beginPath(); ctx.arc(x + 3, y + 3, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#22c55e';
+      ctx.beginPath(); ctx.arc(x - 3, y - 3, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#14532d';
+      ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function drawFlag(x, y, text) {
+      ctx.fillStyle = '#e11d48';
+      ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 36); ctx.stroke();
+
+      ctx.fillStyle = '#e11d48';
+      ctx.beginPath(); ctx.moveTo(x, y - 36); ctx.lineTo(x + 28, y - 28); ctx.lineTo(x, y - 20); ctx.closePath(); ctx.fill();
+
+      const label = text || 'AQUÍ ES TU DESTINO';
+      ctx.font = 'bold 11px system-ui';
+      const w = ctx.measureText(label).width + 12;
+      const bx = x - w / 2, by = y + 9;
+      ctx.fillStyle = '#be123c';
+      ctx.beginPath(); ctx.roundRect(bx, by, w, 20, 4); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(label, x, by + 10);
+      ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+    }
+
+    function drawReference(x, y, text) {
+      const label = text || 'REFERENCIA';
+      ctx.font = 'bold 11px system-ui';
+      const w = Math.max(60, ctx.measureText(label).width + 16);
+      ctx.fillStyle = '#eef2ff';
+      ctx.strokeStyle = '#4f46e5';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(x - w / 2, y - 14, w, 28, 5); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#312e81';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(label.toUpperCase(), x, y);
+      ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+    }
+
+    function drawItem(item) {
+      if (item.kind === 'carretera') {
+        ctx.save();
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 34; ctx.lineCap = 'butt';
+        ctx.beginPath(); ctx.moveTo(item.x1, item.y1); ctx.lineTo(item.x2, item.y2); ctx.stroke();
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 28;
+        ctx.beginPath(); ctx.moveTo(item.x1, item.y1); ctx.lineTo(item.x2, item.y2); ctx.stroke();
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.setLineDash([10, 8]);
+        ctx.beginPath(); ctx.moveTo(item.x1, item.y1); ctx.lineTo(item.x2, item.y2); ctx.stroke();
+        ctx.restore();
+
+        if (item.label) {
+          const mx = (item.x1 + item.x2) / 2, my = (item.y1 + item.y2) / 2;
+          ctx.font = 'bold 11px system-ui';
+          const tw = ctx.measureText(item.label).width + 10;
+          ctx.fillStyle = 'rgba(255,255,255,0.92)';
+          ctx.fillRect(mx - tw / 2, my - 9, tw, 18);
+          ctx.strokeStyle = '#475569'; ctx.lineWidth = 1;
+          ctx.strokeRect(mx - tw / 2, my - 9, tw, 18);
+          ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(item.label.toUpperCase(), mx, my);
+          ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+        }
+      } else if (item.kind === 'cajones') {
+        drawParkingStalls(item.x1, item.y1, item.x2, item.y2);
+      } else if (item.kind === 'escala') {
+        drawScaleBar(item.x1, item.y1, item.x2, item.y2, item.label);
+      } else if (item.kind === 'glorieta') {
+        const r = Math.max(24, Math.hypot(item.x2 - item.x1, item.y2 - item.y1));
+        ctx.save();
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 26;
+        ctx.beginPath(); ctx.arc(item.x1, item.y1, r, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.setLineDash([8, 6]);
+        ctx.beginPath(); ctx.arc(item.x1, item.y1, r, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#22c55e';
+        ctx.beginPath(); ctx.arc(item.x1, item.y1, Math.max(8, r - 14), 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      } else if (item.kind === 'flecha') {
+        drawArrow(item.x1, item.y1, item.x2, item.y2);
+      } else if (item.kind === 'pared') {
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(item.x1, item.y1); ctx.lineTo(item.x2, item.y2); ctx.stroke();
+      } else if (item.kind === 'zona' || item.kind === 'riesgo') {
+        const x = Math.min(item.x1, item.x2), y = Math.min(item.y1, item.y2);
+        const w = Math.abs(item.x2 - item.x1), h = Math.abs(item.y2 - item.y1);
+        const isRisk = item.kind === 'riesgo';
+        ctx.fillStyle = isRisk ? 'rgba(239, 68, 68, 0.2)' : 'rgba(148, 163, 184, 0.14)';
+        ctx.fillRect(x, y, w, h);
+        ctx.save();
+        ctx.strokeStyle = isRisk ? '#dc2626' : '#475569';
+        ctx.lineWidth = 2;
+        if (isRisk) ctx.setLineDash([6, 4]);
+        ctx.strokeRect(x, y, w, h);
+        ctx.restore();
+        if (item.label) {
+          ctx.fillStyle = isRisk ? '#991b1b' : '#1e293b';
+          ctx.font = 'bold 12px system-ui';
+          ctx.fillText(item.label.toUpperCase(), x + 8, y + 18);
+        }
+      } else if (item.kind === 'caseta') {
+        drawGuardhouse(item.x, item.y, item.note);
+      } else if (item.kind === 'arbol') {
+        drawTree(item.x, item.y);
+      } else if (item.kind === 'semaforo') {
+        drawTrafficLight(item.x, item.y);
+      } else if (item.kind === 'cebra') {
+        drawCrosswalk(item.x, item.y);
+      } else if (item.kind === 'norte') {
+        drawCompass(item.x, item.y);
+      } else if (item.kind === 'transporte') {
+        drawTransit(item.x, item.y, item.note);
+      } else if (item.kind === 'referencia') {
+        drawReference(item.x, item.y, item.note);
+      } else if (item.kind === 'destino') {
+        drawFlag(item.x, item.y, item.note);
+      } else if (item.kind === 'texto') {
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px system-ui';
+        ctx.fillText(item.text, item.x, item.y);
+      } else if (item.kind === 'rondin') {
+        if (item.points.length < 2) return;
+        ctx.save();
+        ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 3; ctx.setLineDash([8, 6]);
+        ctx.beginPath(); ctx.moveTo(item.points[0].x, item.points[0].y);
+        for (let i = 1; i < item.points.length; i++) ctx.lineTo(item.points[i].x, item.points[i].y);
+        ctx.stroke();
+        ctx.restore();
+
+        item.points.forEach((p, idx) => {
+          ctx.fillStyle = '#7c3aed';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#5b21b6'; ctx.font = 'bold 10px system-ui';
+          ctx.fillText(`P${idx + 1}`, p.x + 6, p.y - 6);
+        });
+      } else if (item.kind === 'marker') {
+        const st = markerStyles[item.type];
+        ctx.fillStyle = st.color;
+        ctx.beginPath(); ctx.arc(item.x, item.y, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 8.5px system-ui';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(st.label, item.x, item.y);
+
+        if (item.note) {
+          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px system-ui';
+          ctx.fillText(item.note, item.x, item.y + 23);
+        }
+        ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+      }
+    }
+
+    function render() {
+      drawBackground();
+      items.filter(i => i.kind === 'carretera' || i.kind === 'glorieta' || i.kind === 'cajones').forEach(drawItem);
+      items.filter(i => !['carretera', 'glorieta', 'cajones'].includes(i.kind)).forEach(drawItem);
+
+      if (isDrawing && startPt && currentPt) {
+        drawItem({ kind: tool, x1: startPt.x, y1: startPt.y, x2: currentPt.x, y2: currentPt.y, label: '' });
+      }
+      drawServiceHeader();
+    }
+
+    function distToSegment(p, v, w) {
+      const l2 = (v.x - w.x) ** 2 + (v.y - w.y) ** 2;
+      if (l2 === 0) return Math.hypot(p.x - v.x, p.y - v.y);
+      let t = ((p.x - v.x) * (w.x - v.x) + (p.y - v.y) * (w.y - v.y)) / l2;
+      t = Math.max(0, Math.min(1, t));
+      return Math.hypot(p.x - (v.x + t * (w.x - v.x)), p.y - (v.y + t * (w.y - v.y)));
+    }
+
+    function findItemAt(pt) {
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        if (['marker', 'texto', 'arbol', 'destino', 'semaforo', 'cebra', 'norte', 'referencia', 'transporte', 'caseta'].includes(it.kind)) {
+          if (Math.hypot(it.x - pt.x, it.y - pt.y) < 26) return { item: it, index: i };
+        } else if (['pared', 'flecha', 'escala', 'cajones'].includes(it.kind)) {
+          if (distToSegment(pt, { x: it.x1, y: it.y1 }, { x: it.x2, y: it.y2 }) < 16) return { item: it, index: i };
+        } else if (it.kind === 'carretera') {
+          if (distToSegment(pt, { x: it.x1, y: it.y1 }, { x: it.x2, y: it.y2 }) < 18) return { item: it, index: i };
+        } else if (it.kind === 'glorieta') {
+          const r = Math.max(24, Math.hypot(it.x2 - it.x1, it.y2 - it.y1));
+          if (Math.hypot(it.x1 - pt.x, it.y1 - pt.y) <= r + 14) return { item: it, index: i };
+        } else if (it.kind === 'zona' || it.kind === 'riesgo') {
+          const minX = Math.min(it.x1, it.x2), maxX = Math.max(it.x1, it.x2);
+          const minY = Math.min(it.y1, it.y2), maxY = Math.max(it.y1, it.y2);
+          if (pt.x >= minX && pt.x <= maxX && pt.y >= minY && pt.y <= maxY) return { item: it, index: i };
+        } else if (it.kind === 'rondin') {
+          if (it.points.some(p => Math.hypot(p.x - pt.x, p.y - pt.y) < 15)) return { item: it, index: i };
+        }
+      }
+      return null;
+    }
+
+    canvas.addEventListener('dblclick', (e) => {
+      const pt = getCoords(e, false);
+      const found = findItemAt(pt);
+      if (!found) return;
+      const it = found.item;
+
+      if (it.kind === 'texto') {
+        const nuevo = prompt('Editar texto:', it.text);
+        if (nuevo !== null && nuevo.trim() !== '') { it.text = nuevo; render(); }
+      } else if (['carretera', 'zona', 'riesgo', 'escala'].includes(it.kind)) {
+        const nuevo = prompt('Editar etiqueta:', it.label || '');
+        if (nuevo !== null) { it.label = nuevo; render(); }
+      } else if (['marker', 'destino', 'referencia', 'transporte', 'caseta'].includes(it.kind)) {
+        const nuevo = prompt('Editar etiqueta:', it.note || '');
+        if (nuevo !== null) {
+          it.note = it.kind === 'destino' ? nuevo.toUpperCase() : nuevo;
+          render();
+        }
+      }
+    });
+
+    canvas.addEventListener('mousedown', (e) => {
+      if (tool === 'pan' || spacePressed) {
+        isPanning = true;
+        canvas.style.cursor = 'grabbing';
+        panStart = {
+          x: e.clientX,
+          y: e.clientY,
+          scrollLeft: canvasWrap.scrollLeft,
+          scrollTop: canvasWrap.scrollTop
+        };
+        return;
+      }
+
+      const pt = getCoords(e, false);
+
+      if (tool === 'mover') {
+        const found = findItemAt(pt);
+        if (found) {
+          draggingItem = found.item;
+          canvas.style.cursor = 'grabbing';
+          if (draggingItem.x !== undefined) {
+            dragOffset = { x: pt.x - draggingItem.x, y: pt.y - draggingItem.y };
+          } else if (draggingItem.x1 !== undefined) {
+            dragOffset = { x: pt.x - draggingItem.x1, y: pt.y - draggingItem.y1 };
+          }
+        }
+        return;
+      }
+
+      if (DRAG_TOOLS.includes(tool)) {
+        isDrawing = true;
+        startPt = getCoords(e, true);
+        currentPt = startPt;
+      }
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+      if (isPanning) {
+        canvasWrap.scrollLeft = panStart.scrollLeft - (e.clientX - panStart.x);
+        canvasWrap.scrollTop = panStart.scrollTop - (e.clientY - panStart.y);
+        return;
+      }
+
+      if (tool === 'mover' && draggingItem) {
+        const pt = getCoords(e, false);
+        if (draggingItem.x !== undefined) {
+          draggingItem.x = pt.x - dragOffset.x;
+          draggingItem.y = pt.y - dragOffset.y;
+        } else if (draggingItem.x1 !== undefined) {
+          const dx = draggingItem.x2 - draggingItem.x1;
+          const dy = draggingItem.y2 - draggingItem.y1;
+          draggingItem.x1 = pt.x - dragOffset.x;
+          draggingItem.y1 = pt.y - dragOffset.y;
+          draggingItem.x2 = draggingItem.x1 + dx;
+          draggingItem.y2 = draggingItem.y1 + dy;
+        }
+        render();
+        return;
+      }
+
+      if (!isDrawing) return;
+      currentPt = getCoords(e, true);
+      render();
+    });
+
+    canvas.addEventListener('mouseup', (e) => {
+      if (isPanning) {
+        isPanning = false;
+        canvas.style.cursor = (tool === 'pan' || spacePressed) ? 'grab' : 'crosshair';
+        return;
+      }
+
+      if (tool === 'mover' && draggingItem) {
+        draggingItem = null;
+        canvas.style.cursor = 'grab';
+        return;
+      }
+
+      if (!isDrawing) return;
+      isDrawing = false;
+      const endPt = getCoords(e, true);
+      if (startPt.x === endPt.x && startPt.y === endPt.y) return;
+
+      if (tool === 'carretera') {
+        const label = prompt('Nombre de la calle/avenida (opcional):') || '';
+        items.push({ kind: 'carretera', x1: startPt.x, y1: startPt.y, x2: endPt.x, y2: endPt.y, label });
+      } else if (tool === 'escala') {
+        const label = prompt('Distancia que representa esta regla (ej. 50 m, 100 m):') || '100 m';
+        items.push({ kind: 'escala', x1: startPt.x, y1: startPt.y, x2: endPt.x, y2: endPt.y, label });
+      } else if (tool === 'zona' || tool === 'riesgo') {
+        const label = prompt(tool === 'riesgo' ? 'Motivo de riesgo (ej. Sin luz, Punto ciego):' : 'Nombre del área/cuarto:') || '';
+        items.push({ kind: tool, x1: startPt.x, y1: startPt.y, x2: endPt.x, y2: endPt.y, label });
+      } else {
+        items.push({ kind: tool, x1: startPt.x, y1: startPt.y, x2: endPt.x, y2: endPt.y });
+      }
+      startPt = null;
+      currentPt = null;
+      render();
+    });
+
+    canvas.addEventListener('click', (e) => {
+      if (DRAG_TOOLS.includes(tool) || tool === 'mover' || tool === 'pan' || spacePressed) return;
+      const pt = getCoords(e, false);
+
+      if (tool === 'borrar') {
+        const found = findItemAt(pt);
+        if (found) {
+          items.splice(found.index, 1);
+          render();
+        }
+        return;
+      }
+
+      if (['arbol', 'semaforo', 'cebra', 'norte'].includes(tool)) {
+        items.push({ kind: tool, x: pt.x, y: pt.y });
+        render();
+        return;
+      }
+
+      if (tool === 'caseta') {
+        const note = prompt('Nombre de la caseta (ej. ACCESO PRINCIPAL, CASETA NORTE):') || 'VIGILANCIA';
+        items.push({ kind: 'caseta', x: pt.x, y: pt.y, note });
+        render();
+        return;
+      }
+
+      if (tool === 'transporte') {
+        const note = prompt('Estación o parada (ej. METRO PANTITLÁN, MB REFORMA):') || 'PARADA / METRO';
+        items.push({ kind: 'transporte', x: pt.x, y: pt.y, note });
+        render();
+        return;
+      }
+
+      if (tool === 'referencia') {
+        const note = prompt('Nombre del local o referencia (ej. OXXO, GASOLINERA):');
+        if (note) {
+          items.push({ kind: 'referencia', x: pt.x, y: pt.y, note });
+          render();
+        }
+        return;
+      }
+
+      if (tool === 'destino') {
+        const note = prompt('Texto de la bandera (deja vacío para "AQUÍ ES TU DESTINO"):') || 'AQUÍ ES TU DESTINO';
+        items.push({ kind: 'destino', x: pt.x, y: pt.y, note: note.toUpperCase() });
+        render();
+        return;
+      }
+
+      if (tool === 'texto') {
+        const text = prompt('Escribe la etiqueta o referencia:');
+        if (text) {
+          items.push({ kind: 'texto', x: pt.x, y: pt.y, text });
+          render();
+        }
+        return;
+      }
+
+      if (tool === 'rondin') {
+        const snapped = getCoords(e, true);
+        if (!activeRoute) {
+          activeRoute = { kind: 'rondin', points: [snapped] };
+          items.push(activeRoute);
+        } else {
+          activeRoute.points.push(snapped);
+        }
+        render();
+        return;
+      }
+
+      const note = prompt('Etiqueta breve (ej. CAM-01, GUA-1, Ext-1):') || '';
+      items.push({ kind: 'marker', type: tool, x: pt.x, y: pt.y, note });
+      render();
+    });
+
+    function undo() {
+      if (items.length === 0) return;
+      items.pop();
+      activeRoute = null;
+      render();
+    }
+
+    document.getElementById('btnUndo').addEventListener('click', undo);
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        undo();
+      }
+      if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        spacePressed = true;
+        canvas.style.cursor = 'grab';
+      }
+    });
+
+    document.addEventListener('keyup', (e) => {
+      if (e.code === 'Space') {
+        spacePressed = false;
+        isPanning = false;
+        canvas.style.cursor = (tool === 'mover' || tool === 'pan') ? 'grab' : 'crosshair';
+      }
+    });
+
+    document.getElementById('btnGrid').addEventListener('click', (e) => {
+      showGrid = !showGrid;
+      e.target.textContent = `Cuadrícula: ${showGrid ? 'Sí' : 'No'}`;
+      render();
+    });
+
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const prevGrid = showGrid;
+      showGrid = false;
+      render();
+      const link = document.createElement('a');
+      link.download = 'croquis-seguridad.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showGrid = prevGrid;
+      render();
+    });
+
+    document.getElementById('btnClear').addEventListener('click', () => {
+      if (confirm('¿Borrar toda la hoja para empezar un croquis nuevo?')) {
+        items = [];
+        activeRoute = null;
+        render();
+      }
+    });
+    document.getElementById('btnHeaderData').addEventListener('click', () => {
+      const defDate = new Date().toLocaleDateString('es-MX');
+      const servicio = prompt('Nombre del Servicio / Cliente:', serviceHeader?.servicio || '');
+      if (servicio === null) return;
+      if (servicio.trim() === '') {
+        serviceHeader = null; // Si lo dejas vacío, oculta el cajetín
+        render();
+        return;
+      }
+      const ubicacion = prompt('Dirección / Ubicación:', serviceHeader?.ubicacion || '') || 'N/A';
+      const turno = prompt('Turno (ej. 12x12 Matutino, 24x24):', serviceHeader?.turno || '24x24') || 'N/A';
+      const fecha = prompt('Fecha:', serviceHeader?.fecha || defDate) || defDate;
+      const elaboro = prompt('Supervisor / Quien elabora:', serviceHeader?.elaboro || '') || 'Supervisión';
+
+      serviceHeader = { servicio, ubicacion, turno, fecha, elaboro };
+      render();
+    });
+
+    document.getElementById('btnPrint').addEventListener('click', () => {
+      const prevGrid = showGrid;
+      showGrid = false;
+      render();
+      window.print();
+      showGrid = prevGrid;
+      render();
+    });
+
+    applyZoom();
+    render();
+  </script>
+</body>
+</html>
