@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Control de inversión y dotación operativa | ELEMSEGPRIV</title>
+<meta name="description" content="Elemsegpriv da un gestión auditada para personal de elementos, gabinete, caseta y dirección de inversión." />  
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Inventario">
+    <meta property="og:title" content="Control de inversión y dotación operativa | ELEMSEGPRIV">
+    <meta property="og:description" content="Elemsegpriv da un gestión auditada para personal de elementos, gabinete, caseta y dirección de inversión.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Inventario">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Control de inversión y dotación operativa | ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Inventario">
+    <meta name="twitter:title" content="Control de inversión y dotación operativa | ELEMSEGPRIV">
+    <meta name="twitter:description" content="Elemsegpriv da un gestión auditada para personal de elementos, gabinete, caseta y dirección de inversión.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+      <!--  adsense-->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8616709924287043"
+     crossorigin="anonymous"></script>
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>💼 Control de Inversión y Dotación Operativa</h1>
+        <p>Gestión auditada para <strong>Personal / Elementos, Gabinete, Caseta y Dirección</strong></p>
+      </div>
+      <div class="reloj" id="reloj">00:00:00</div>
+    </header>
+
+    <!-- Resumen financiero -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">🛒 Por Comprar / Urgente / Autorizado</div>
+        <div class="kpi-monto" id="monto-comprar" style="color: #dc2626;">$0.00</div>
+        <div class="kpi-detalle" id="cant-comprar">0 partidas por adquirir</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">⏳ En Trámite (Cotizar / Revisión / Camino)</div>
+        <div class="kpi-monto" id="monto-proceso" style="color: #d97706;">$0.00</div>
+        <div class="kpi-detalle" id="cant-proceso">0 partidas en gestión</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">❓ Duda / Pausado / Desgastado</div>
+        <div class="kpi-monto" id="monto-duda" style="color: #7e22ce;">$0.00</div>
+        <div class="kpi-detalle" id="cant-duda">0 partidas en revisión</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">📦 Lo que Tenemos (Activo y Resguardo)</div>
+        <div class="kpi-monto" id="monto-tenemos" style="color: #16a34a;">$0.00</div>
+        <div class="kpi-detalle" id="cant-tenemos">0 partidas en existencia</div>
+      </div>
+    </div>
+    <!-- Desglose Financiero por Área -->
+<div class="panel">
+  <h2>📊 Desglose Financiero por Área</h2>
+  <div class="kpi-grid" id="desglose-areas" style="margin-bottom:0;">
+    <div class="kpi">
+      <div class="kpi-label">👮‍♂️ Personal / Elementos</div>
+      <div class="kpi-detalle" style="margin-top:6px;">Invertido: <strong id="area-Personal-inv" style="color:#16a34a;">$0.00</strong></div>
+      <div class="kpi-detalle">Por comprar / Pend.: <strong id="area-Personal-pen" style="color:#dc2626;">$0.00</strong></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">🗄️ Gabinete</div>
+      <div class="kpi-detalle" style="margin-top:6px;">Invertido: <strong id="area-Gabinete-inv" style="color:#16a34a;">$0.00</strong></div>
+      <div class="kpi-detalle">Por comprar / Pend.: <strong id="area-Gabinete-pen" style="color:#dc2626;">$0.00</strong></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">🏠 Caseta</div>
+      <div class="kpi-detalle" style="margin-top:6px;">Invertido: <strong id="area-Caseta-inv" style="color:#16a34a;">$0.00</strong></div>
+      <div class="kpi-detalle">Por comprar / Pend.: <strong id="area-Caseta-pen" style="color:#dc2626;">$0.00</strong></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">🏢 Dirección</div>
+      <div class="kpi-detalle" style="margin-top:6px;">Invertido: <strong id="area-Direccion-inv" style="color:#16a34a;">$0.00</strong></div>
+      <div class="kpi-detalle">Por comprar / Pend.: <strong id="area-Direccion-pen" style="color:#dc2626;">$0.00</strong></div>
+    </div>
+  </div>
+</div>
+
+    <!-- Formulario -->
+    <div class="panel no-print">
+      <h2>➕ Registrar o Actualizar Partida</h2>
+      <form id="form-inversion">
+        <div class="form-grid">
+          <div>
+            <label for="responsable">Responsable que registra / modifica</label>
+            <input type="text" id="responsable" placeholder="Ej. Sup. Ramírez / Encargado Caseta" required />
+          </div>
+          <div>
+            <label for="area">Área / Destino</label>
+            <select id="area">
+              <option value="Personal / Elementos">👮‍♂️ Personal / Elementos</option>
+              <option value="Gabinete">🗄️ Gabinete</option>
+              <option value="Caseta">🏠 Caseta</option>
+              <option value="Dirección">🏢 Dirección</option>
+            </select>
+          </div>
+          <div>
+            <label for="estatus">Estatus Actual (19 opciones)</label>
+            <select id="estatus">
+              <optgroup label="🛒 Compras e Inversión">
+                <option value="comprar">🛒 Falta por comprar</option>
+                <option value="urgente">🚨 Compra urgente / Emergencia</option>
+                <option value="cotizar">📝 Por cotizar</option>
+                <option value="revision">🔍 En revisión / Autorización</option>
+                <option value="autorizado">💳 Autorizado / Por pagar</option>
+                <option value="en_camino">🚚 En camino / Pedido hecho</option>
+                <option value="factura">🧾 Pendiente de factura / Comprobante</option>
+                <option value="cambio">🔄 En cambio / Devolución con proveedor</option>
+              </optgroup>
+              <optgroup label="📦 Existencias y Resguardo">
+                <option value="tenemos">📦 Lo que tenemos (Existencia)</option>
+                <option value="nuevo_caja">🆕 Nuevo en caja / Sin asignar</option>
+                <option value="asignado">👤 Asignado a elemento (Con resguardo)</option>
+                <option value="desgastado">⚠️ Desgastado / Próximo a cambio</option>
+                <option value="prestado">🔀 Prestado a otro servicio / Caseta</option>
+                <option value="reparacion">🔧 En reparación / Garantía</option>
+              </optgroup>
+              <optgroup label="⏳ Pendientes, Dudas y Cierre">
+                <option value="pendiente">⏳ Pendiente general</option>
+                <option value="duda">❓ Duda / Por definir</option>
+                <option value="pausado">⏸️ Pausado / Posponer inversión</option>
+                <option value="baja">🗑️ Baja / Inservible (Merma)</option>
+                <option value="cancelado">❌ Cancelado / No procede</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="col-2">
+            <label for="concepto">Equipo / Artículo / Concepto de Inversión</label>
+            <input type="text" id="concepto" placeholder="Ej. Radio portátil Motorola, Chaleco táctico, Archivero metálico..." required />
+          </div>
+          <div>
+            <label for="serie">No. Serie / Folio Interno / Talla</label>
+            <input type="text" id="serie" placeholder="Ej. SN-88412 / Folio 04 / Talla G" />
+          </div>
+          <div>
+            <label for="cantidad">Cantidad</label>
+            <input type="number" id="cantidad" min="1" value="1" required />
+          </div>
+          <div>
+            <label for="costo">Costo Unitario Est. ($)</label>
+            <input type="number" id="costo" min="0" step="0.01" placeholder="0.00" />
+          </div>
+          <div class="col-2">
+            <label for="nota">Observación / Proveedor / Elemento asignado</label>
+            <input type="text" id="nota" placeholder="Ej. Resguardo firmado por Oficial Pérez, cotizado con proveedor X..." />
+          </div>
+
+          <!-- Módulo exclusivo de cámara en vivo (Con cambio de lente trasera/frontal) -->
+          <div class="col-full">
+            <label>📷 Evidencia Fotográfica (Solo cámara en vivo al momento)</label>
+            <div class="camara-box">
+              <div class="camara-controles">
+                <button type="button" class="btn-camara btn-sm" id="btn-abrir-camara">📷 Abrir Cámara para Tomar Foto</button>
+                <span style="font-size: 0.78rem; color: var(--muted);">* Solo permite captura directa al momento (no galería).</span>
+              </div>
+
+              <!-- Visor de video en tiempo real -->
+              <div class="camara-visor" id="camara-visor">
+                <video id="video-camara" autoplay playsinline></video>
+                <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                  <button type="button" class="btn-camara" id="btn-capturar">📸 Capturar Foto</button>
+                  <button type="button" class="btn-outline" id="btn-cambiar-lente">🔄 Cambiar Cámara (Trasera/Frontal)</button>
+                  <button type="button" class="btn-danger" id="btn-cerrar-camara">Cancelar</button>
+                </div>
+              </div>
+
+              <!-- Vista previa de foto tomada -->
+              <div class="foto-preview-wrap" id="foto-preview-wrap">
+                <img id="img-preview" alt="Foto capturada" />
+                <div>
+                  <strong style="font-size:0.85rem; color:#0f766e;">✅ Foto capturada al momento</strong><br>
+                  <button type="button" class="btn-outline btn-sm" id="btn-retomar-foto" style="margin-top:4px;">🔄 Tomar otra foto</button>
+                  <button type="button" class="btn-danger btn-sm" id="btn-quitar-foto" style="margin-top:4px;">🗑️ Quitar foto</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">+ Guardar en Control de Inversión</button>
+      </form>
+    </div>
+
+    <!-- Tabla principal -->
+    <div class="panel">
+      <div class="toolbar no-print">
+        <div class="filtros">
+          <input type="text" id="buscador" placeholder="🔍 Buscar equipo, serie, talla o nota..." />
+          <select id="filtro-area">
+            <option value="todas">Todas las áreas</option>
+            <option value="Personal / Elementos">👮‍♂️ Personal / Elementos</option>
+            <option value="Gabinete">🗄️ Gabinete</option>
+            <option value="Caseta">🏠 Caseta</option>
+            <option value="Dirección">🏢 Dirección</option>
+          </select>
+          <select id="filtro-estatus">
+            <option value="todos">Todos los estatus (19)</option>
+            <option value="SOLO_ALERTAS">🚨 Solo Urgentes / Desgastados (Alertas)</option>
+            <optgroup label="🛒 Compras e Inversión">
+              <option value="comprar">🛒 Falta por comprar</option>
+              <option value="urgente">🚨 Compra urgente / Emergencia</option>
+              <option value="cotizar">📝 Por cotizar</option>
+              <option value="revision">🔍 En revisión / Autorización</option>
+              <option value="autorizado">💳 Autorizado / Por pagar</option>
+              <option value="en_camino">🚚 En camino / Pedido hecho</option>
+              <option value="factura">🧾 Pendiente de factura</option>
+              <option value="cambio">🔄 En cambio / Devolución</option>
+            </optgroup>
+            <optgroup label="📦 Existencias y Resguardo">
+              <option value="tenemos">📦 Lo que tenemos</option>
+              <option value="nuevo_caja">🆕 Nuevo en caja / Sin asignar</option>
+              <option value="asignado">👤 Asignado a elemento</option>
+              <option value="desgastado">⚠️ Desgastado / Próximo a cambio</option>
+              <option value="prestado">🔀 Prestado a otro servicio</option>
+              <option value="reparacion">🔧 En reparación / Garantía</option>
+            </optgroup>
+            <optgroup label="⏳ Pendientes, Dudas y Cierre">
+              <option value="pendiente">⏳ Pendiente general</option>
+              <option value="duda">❓ Duda / Por definir</option>
+              <option value="pausado">⏸️ Pausado / Posponer</option>
+              <option value="baja">🗑️ Baja / Inservible</option>
+              <option value="cancelado">❌ Cancelado / No procede</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="acciones-top">
+          <button type="button" style="background:#16a34a; color:#fff;" id="btn-whatsapp">📲 Enviar Urgentes / Compras a WhatsApp</button>
+          <button type="button" class="btn-excel" id="btn-excel">📊 Excel (.csv)</button>
+          <button type="button" class="btn-outline" id="btn-exportar">📥 Reporte (.txt)</button>
+          <button type="button" class="btn-outline" id="btn-imprimir">🖨️ Imprimir / PDF</button>
+          <button type="button" class="btn-danger" id="btn-limpiar">🗑️ Vaciar</button>
+        </div>
+      </div>
+
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Foto</th>
+              <th>Estatus</th>
+              <th>Área / Destino</th>
+              <th>Equipo / Concepto</th>
+              <th>Serie / Folio / Talla</th>
+              <th>Cant.</th>
+              <th>Costo Unit.</th>
+              <th>Inversión Total</th>
+              <th class="no-print">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Firmas -->
+    <div class="panel">
+      <h2>✍️ Revisión y Visto Bueno de Inversión</h2>
+      <div class="firmas">
+        <div class="firma-card">
+          <label for="firma-elabora">Elabora / Propone (Operaciones / Caseta)</label>
+          <input type="text" id="firma-elabora" placeholder="Nombre y cargo" />
+          <canvas id="canvas-elabora" class="firma-canvas"></canvas>
+          <button type="button" class="btn-outline btn-sm no-print" onclick="limpiarFirma('canvas-elabora')">Limpiar</button>
+        </div>
+        <div class="firma-card">
+          <label for="firma-direccion">Autoriza (Dirección)</label>
+          <input type="text" id="firma-direccion" placeholder="Nombre y firma Dirección" />
+          <canvas id="canvas-direccion" class="firma-canvas"></canvas>
+          <button type="button" class="btn-outline btn-sm no-print" onclick="limpiarFirma('canvas-direccion')">Limpiar</button>
+        </div>
+      </div>
+      <div style="font-size: 0.8rem; color: var(--muted); margin-top: 10px;">
+        Fecha de corte: <span id="fecha-corte">Pendiente</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para ampliar foto -->
+  <div class="modal-overlay" id="modal-foto" onclick="this.style.display='none'">
+    <img id="modal-foto-img" alt="Vista ampliada" />
+  </div>
+
+  <!-- Modal para ver historial de movimientos por partida -->
+  <div class="modal-overlay" id="modal-historial" onclick="if(event.target===this) this.style.display='none'">
+    <div class="modal-historial-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:8px; margin-bottom:12px;">
+        <strong id="historial-titulo" style="color:#1e3a8a;">📜 Historial de Movimientos</strong>
+        <button type="button" class="btn-danger btn-sm" onclick="document.getElementById('modal-historial').style.display='none'">Cerrar</button>
+      </div>
+      <div id="historial-lista"></div>
+    </div>
+  </div>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --brand: #1e3a8a;
+      --brand-hover: #172554;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; zoom:75%;}
+    .container { max-width: 1260px; margin: 0 auto; }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--brand);
+      border-radius: 10px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    header h1 { margin: 0; font-size: 1.4rem; color: var(--brand); }
+    header p { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+    .reloj {
+      font-family: monospace;
+      font-size: 1.25rem;
+      font-weight: bold;
+      background: #f1f5f9;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Tarjetas de Resumen */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .kpi-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi-monto { font-size: 1.5rem; font-weight: 800; margin: 4px 0; }
+    .kpi-detalle { font-size: 0.8rem; color: var(--muted); }
+
+    /* Paneles */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    /* Formulario */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+    }
+    .col-2 { grid-column: span 2; }
+    .col-full { grid-column: 1 / -1; }
+    @media (max-width: 650px) { .col-2 { grid-column: span 1; } }
+
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    input:focus, select:focus { outline: 2px solid var(--brand); border-color: transparent; }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 7px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-primary { background: var(--brand); color: #fff; width: 100%; margin-top: 12px; padding: 11px; }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-excel { background: #15803d; color: #fff; }
+    .btn-excel:hover { background: #166534; }
+    .btn-camara { background: #0f766e; color: #fff; }
+    .btn-camara:hover { background: #115e59; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-sm { padding: 5px 9px; font-size: 0.8rem; }
+
+    /* Módulo de Cámara en Vivo (Sin importación de archivos) */
+    .camara-box {
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 4px;
+    }
+    .camara-controles {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .camara-visor {
+      display: none;
+      margin-top: 10px;
+      text-align: center;
+      background: #0f172a;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    .camara-visor video {
+      width: 100%;
+      max-width: 380px;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+    .foto-preview-wrap {
+      display: none;
+      margin-top: 10px;
+      align-items: center;
+      gap: 12px;
+    }
+    .foto-preview-wrap img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #0f766e;
+    }
+
+    /* Filtros y herramientas */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .filtros { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+    .filtros input, .filtros select { max-width: 220px; }
+    .acciones-top { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Tabla */
+    .tabla-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th {
+      background: #f1f5f9;
+      text-align: left;
+      padding: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    /* Alerta visual para urgencias y rezagos */
+    tr.fila-alerta {
+      background: #fef2f2 !important;
+      border-left: 4px solid #dc2626;
+    }
+    .badge-alerta {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 3px;
+    }
+
+    .foto-tabla {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      display: block;
+    }
+    .sin-foto { font-size: 0.75rem; color: var(--muted); }
+
+    /* Colores para los 19 Estatus */
+    .badge-estatus {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .est-comprar     { background: #fee2e2; color: #991b1b; }
+    .est-urgente     { background: #fecaca; color: #7f1d1d; border: 1px solid #dc2626; }
+    .est-cotizar     { background: #ffedd5; color: #9a3412; }
+    .est-revision    { background: #fef3c7; color: #92400e; }
+    .est-autorizado  { background: #dbeafe; color: #1e40af; }
+    .est-en_camino   { background: #e0f2fe; color: #075985; }
+    .est-factura     { background: #e0e7ff; color: #3730a3; }
+    .est-cambio      { background: #fae8ff; color: #86198f; }
+
+    .est-tenemos     { background: #dcfce7; color: #166534; }
+    .est-nuevo_caja  { background: #d1fae5; color: #065f46; }
+    .est-asignado    { background: #ccfbf1; color: #115e59; }
+    .est-desgastado  { background: #fef08a; color: #854d0e; }
+    .est-prestado    { background: #ede9fe; color: #5b21b6; }
+    .est-reparacion  { background: #fce7f3; color: #9d174d; }
+
+    .est-pendiente   { background: #fef9c3; color: #854d0e; }
+    .est-duda        { background: #f3e8ff; color: #6b21a8; }
+    .est-pausado     { background: #e2e8f0; color: #334155; }
+    .est-baja        { background: #f1f5f9; color: #64748b; text-decoration: line-through; }
+    .est-cancelado   { background: #f1f5f9; color: #475569; text-decoration: line-through; }
+
+    .badge-area {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-serie {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-family: monospace;
+      font-size: 0.76rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .subtexto { display: block; font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
+    .acciones-celda { display: flex; gap: 4px; flex-wrap: nowrap; }
+
+    /* Modales (Foto e Historial) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.8);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal-overlay img {
+      max-width: 95%;
+      max-height: 90vh;
+      border-radius: 10px;
+      border: 3px solid #fff;
+    }
+    .modal-historial-card {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 12px;
+      padding: 20px;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .historial-item {
+      border-left: 3px solid var(--brand);
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.85rem;
+    }
+
+    /* Firmas */
+    .firmas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .firma-card { text-align: center; }
+    canvas.firma-canvas {
+      width: 100%;
+      height: 110px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      margin: 8px 0;
+      touch-action: none;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .panel, header, .kpi { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+  <script>
+    // 1. Reloj en tiempo real
+    function actualizarReloj() {
+      const el = document.getElementById('reloj');
+      if (!el) return;
+      el.textContent = new Date().toLocaleTimeString('es-MX', { hour12: false });
+    }
+    setInterval(actualizarReloj, 1000);
+    actualizarReloj();
+
+    // 2. Estado y almacenamiento local
+    let partidas = JSON.parse(localStorage.getItem('inversion_operativa_v3')) || [];
+    let idEditando = null;
+    let fotoActualBase64 = '';
+    let streamCamara = null;
+    let modoCamara = 'environment'; // 'environment' = trasera, 'user' = frontal
+
+    const form = document.getElementById('form-inversion');
+    const btnSubmit = form.querySelector('button[type="submit"]');
+    const tablaBody = document.getElementById('tabla-body');
+    const buscador = document.getElementById('buscador');
+    const filtroArea = document.getElementById('filtro-area');
+    const filtroEstatus = document.getElementById('filtro-estatus');
+
+    document.getElementById('responsable').value = localStorage.getItem('inv_ultimo_responsable') || '';
+
+    const mapEstatus = {
+      comprar:    { texto: '🛒 Falta por comprar',         clase: 'est-comprar' },
+      urgente:    { texto: '🚨 Compra urgente',            clase: 'est-urgente' },
+      cotizar:    { texto: '📝 Por cotizar',               clase: 'est-cotizar' },
+      revision:   { texto: '🔍 En revisión / Autoriz.',    clase: 'est-revision' },
+      autorizado: { texto: '💳 Autorizado / Por pagar',    clase: 'est-autorizado' },
+      en_camino:  { texto: '🚚 En camino / Pedido',        clase: 'est-en_camino' },
+      factura:    { texto: '🧾 Pendiente de factura',      clase: 'est-factura' },
+      cambio:     { texto: '🔄 En cambio / Devolución',    clase: 'est-cambio' },
+      tenemos:    { texto: '📦 Lo que tenemos',            clase: 'est-tenemos' },
+      nuevo_caja: { texto: '🆕 Nuevo en caja',             clase: 'est-nuevo_caja' },
+      asignado:   { texto: '👤 Asignado a elemento',       clase: 'est-asignado' },
+      desgastado: { texto: '⚠️ Desgastado / Próx. cambio', clase: 'est-desgastado' },
+      prestado:   { texto: '🔀 Prestado a otro servicio',  clase: 'est-prestado' },
+      reparacion: { texto: '🔧 En reparación / Garantía',  clase: 'est-reparacion' },
+      pendiente:  { texto: '⏳ Pendiente general',         clase: 'est-pendiente' },
+      duda:       { texto: '❓ Duda / Por definir',        clase: 'est-duda' },
+      pausado:    { texto: '⏸️ Pausado / Posponer',        clase: 'est-pausado' },
+      baja:       { texto: '🗑️ Baja / Inservible',         clase: 'est-baja' },
+      cancelado:  { texto: '❌ Cancelado / No procede',    clase: 'est-cancelado' }
+    };
+
+    function formatoMoneda(num) {
+      return '$' + Number(num || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#039;', '"': '&quot;'
+      }[tag]));
+    }
+
+    function fechaHoraActual() {
+      const d = new Date();
+      return d.toLocaleDateString('es-MX') + ' ' + d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false });
+    }
+
+    // Calcular días transcurridos desde creación
+    function diasTranscurridos(timestamp) {
+      if (!timestamp) return 0;
+      const diff = Date.now() - timestamp;
+      return Math.floor(diff / (1000 * 60 * 60 * 24));
+    }
+
+    // 3. Módulo de Cámara en Vivo (Con cambio entre cámara trasera y frontal)
+    const btnAbrirCamara = document.getElementById('btn-abrir-camara');
+    const camaraVisor = document.getElementById('camara-visor');
+    const videoCamara = document.getElementById('video-camara');
+    const btnCapturar = document.getElementById('btn-capturar');
+    const btnCambiarLente = document.getElementById('btn-cambiar-lente');
+    const btnCerrarCamara = document.getElementById('btn-cerrar-camara');
+    const fotoPreviewWrap = document.getElementById('foto-preview-wrap');
+    const imgPreview = document.getElementById('img-preview');
+
+    async function iniciarCamara() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert('Tu navegador no permite acceso directo a la cámara. Ábrelo en Chrome o Safari.');
+        return;
+      }
+      detenerCamara(false);
+      try {
+        streamCamara = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: modoCamara } },
+          audio: false
+        });
+        videoCamara.srcObject = streamCamara;
+        camaraVisor.style.display = 'block';
+        fotoPreviewWrap.style.display = 'none';
+      } catch (err) {
+        alert('No se pudo activar la cámara seleccionada. Verifica permisos en el navegador.');
+      }
+    }
+
+    function detenerCamara(ocultarVisor = true) {
+      if (streamCamara) {
+        streamCamara.getTracks().forEach(track => track.stop());
+        streamCamara = null;
+      }
+      videoCamara.srcObject = null;
+      if (ocultarVisor) camaraVisor.style.display = 'none';
+    }
+
+    btnAbrirCamara.addEventListener('click', iniciarCamara);
+    document.getElementById('btn-retomar-foto').addEventListener('click', iniciarCamara);
+    btnCerrarCamara.addEventListener('click', () => detenerCamara(true));
+
+    // Alternar entre cámara trasera y frontal
+    btnCambiarLente.addEventListener('click', () => {
+      modoCamara = modoCamara === 'environment' ? 'user' : 'environment';
+      iniciarCamara();
+    });
+
+    btnCapturar.addEventListener('click', () => {
+      if (!videoCamara.videoWidth) return;
+      const tempCanvas = document.createElement('canvas');
+      const maxAncho = 640;
+      const escala = Math.min(1, maxAncho / videoCamara.videoWidth);
+      tempCanvas.width = videoCamara.videoWidth * escala;
+      tempCanvas.height = videoCamara.videoHeight * escala;
+
+      const ctx = tempCanvas.getContext('2d');
+      ctx.drawImage(videoCamara, 0, 0, tempCanvas.width, tempCanvas.height);
+
+      fotoActualBase64 = tempCanvas.toDataURL('image/jpeg', 0.72);
+      imgPreview.src = fotoActualBase64;
+      fotoPreviewWrap.style.display = 'flex';
+      detenerCamara(true);
+    });
+
+    document.getElementById('btn-quitar-foto').addEventListener('click', () => {
+      fotoActualBase64 = '';
+      imgPreview.src = '';
+      fotoPreviewWrap.style.display = 'none';
+    });
+
+    function verFotoGrande(src) {
+      document.getElementById('modal-foto-img').src = src;
+      document.getElementById('modal-foto').style.display = 'flex';
+    }
+
+    // 4. Guardar o actualizar partida (con historial automático)
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      detenerCamara(true);
+
+      const responsable = document.getElementById('responsable').value.trim();
+      const area = document.getElementById('area').value;
+      const estatus = document.getElementById('estatus').value;
+      const concepto = document.getElementById('concepto').value.trim();
+      const serie = document.getElementById('serie').value.trim();
+      const cantidad = parseInt(document.getElementById('cantidad').value, 10) || 1;
+      const costo = parseFloat(document.getElementById('costo').value) || 0;
+      const nota = document.getElementById('nota').value.trim();
+      const ahoraStr = fechaHoraActual();
+
+      localStorage.setItem('inv_ultimo_responsable', responsable);
+
+      if (idEditando !== null) {
+        const idx = partidas.findIndex(p => p.id === idEditando);
+        if (idx !== -1) {
+          const anterior = partidas[idx];
+          const historial = Array.isArray(anterior.historial) ? [...anterior.historial] : [];
+
+          if (anterior.estatus !== estatus) {
+            historial.unshift({
+              fecha: ahoraStr,
+              usuario: responsable,
+              accion: `Cambió estatus de "${mapEstatus[anterior.estatus]?.texto || anterior.estatus}" → "${mapEstatus[estatus]?.texto || estatus}"`
+            });
+          } else {
+            historial.unshift({
+              fecha: ahoraStr,
+              usuario: responsable,
+              accion: `Actualizó datos de la partida (${mapEstatus[estatus]?.texto})`
+            });
+          }
+
+          partidas[idx] = {
+            ...anterior,
+            area,
+            estatus,
+            concepto,
+            serie,
+            cantidad,
+            costo,
+            nota,
+            foto: fotoActualBase64,
+            historial
+          };
+        }
+        idEditando = null;
+        btnSubmit.textContent = '+ Guardar en Control de Inversión';
+        btnSubmit.style.background = 'var(--brand)';
+      } else {
+        partidas.unshift({
+          id: Date.now(),
+          creadoTs: Date.now(),
+          fecha: new Date().toLocaleDateString('es-MX'),
+          area,
+          estatus,
+          concepto,
+          serie,
+          cantidad,
+          costo,
+          nota,
+          foto: fotoActualBase64,
+          historial: [
+            {
+              fecha: ahoraStr,
+              usuario: responsable,
+              accion: `Creó partida con estatus "${mapEstatus[estatus]?.texto}"`
+            }
+          ]
+        });
+      }
+
+      guardarYRenderizar();
+      document.getElementById('concepto').value = '';
+      document.getElementById('serie').value = '';
+      document.getElementById('cantidad').value = 1;
+      document.getElementById('costo').value = '';
+      document.getElementById('nota').value = '';
+      fotoActualBase64 = '';
+      imgPreview.src = '';
+      fotoPreviewWrap.style.display = 'none';
+    });
+
+    // 5. Ver historial de una partida
+    function verHistorial(id) {
+      const item = partidas.find(p => p.id === id);
+      if (!item) return;
+
+      document.getElementById('historial-titulo').textContent = `📜 Historial: ${item.concepto}`;
+      const lista = document.getElementById('historial-lista');
+      const movs = Array.isArray(item.historial) && item.historial.length > 0
+        ? item.historial
+        : [{ fecha: item.fecha || 'Sin fecha', usuario: 'Sistema', accion: 'Registro inicial' }];
+
+      lista.innerHTML = movs.map(m => `
+        <div class="historial-item">
+          <div><strong>${escapeHTML(m.accion)}</strong></div>
+          <div style="color:#64748b; font-size:0.78rem; margin-top:2px;">👤 ${escapeHTML(m.usuario)} • 🕒 ${escapeHTML(m.fecha)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('modal-historial').style.display = 'flex';
+    }
+
+    // 6. Editar
+    function editarPartida(id) {
+      const item = partidas.find(p => p.id === id);
+      if (!item) return;
+
+      document.getElementById('area').value = item.area;
+      document.getElementById('estatus').value = item.estatus;
+      document.getElementById('concepto').value = item.concepto;
+      document.getElementById('serie').value = item.serie || '';
+      document.getElementById('cantidad').value = item.cantidad;
+      document.getElementById('costo').value = item.costo || '';
+      document.getElementById('nota').value = item.nota || '';
+
+      fotoActualBase64 = item.foto || '';
+      if (fotoActualBase64) {
+        imgPreview.src = fotoActualBase64;
+        fotoPreviewWrap.style.display = 'flex';
+      } else {
+        fotoPreviewWrap.style.display = 'none';
+      }
+
+      idEditando = id;
+      btnSubmit.textContent = '💾 Guardar Cambios y Registrar en Historial';
+      btnSubmit.style.background = '#d97706';
+      form.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('concepto').focus();
+    }
+
+    // 7. Eliminar
+    function eliminarPartida(id) {
+      if (confirm('¿Eliminar esta partida?')) {
+        partidas = partidas.filter(p => p.id !== id);
+        guardarYRenderizar();
+      }
+    }
+
+    // 8. Vaciar
+    document.getElementById('btn-limpiar').addEventListener('click', () => {
+      if (partidas.length === 0) return;
+      if (confirm('⚠️ ¿Borrar todas las partidas registradas?')) {
+        partidas = [];
+        limpiarFirma('canvas-elabora');
+        limpiarFirma('canvas-direccion');
+        guardarYRenderizar();
+      }
+    });
+
+    // 9. Imprimir
+    document.getElementById('btn-imprimir').addEventListener('click', () => {
+      document.getElementById('fecha-corte').textContent = new Date().toLocaleString('es-MX');
+      window.print();
+    });
+
+    // 10. Exportar a Excel (.csv)
+    document.getElementById('btn-excel').addEventListener('click', () => {
+      if (partidas.length === 0) {
+        alert('No hay registros para exportar a Excel.');
+        return;
+      }
+
+      const encabezados = ['Fecha', 'Estatus', 'Area / Destino', 'Equipo / Concepto', 'Serie / Folio / Talla', 'Cantidad', 'Costo Unitario', 'Inversion Total', 'Observaciones', 'Con Foto'];
+      const filas = partidas.map(p => {
+        const estTexto = mapEstatus[p.estatus]?.texto || p.estatus;
+        const total = (p.cantidad * p.costo).toFixed(2);
+        return [
+          p.fecha || '',
+          estTexto,
+          p.area || '',
+          p.concepto || '',
+          p.serie || '',
+          p.cantidad,
+          Number(p.costo || 0).toFixed(2),
+          total,
+          p.nota || '',
+          p.foto ? 'SI' : 'NO'
+        ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(',');
+      });
+
+      const csvContenido = '\uFEFF' + encabezados.join(',') + '\n' + filas.join('\n');
+      const blob = new Blob([csvContenido], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Inventario_Inversion_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    });
+
+    // 11. Exportar TXT
+    document.getElementById('btn-exportar').addEventListener('click', () => {
+      if (partidas.length === 0) {
+        alert('No hay registros para exportar.');
+        return;
+      }
+
+      let txt = '=== CONTROL DE INVERSIÓN Y DOTACIÓN OPERATIVA ===\n';
+      txt += `Fecha: ${new Date().toLocaleString('es-MX')}\n`;
+      txt += '===================================================\n\n';
+
+      Object.keys(mapEstatus).forEach(est => {
+        const grupo = partidas.filter(p => p.estatus === est);
+        if (grupo.length > 0) {
+          const totalGrupo = grupo.reduce((acc, p) => acc + (p.cantidad * p.costo), 0);
+          txt += `--- ${mapEstatus[est].texto.toUpperCase()} (${grupo.length} partidas | Total: ${formatoMoneda(totalGrupo)}) ---\n`;
+          grupo.forEach((p, i) => {
+            txt += `${i + 1}. [${p.area}] ${p.concepto}`;
+            if (p.serie) txt += ` (Serie/Folio: ${p.serie})`;
+            txt += ` | Cant: ${p.cantidad} | Unit: ${formatoMoneda(p.costo)} | Total: ${formatoMoneda(p.cantidad * p.costo)}`;
+            if (p.foto) txt += ' [CON FOTO]';
+            if (p.nota) txt += ` -> Nota: ${p.nota}`;
+            txt += '\n';
+          });
+          txt += '\n';
+        }
+      });
+
+      const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Inversion_Operativa_${new Date().toISOString().slice(0, 10)}.txt`;
+      a.click();
+    });
+
+    // 12. KPIs y Renderizado
+    function actualizarKPIs() {
+      const grupos = {
+        comprar: ['comprar', 'urgente', 'autorizado'],
+        proceso: ['cotizar', 'revision', 'en_camino', 'factura', 'cambio', 'pendiente'],
+        duda:    ['duda', 'pausado', 'reparacion', 'desgastado'],
+        tenemos: ['tenemos', 'nuevo_caja', 'asignado', 'prestado']
+      };
+
+      Object.keys(grupos).forEach(clave => {
+        const filtrados = partidas.filter(p => grupos[clave].includes(p.estatus));
+        const totalMonto = filtrados.reduce((acc, p) => acc + (p.cantidad * p.costo), 0);
+        const totalPzas = filtrados.reduce((a, b) => a + b.cantidad, 0);
+        document.getElementById(`monto-${clave}`).textContent = formatoMoneda(totalMonto);
+        document.getElementById(`cant-${clave}`).textContent = `${filtrados.length} partidas (${totalPzas} pzas)`;
+      });
+    }
+
+    function guardarYRenderizar() {
+      try {
+        localStorage.setItem('inversion_operativa_v3', JSON.stringify(partidas));
+      } catch (e) {
+        alert('⚠️ Memoria llena por demasiadas fotos. Exporta a Excel/TXT o elimina registros antiguos.');
+      }
+      actualizarKPIs();
+      renderizarTabla();
+    }
+
+    function renderizarTabla() {
+      const q = buscador.value.toLowerCase();
+      const areaSel = filtroArea.value;
+      const estSel = filtroEstatus.value;
+
+      const filtrados = partidas.filter(p => {
+        const matchTexto =
+          p.concepto.toLowerCase().includes(q) ||
+          (p.serie || '').toLowerCase().includes(q) ||
+          (p.nota || '').toLowerCase().includes(q) ||
+          p.area.toLowerCase().includes(q);
+
+        const matchArea = areaSel === 'todas' || p.area === areaSel;
+        const esAlerta = p.estatus === 'urgente' || p.estatus === 'desgastado';
+        const matchEst =
+          estSel === 'todos' ||
+          (estSel === 'SOLO_ALERTAS' && esAlerta) ||
+          p.estatus === estSel;
+
+        return matchTexto && matchArea && matchEst;
+      });
+
+      tablaBody.innerHTML = '';
+
+      if (filtrados.length === 0) {
+        tablaBody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:20px;">No hay partidas registradas con estos filtros.</td></tr>';
+        return;
+      }
+
+      filtrados.forEach(p => {
+        const estObj = mapEstatus[p.estatus] || mapEstatus.pendiente;
+        const total = p.cantidad * p.costo;
+        const dias = diasTranscurridos(p.creadoTs || p.id);
+        const esAlerta = p.estatus === 'urgente' || p.estatus === 'desgastado';
+
+        const alertaHTML = esAlerta
+          ? `<br><span class="badge-alerta">⚠️ ATENCIÓN (${dias === 0 ? 'Hoy' : dias + ' días'})</span>`
+          : '';
+
+        const celdaFoto = p.foto
+          ? `<img src="${p.foto}" class="foto-tabla" onclick="verFotoGrande('${p.foto}')" title="Clic para ampliar foto" />`
+          : `<span class="sin-foto">Sin foto</span>`;
+
+        const tr = document.createElement('tr');
+        if (esAlerta) tr.className = 'fila-alerta';
+
+        tr.innerHTML = `
+          <td>${celdaFoto}</td>
+          <td>
+            <span class="badge-estatus ${estObj.clase}" onclick="editarPartida(${p.id})" title="Clic para cambiar estatus">
+              ${estObj.texto}
+            </span>
+            ${alertaHTML}
+          </td>
+          <td><span class="badge-area">${escapeHTML(p.area)}</span></td>
+          <td>
+            <strong>${escapeHTML(p.concepto)}</strong>
+            ${p.nota ? `<span class="subtexto">📝 ${escapeHTML(p.nota)}</span>` : ''}
+          </td>
+          <td>${p.serie ? `<span class="badge-serie">${escapeHTML(p.serie)}</span>` : '<span class="sin-foto">—</span>'}</td>
+          <td><strong>${p.cantidad}</strong></td>
+          <td>${formatoMoneda(p.costo)}</td>
+          <td><strong>${formatoMoneda(total)}</strong></td>
+          <td class="no-print">
+            <div class="acciones-celda">
+              <button class="btn-outline btn-sm" onclick="verHistorial(${p.id})" title="Ver historial de movimientos">📜</button>
+              <button class="btn-outline btn-sm" onclick="editarPartida(${p.id})" title="Editar / Cambiar estatus">✏️</button>
+              <button class="btn-danger btn-sm" onclick="eliminarPartida(${p.id})" title="Eliminar">🗑️</button>
+            </div>
+          </td>
+        `;
+        tablaBody.appendChild(tr);
+      });
+    }
+
+    // 13. Firmas
+    function inicializarCanvasFirma(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let dibujando = false;
+
+      function ajustar() {
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#0f172a';
+      }
+      ajustar();
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: cx - rect.left, y: cy - rect.top };
+      }
+
+      canvas.addEventListener('mousedown', (e) => { dibujando = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+      canvas.addEventListener('mousemove', (e) => { if (!dibujando) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+      window.addEventListener('mouseup', () => { dibujando = false; });
+
+      canvas.addEventListener('touchstart', (e) => { dibujando = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+      canvas.addEventListener('touchmove', (e) => { if (!dibujando) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
+      canvas.addEventListener('touchend', () => { dibujando = false; });
+    }
+
+    function limpiarFirma(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    buscador.addEventListener('input', renderizarTabla);
+    filtroArea.addEventListener('change', renderizarTabla);
+    filtroEstatus.addEventListener('change', renderizarTabla);
+
+    inicializarCanvasFirma('canvas-elabora');
+    inicializarCanvasFirma('canvas-direccion');
+      // Desglose financiero por área
+function actualizarDesgloseAreas() {
+  const mapaAreas = [
+    { nombre: 'Personal / Elementos', prefijo: 'area-Personal' },
+    { nombre: 'Gabinete',             prefijo: 'area-Gabinete' },
+    { nombre: 'Caseta',               prefijo: 'area-Caseta' },
+    { nombre: 'Dirección',            prefijo: 'area-Direccion' }
+  ];
+
+  const estInvertido = ['tenemos', 'nuevo_caja', 'asignado', 'prestado'];
+  const estExcluir   = ['baja', 'cancelado'];
+
+  mapaAreas.forEach(a => {
+    const delArea = partidas.filter(p => p.area === a.nombre);
+    const totalInv = delArea
+      .filter(p => estInvertido.includes(p.estatus))
+      .reduce((acc, p) => acc + (p.cantidad * p.costo), 0);
+    const totalPen = delArea
+      .filter(p => !estInvertido.includes(p.estatus) && !estExcluir.includes(p.estatus))
+      .reduce((acc, p) => acc + (p.cantidad * p.costo), 0);
+
+    document.getElementById(`${a.prefijo}-inv`).textContent = formatoMoneda(totalInv);
+    document.getElementById(`${a.prefijo}-pen`).textContent = formatoMoneda(totalPen);
+  });
+}
+
+// Conectar el desglose cada vez que se actualizan los KPIs
+const _actualizarKPIsOriginal = actualizarKPIs;
+actualizarKPIs = function () {
+  _actualizarKPIsOriginal();
+  actualizarDesgloseAreas();
+};
+
+// Envío rápido por WhatsApp (Por comprar / Urgente / Autorizado)
+const btnWhatsapp = document.getElementById('btn-whatsapp');
+if (btnWhatsapp) {
+  btnWhatsapp.addEventListener('click', () => {
+    const estatusCompra = ['comprar', 'urgente', 'autorizado'];
+    const pendientesCompra = partidas.filter(p => estatusCompra.includes(p.estatus));
+
+    if (pendientesCompra.length === 0) {
+      alert('No hay partidas marcadas como "Falta por comprar", "Urgente" o "Autorizado".');
+      return;
+    }
+
+    const totalInvertir = pendientesCompra.reduce((acc, p) => acc + (p.cantidad * p.costo), 0);
+    let msg = '*REQUISICIÓN DE COMPRAS / INVERSIÓN*\n';
+    msg += 'Fecha: ' + new Date().toLocaleDateString('es-MX') + '\n';
+    msg += '*Total a invertir: ' + formatoMoneda(totalInvertir) + '*\n\n';
+
+    const areas = ['Personal / Elementos', 'Gabinete', 'Caseta', 'Dirección'];
+    areas.forEach(area => {
+      const grupo = pendientesCompra.filter(p => p.area === area);
+      if (grupo.length > 0) {
+        msg += '*' + area.toUpperCase() + '*\n';
+        grupo.forEach((p, i) => {
+          const sub = p.cantidad * p.costo;
+          const marcaUrgente = p.estatus === 'urgente' ? '[URGENTE] ' : '';
+          msg += (i + 1) + '. ' + marcaUrgente + p.concepto;
+          if (p.serie) msg += ' [' + p.serie + ']';
+          msg += ' - Cant: ' + p.cantidad + ' (' + formatoMoneda(sub) + ')\n';
+        });
+        msg += '\n';
+      }
+    });
+
+    const base = 'https://' + 'api.' + 'whatsapp' + '.com/send';
+    const destino = base + '?phone=5215538114025&text=' + encodeURIComponent(msg);
+    window.open(destino, '_blank');
+  });
+}
+    actualizarKPIs();
+    renderizarTabla();
+  </script>
+</body>
+</html>
