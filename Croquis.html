@@ -63,6 +63,10 @@
 </head>
 <body>
   <header>
+     <button type="button" class="scroll-arrow left" id="btn-scroll-left" aria-label="Desplazar a la izquierda">&#10094;</button>
+
+<div class="header-center">
+    <div class="header-track" id="header-track">
     <div class="group">
       <button data-tool="mover">Mover</button>
       <button data-tool="pan">Panorámica</button>
@@ -121,7 +125,13 @@
       <button id="btnPrint">Imprimir / PDF</button>
 
     </div>
-  </header>
+    </div>
+
+    <input type="range" class="header-slider" id="header-slider" min="0" max="100" value="0" aria-label="Deslizar herramientas">
+  </div>
+
+  <button type="button" class="scroll-arrow right" id="btn-scroll-right" aria-label="Desplazar a la derecha">❯</button>
+</header>
 
   <div class="workspace">
     <div class="canvas-wrap" id="canvasWrap">
@@ -157,90 +167,378 @@
       </div>
     </aside>
   </div>
-
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #0f172a; color: #e2e8f0; display: flex; flex-direction: column; zoom:75%;}
+  * {
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  html, body {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  body {
+    background: #0f172a;
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    zoom: 75%;
+  }
+
+  /* --- HEADER MODERNO ESTILO CANVA CON FLECHAS Y BARRA INFERIOR --- */
+  header {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+    display: flex;
+    align-items: center;
+    padding: 6px 8px;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  /* Contenedor que apila los botones arriba y la barra deslizante abajo */
+  .header-center {
+    flex: 1;
+    min-width: 0; /* Evita que los botones empujen la flecha derecha fuera de pantalla */
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .header-track {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Oculta la barra nativa para usar la barra moderna */
+  }
+
+  .header-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Barra de scroll horizontal moderna en el área del canvas */
+  .canvas-wrap::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+
+  .canvas-wrap::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .canvas-wrap::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 999px;
+  }
+
+  .canvas-wrap::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.65);
+  }
+
+  /* --- BARRA DE DESLIZAMIENTO MODERNA (ESTILO CANVA) --- */
+  .header-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #0f172a;
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  /* Riel (Chrome, Safari, Edge) */
+  .header-slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: #0f172a;
+  }
+
+  /* Indicador deslizante / Thumb (Chrome, Safari, Edge) */
+  .header-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 48px;
+    height: 6px;
+    border-radius: 999px;
+    background: #3b82f6;
+    cursor: grab;
+    transition: background 0.15s, height 0.15s;
+  }
+
+  .header-slider::-webkit-slider-thumb:hover,
+  .header-slider::-webkit-slider-thumb:active {
+    background: #60a5fa;
+    cursor: grabbing;
+  }
+
+  /* Riel e indicador (Firefox) */
+  .header-slider::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: #0f172a;
+  }
+
+  .header-slider::-moz-range-thumb {
+    width: 48px;
+    height: 6px;
+    border: none;
+    border-radius: 999px;
+    background: #3b82f6;
+    cursor: grab;
+  }
+
+  /* Botones de flecha en cada esquina */
+  .scroll-arrow {
+    width: 30px;
+    height: 36px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f172a;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    font-size: 13px;
+    flex-shrink: 0;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    transition: background 0.15s, opacity 0.2s, transform 0.1s;
+  }
+
+  .scroll-arrow:hover:not(:disabled) {
+    background: #334155;
+    border-color: #64748b;
+  }
+
+  .scroll-arrow:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+
+  .scroll-arrow:disabled {
+    opacity: 0.25;
+    cursor: default;
+    box-shadow: none;
+  }
+
+  .group {
+    display: flex;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    gap: 5px;
+    padding-right: 10px;
+    margin-right: 2px;
+    border-right: 1px solid #334155;
+    align-items: center;
+  }
+
+  .group:last-child {
+    border-right: none;
+    padding-right: 2px;
+  }
+
+  button, select {
+    background: #334155;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  button:hover, select:hover {
+    background: #475569;
+  }
+
+  button.active {
+    background: #2563eb;
+    border-color: #3b82f6;
+    font-weight: 600;
+  }
+
+  button.danger:hover {
+    background: #dc2626;
+    border-color: #ef4444;
+  }
+
+  /* --- ÁREA DE TRABAJO Y CANVAS --- */
+  .workspace {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    flex-direction: row;
+  }
+
+.canvas-wrap {
+  flex: 1;
+  min-width: 0;   /* Permite hacer scroll horizontal en móvil */
+  min-height: 0;  /* Permite hacer scroll vertical en móvil */
+  display: block; /* Evita bloqueos de centrado de Flexbox cuando el plano es más grande que la pantalla */
+  padding: 16px;
+  overflow: auto;
+  background: #0b1120;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y; /* Habilita deslizar con el dedo en todas direcciones */
+}
+
+ .canvas-holder {
+  width: max-content;
+  margin: 0 auto;
+  transform-origin: top left;
+}
+
+
+canvas {
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .55);
+  cursor: crosshair;
+  display: block;
+  touch-action: pan-x pan-y; /* Permite mover la hoja con 1 dedo cuando está en modo Panorámica o Navegación */
+}
+/* Clase dinámica que se activa solo cuando vas a dibujar */
+canvas.drawing-mode {
+  touch-action: none;
+}
+  aside {
+    width: 245px;
+    flex-shrink: 0;
+    background: #1e293b;
+    border-left: 1px solid #334155;
+    padding: 12px;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 5px;
+  }
+
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .tip {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 9px;
+    color: #cbd5e1;
+    line-height: 1.45;
+  }
+
+  /* --- ADAPTACIÓN MÓVIL --- */
+  @media (max-width: 768px) {
+    body {
+      zoom: 100%;
+    }
+
     header {
-      padding: 8px 12px;
-      background: #1e293b;
-      border-bottom: 1px solid #334155;
-      display: flex;
-      flex-wrap: wrap;
+      padding: 6px 4px;
       gap: 6px;
-      align-items: center;
     }
-    .group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      padding-right: 8px;
-      margin-right: 2px;
-      border-right: 1px solid #334155;
-      align-items: center;
+
+    .scroll-arrow {
+      width: 30px;
+      height: 40px;
     }
-    .group:last-child { border-right: none; }
-    button, select {
-      background: #334155;
-      color: #f8fafc;
-      border: 1px solid #475569;
-      padding: 5px 8px;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 12px;
+
+    .header-track button,
+    .header-track select {
+      padding: 7px 11px;
+      font-size: 13px;
+      min-height: 36px;
     }
-    button:hover, select:hover { background: #475569; }
-    button.active { background: #2563eb; border-color: #3b82f6; font-weight: 600; }
-    button.danger:hover { background: #dc2626; border-color: #ef4444; }
-    .workspace { display: flex; flex: 1; overflow: hidden; }
-    .canvas-wrap {
-      flex: 1;
-      display: flex;
-      align-items: flex-start;
-      justify-content: flex-start;
-      padding: 24px;
-      overflow: auto;
-      background: #0b1120;
+
+    .header-slider,
+    .header-slider::-webkit-slider-runnable-track,
+    .header-slider::-webkit-slider-thumb,
+    .header-slider::-moz-range-track,
+    .header-slider::-moz-range-thumb {
+      height: 8px;
     }
-    .canvas-holder {
-      margin: auto;
-      transform-origin: top left;
+
+    .workspace {
+      flex-direction: column;
     }
-    canvas {
+
+  .canvas-wrap {
+    padding: 12px;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+  }
+
+    aside {
+      width: 100%;
+      max-height: 32dvh;
+      border-left: none;
+      border-top: 1px solid #334155;
+      padding: 10px 12px;
+    }
+  }
+
+  @media print {
+    html, body {
       background: #ffffff;
-      border-radius: 4px;
-      box-shadow: 0 12px 30px rgba(0,0,0,.55);
-      cursor: crosshair;
+      height: auto;
+      overflow: visible;
+      zoom: 100%;
+    }
+
+    header, aside {
+      display: none !important;
+    }
+
+    .workspace {
+      overflow: visible;
       display: block;
     }
-    aside {
-      width: 245px;
-      background: #1e293b;
-      border-left: 1px solid #334155;
-      padding: 12px;
-      font-size: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      overflow-y: auto;
-    }
-    .legend-item { display: flex; align-items: center; gap: 7px; margin-top: 5px; }
-    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-    .tip { background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 9px; color: #cbd5e1; line-height: 1.45; }
-        @media print {
-      body { background: #ffffff; height: auto; }
-      header, aside { display: none !important; }
-      .workspace { overflow: visible; }
-      .canvas-wrap { padding: 0; background: #ffffff; overflow: visible; }
-      canvas {
-        box-shadow: none;
-        border-radius: 0;
-        width: 100% !important;
-        height: auto !important;
-      }
+
+    .canvas-wrap {
+      padding: 0;
+      background: #ffffff;
+      overflow: visible;
     }
 
-  </style>
+    canvas {
+      box-shadow: none;
+      border-radius: 0;
+      width: 100% !important;
+      height: auto !important;
+    }
+  }
+</style>
+
+
   <script>
     const canvas = document.getElementById('croquis');
     const ctx = canvas.getContext('2d');
@@ -1038,6 +1336,68 @@
 
     applyZoom();
     render();
+         const track = document.getElementById('header-track');
+  const slider = document.getElementById('header-slider');
+  const btnLeft = document.getElementById('btn-scroll-left');
+  const btnRight = document.getElementById('btn-scroll-right');
+
+  function syncUI() {
+    const maxScroll = track.scrollWidth - track.clientWidth;
+
+    if (maxScroll <= 1) {
+      slider.style.display = 'none';
+      btnLeft.disabled = true;
+      btnRight.disabled = true;
+      return;
+    }
+
+    slider.style.display = 'block';
+    slider.max = maxScroll;
+    slider.value = track.scrollLeft;
+
+    btnLeft.disabled = track.scrollLeft <= 1;
+    btnRight.disabled = track.scrollLeft >= maxScroll - 1;
+  }
+
+  slider.addEventListener('input', () => {
+    track.scrollLeft = Number(slider.value);
+  });
+
+  track.addEventListener('scroll', syncUI);
+
+  btnLeft.addEventListener('click', () => {
+    track.scrollBy({ left: -200, behavior: 'smooth' });
+  });
+
+  btnRight.addEventListener('click', () => {
+    track.scrollBy({ left: 200, behavior: 'smooth' });
+  });
+
+  window.addEventListener('resize', syncUI);
+  syncUI();   
+    //touch movil
+    const canvasEl = document.querySelector('canvas');
+  const toolButtons = document.querySelectorAll('[data-tool]');
+
+  function updateTouchBehavior(toolName) {
+    if (!canvasEl) return;
+    // En modo 'pan' (Panorámica) permite deslizar el plano con el dedo libremente
+    if (toolName === 'pan') {
+      canvasEl.classList.remove('drawing-mode');
+    } else {
+      canvasEl.classList.add('drawing-mode');
+    }
+  }
+
+  toolButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      updateTouchBehavior(btn.dataset.tool);
+    });
+  });
+
+  // Inicializa según la herramienta activa por defecto
+  const activeTool = document.querySelector('[data-tool].active');
+  if (activeTool) updateTouchBehavior(activeTool.dataset.tool);
   </script>
 </body>
 </html>
