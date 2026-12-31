@@ -549,6 +549,79 @@ canvas.drawing-mode {
     let showGrid = true;
     let zoom = 1;
      let serviceHeader = null; // <-- Aquí va
+// --- SOPORTE TÁCTIL Y PANORÁMICA PARA MÓVIL ---
+let isPanningTouch = false;
+let panStartX = 0, panStartY = 0, panScrollL = 0, panScrollT = 0;
+
+function syncTouchMode() {
+  // Si la herramienta activa es 'pan', dejamos que el navegador deslice libremente
+  canvas.style.touchAction = (tool === 'pan') ? 'pan-x pan-y' : 'none';
+}
+
+// Actualizar modo táctil cada vez que se presiona un botón de herramienta
+document.querySelectorAll('[data-tool]').forEach(btn => {
+  btn.addEventListener('click', syncTouchMode);
+});
+syncTouchMode();
+
+function sendTouchAsMouse(type, touch) {
+  const evt = new MouseEvent(type, {
+    bubbles: true,
+    cancelable: true,
+    view: window,
+    clientX: touch.clientX,
+    clientY: touch.clientY,
+    screenX: touch.screenX,
+    screenY: touch.screenY,
+    button: 0,
+    buttons: type === 'mouseup' ? 0 : 1
+  });
+  canvas.dispatchEvent(evt);
+}
+
+canvas.addEventListener('touchstart', (e) => {
+  // 2 dedos o herramienta "Panorámica" -> deslizar el plano
+  if (e.touches.length === 2 || tool === 'pan') {
+    isPanningTouch = true;
+    panStartX = e.touches[0].pageX;
+    panStartY = e.touches[0].pageY;
+    panScrollL = canvasWrap.scrollLeft;
+    panScrollT = canvasWrap.scrollTop;
+    return;
+  }
+
+  // 1 dedo con cualquier herramienta de dibujo (pared, carretera, cajones, etc.)
+  if (e.touches.length === 1) {
+    e.preventDefault(); // Evita que la hoja brinque al trazar
+    isPanningTouch = false;
+    sendTouchAsMouse('mousedown', e.touches[0]);
+  }
+}, { passive: false });
+
+canvas.addEventListener('touchmove', (e) => {
+  if (isPanningTouch) {
+    const dx = e.touches[0].pageX - panStartX;
+    const dy = e.touches[0].pageY - panStartY;
+    canvasWrap.scrollLeft = panScrollL - dx;
+    canvasWrap.scrollTop = panScrollT - dy;
+    return;
+  }
+
+  if (e.touches.length === 1) {
+    e.preventDefault();
+    sendTouchAsMouse('mousemove', e.touches[0]);
+  }
+}, { passive: false });
+
+canvas.addEventListener('touchend', (e) => {
+  if (isPanningTouch) {
+    isPanningTouch = false;
+    return;
+  }
+  if (e.changedTouches[0]) {
+    sendTouchAsMouse('mouseup', e.changedTouches[0]);
+  }
+}, { passive: false });
 
     function drawServiceHeader() {
       if (!serviceHeader) return;
