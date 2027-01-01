@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0">
+      <link rel="icon" href="https://www.elemsegpriv.com/Imagenes/Logo.webp" type="image/x-icon">
+  <title>Consola de mensajeria Elemenxium Seguridad Privada — ELEMSEGPRIV</title>
+<meta name="description" content="En mensajeria de consola te permite enviar mensaje desde cualquier lugar para conectarte directamente con la caseta,administración,rh y director general." />  
+      <!-- Control de Indexación y Canónicas -->
+    <link rel="canonical" href="https://www.elemsegpriv.com">
+    <meta name="robots" content="noindex, nofollow, max-image-preview:large">
+      <!-- Integración con Teléfonos Inteligentes (UI/UX) -->
+    <meta name="theme-color" content="#1a1a1a"> <!-- Reemplaza con el color principal de tu web -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+<!-- Seguridad de Privacidad (No envía datos de origen a enlaces externos) -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<!-- Pistas de Rendimiento para Redes Móviles (Client Hints) -->
+<meta http-equiv="Accept-CH" content="DPR, Width, Viewport-Width, Save-Data, ECT">
+
+<!-- Si el artículo tiene traducciones (SEO Internacional) -->
+<link rel="alternate" hreflang="en" href="https://www.elemsegpriv.com">
+<link rel="alternate" hreflang="x-default" href="https://www.elemsegpriv.com">
+<!--msm mensajeria de comunicacion-->
+    <script src="https://jsdelivr.net"></script>
+
+<!-- Control de Caché (Para noticias de última hora con actualizaciones frecuentes) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+    <!-- Open Graph / Metadatos para Redes Sociales (Facebook, WhatsApp) -->
+    <meta property="og:type" content="WebSite">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Mensajeria">
+    <meta property="og:title" content="Consola de mensajeria Elemenxium Seguridad Privada — ELEMSEGPRIV">
+    <meta property="og:description" content="En mensajeria de consola te permite enviar mensaje desde cualquier lugar para conectarte directamente con la caseta,administración,rh y director general.">
+    <meta property="og:url" content="https://www.elemsegpriv.com/Mensajeria">
+    <meta property="og:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Consola de mensajeria Elemenxium Seguridad Privada — ELEMSEGPRIV">
+
+    <!-- Tarjetas Exclusivas para Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Mensajeria">
+    <meta name="twitter:title" content="Consola de mensajeria Elemenxium Seguridad Privada — ELEMSEGPRIV">
+    <meta name="twitter:description" content="En mensajeria de consola te permite enviar mensaje desde cualquier lugar para conectarte directamente con la caseta,administración,rh y director general.">
+    <meta name="twitter:image" content="https://www.elemsegpriv.com/Imagenes/Logo.webp">
+  <!-- Datos Estructurados Schema para Motores de Búsqueda e IA -->
+      <!--  adsense-->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8616709924287043"
+     crossorigin="anonymous"></script>
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5V8V5GSLBF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5V8V5GSLBF');
+</script>
+</head>
+<body>
+    <!-- MODAL DE AVISO AL ABRIR LA PÁGINA -->
+  <div class="modal-backdrop open" id="avisoModal">
+    <div class="modal-box" style="text-align: center; max-width: 420px;">
+      <div style="font-size: 2.2rem; margin-bottom: 8px;">⚠️</div>
+      <h2 style="justify-content: center; color: #fcd34d; margin-bottom: 8px;">
+        No disponible temporalmente
+      </h2>
+      <p style="font-size: 0.9rem; color: var(--muted); line-height: 1.5; margin-bottom: 18px;">
+        La consola de mensajería se encuentra en mantenimiento en este momento. Por favor, intenta nuevamente más tarde o comunícate directo a la central.
+      </p>
+      <button type="button" class="primary" id="cerrarAvisoBtn" style="width: 100%;">
+        Entendido
+      </button>
+    </div>
+  </div>
+
+  <main class="app">
+    <section class="card">
+      <h1>
+        <span>Consola Elemenxium — +52</span>
+        <div class="badges">
+          <button type="button" class="sound-btn" id="soundToggle">🔇 Audio: OFF</button>
+          <span class="badge offline" id="rtBadge">Conectando...</span>
+        </div>
+      </h1>
+
+      <div class="quick-note">
+        <div class="quick-note-head">
+          <span>📌 Números de referencia rápida (clic para usar)</span>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="chip" id="abrirModalDirBtn">📋 Ver todos</button>
+            <button type="button" class="chip" id="guardarSitioBtn">+ Guardar actual</button>
+          </div>
+        </div>
+        <div class="quick-list" id="quickList">
+          <span style="color: var(--muted);">Cargando números...</span>
+        </div>
+      </div>
+
+      <div class="templates" id="templates">
+        <button type="button" class="chip" data-tpl="promo">Promo Hogar/Negocio</button>
+        <button type="button" class="chip" data-tpl="empresas">Empresas/Condominios</button>
+        <button type="button" class="chip" data-tpl="seguimiento">Seguimiento</button>
+        <button type="button" class="chip op" data-tpl="rondin">Rondín Sin Novedad</button>
+        <button type="button" class="chip op" data-tpl="turno">Cambio de Turno</button>
+        <button type="button" class="chip op" data-tpl="incidente">Alerta Incidente</button>
+      </div>
+
+      <form id="msgForm">
+        <div class="grid-2 row">
+          <div>
+            <label for="empresa">Empresa</label>
+            <input id="empresa" value="ELEMSEGPRIV" required />
+          </div>
+          <div>
+            <label for="operador">Operador / Guardia en turno</label>
+            <input id="operador" value="Central 01" required />
+          </div>
+        </div>
+
+        <div class="grid-2 row">
+          <div>
+            <label for="canal">Canal de despacho</label>
+            <select id="canal">
+              <option value="WhatsApp">WhatsApp Web (PC / Móvil)</option>
+              <option value="SMS">SMS (Celular)</option>
+              <option value="Alerta">Solo Bitácora Interna</option>
+            </select>
+          </div>
+          <div>
+                        <label for="telefono">Teléfono México (10 dígitos o +52)</label>
+            <input id="telefono" value="5538114025" placeholder="55 1234 5678" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="cliente">Nombre del cliente / sitio</label>
+          <input id="cliente" placeholder="Residencial Las Lomas" />
+        </div>
+
+        <div class="row">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" required></textarea>
+          <div class="meta">
+            <span id="contador">0 caracteres</span>
+            <span id="segmentos">1 segmento SMS</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary" id="btnEnviar">Guardar y abrir WhatsApp</button>
+          <button type="button" class="ghost" id="limpiarBtn">Borrar historial</button>
+        </div>
+        <div class="status" id="status"></div>
+      </form>
+    </section>
+
+    <aside class="card">
+      <h2>
+        <span>Bitácora en Tiempo Real</span>
+        <span class="badge" id="totalCount">0</span>
+      </h2>
+
+      <div class="toolbar">
+        <input id="filtroInput" placeholder="Buscar por sitio, teléfono u operador..." />
+        <button type="button" class="ghost" id="exportCsvBtn">Exportar CSV</button>
+      </div>
+
+      <div class="feed" id="feed"></div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="dirModal">
+    <div class="modal-box">
+      <h2 style="margin: 0;">
+        <span>📋 Directorio de Emergencias y Sitios</span>
+        <button type="button" class="ghost" id="cerrarModalDirBtn" style="padding: 4px 10px;">✕</button>
+      </h2>
+      <p style="font-size: 0.8rem; color: var(--muted); margin: 6px 0 10px;">
+        Selecciona un contacto para cargar su número en la consola o llamar directo desde el celular.
+      </p>
+      <div class="modal-list" id="modalDirList"></div>
+    </div>
+  </div>
+  
+  <style>
+    :root {
+      --bg: #0b111a;
+      --panel: #121b29;
+      --panel-2: #182436;
+      --text: #e8eef7;
+      --muted: #93a4bc;
+      --accent: #22c55e;
+      --border: #26354d;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      zoom:75%;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 880px) {
+      .app { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    h1, h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badges { display: flex; gap: 6px; align-items: center; }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .badge.offline {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .sound-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    .sound-btn.active { border-color: var(--accent); color: #86efac; }
+
+    /* NOTA VISUAL DE NÚMEROS RÁPIDOS */
+    .quick-note {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+
+    .quick-note-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      color: #fcd34d;
+      font-weight: 600;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quick-list { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .num-pill {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .num-pill:hover { border-color: var(--accent); color: #86efac; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 112px; resize: vertical; line-height: 1.45; }
+    .row { margin-bottom: 11px; }
+
+    .templates { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+    .chip {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .chip:hover { border-color: var(--accent); }
+    .chip.op { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    button.primary {
+      flex: 1;
+      min-width: 180px;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    button.primary:hover { background: #4ade80; }
+    button.primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    button.ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    button.ghost:hover { color: var(--text); border-color: var(--muted); }
+
+    .toolbar { display: flex; gap: 8px; margin-bottom: 10px; }
+
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 510px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .msg {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .msg.alerta { border-left-color: var(--danger); }
+    .msg.flash { animation: pulseAlert 1s ease 3; }
+
+    @keyframes pulseAlert {
+      0%, 100% { box-shadow: 0 0 0 rgba(239, 68, 68, 0); }
+      50% { box-shadow: 0 0 18px rgba(239, 68, 68, 0.65); }
+    }
+
+    .msg-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .msg-body { font-size: 0.89rem; white-space: pre-line; line-height: 1.4; }
+
+    .msg-foot {
+      margin-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .resend { color: #86efac; text-decoration: none; }
+    .resend:hover { text-decoration: underline; }
+    .status { margin-top: 10px; font-size: 0.83rem; min-height: 20px; color: #86efac; }
+
+    /* MODAL OCULTO HASTA DAR CLIC EN "VER TODOS" */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 520px;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-list {
+      max-height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .dir-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      gap: 8px;
+    }
+
+    .dir-info strong { display: block; font-size: 0.88rem; }
+    .dir-info span { font-size: 0.78rem; color: var(--muted); }
+    .dir-actions { display: flex; gap: 6px; }
+  </style>
+  <script>
+    // CONTROL DEL MODAL DE AVISO INICIAL
+const avisoModal = document.getElementById("avisoModal");
+const cerrarAvisoBtn = document.getElementById("cerrarAvisoBtn");
+
+if (cerrarAvisoBtn && avisoModal) {
+  cerrarAvisoBtn.addEventListener("click", () => {
+    avisoModal.classList.remove("open");
+  });
+}
+
+  // ========================================================
+// PEGA AQUÍ TUS CREDENCIALES REALES DE SUPABASE (Settings -> API)
+// ========================================================
+const SUPABASE_URL = "https://supabase.co";
+const SUPABASE_ANON_KEY = "TU-ANON-PUBLIC-KEY";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const form = document.getElementById("msgForm");
+const empresaEl = document.getElementById("empresa");
+const operadorEl = document.getElementById("operador");
+const telefonoEl = document.getElementById("telefono");
+const canalEl = document.getElementById("canal");
+const clienteEl = document.getElementById("cliente");
+const mensajeEl = document.getElementById("mensaje");
+const contadorEl = document.getElementById("contador");
+const segmentosEl = document.getElementById("segmentos");
+const feedEl = document.getElementById("feed");
+const statusEl = document.getElementById("status");
+const btnEnviar = document.getElementById("btnEnviar");
+const limpiarBtn = document.getElementById("limpiarBtn");
+const rtBadge = document.getElementById("rtBadge");
+const totalCount = document.getElementById("totalCount");
+const guardarSitioBtn = document.getElementById("guardarSitioBtn");
+const soundToggle = document.getElementById("soundToggle");
+const filtroInput = document.getElementById("filtroInput");
+const exportCsvBtn = document.getElementById("exportCsvBtn");
+const quickList = document.getElementById("quickList");
+const dirModal = document.getElementById("dirModal");
+const modalDirList = document.getElementById("modalDirList");
+const abrirModalDirBtn = document.getElementById("abrirModalDirBtn");
+const cerrarModalDirBtn = document.getElementById("cerrarModalDirBtn");
+
+let mensajesCache = [];
+let sitiosCache = [];
+let audioActivado = false;
+let ultimoInsertadoId = null;
+
+// 1. ALERTA SONORA EN TIEMPO REAL (Web Audio API)
+function reproducirBeep(esUrgente = false) {
+  if (!audioActivado) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const repeticiones = esUrgente ? 3 : 1;
+    for (let i = 0; i < repeticiones; i++) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = esUrgente ? "sawtooth" : "sine";
+      osc.frequency.value = esUrgente ? 880 : 620;
+      gain.gain.value = 0.12;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      const inicio = ctx.currentTime + i * 0.22;
+      osc.start(inicio);
+      osc.stop(inicio + 0.15);
+    }
+  } catch (e) {
+    console.warn("Audio bloqueado:", e);
+  }
+}
+
+soundToggle.addEventListener("click", () => {
+  audioActivado = !audioActivado;
+  soundToggle.textContent = audioActivado ? "🔊 Audio: ON" : "🔇 Audio: OFF";
+  soundToggle.classList.toggle("active", audioActivado);
+  if (audioActivado) reproducirBeep(false);
+});
+
+// 2. UTILIDADES DE TELÉFONO MX (+52) Y HORA
+function normalizarMX(tel) {
+  const digitos = tel.replace(/\D/g, "");
+  if (digitos.length === 10) return "52" + digitos;
+  if (digitos.startsWith("521") && digitos.length === 13) return "52" + digitos.slice(3);
+  if (digitos.startsWith("52") && digitos.length === 12) return digitos;
+  if (digitos === "emergency services") return "emergency services";
+  return null;
+}
+
+function horaActualMX() {
+  return new Date().toLocaleTimeString("es-MX", {
+    timeZone: "America/Mexico_City",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function formatHora(iso) {
+  if (!iso) return "";
+  return new Date(iso).toLocaleString("es-MX", {
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+// 3. PLANTILLAS COMERCIALES Y OPERATIVAS
+function buildTemplate(type) {
+  const empresa = empresaEl.value.trim() || "ELEMSEGPRIV";
+  const cliente = clienteEl.value.trim() || "Sitio";
+  const operador = operadorEl.value.trim() || "Central";
+  const hora = horaActualMX();
+
+  const templates = {
+    promo: `Protege lo que más importa las 24h. En ${empresa} ofrecemos guardias certificados, CCTV y respuesta inmediata. Solicita tu evaluación sin costo.`,
+    empresas: `Hola ${cliente}, ¿tu instalación cuenta con plan de protección actualizado? ${empresa} diseña control de accesos y vigilancia a la medida.`,
+    seguimiento: `Hola ${cliente}, te saludamos de ${empresa}. Nuestro centro de monitoreo sigue activo 24/7 para rondines o ampliaciones.`,
+    rondin: `REPORTE ${hora} hrs (${empresa}) — Operador: ${operador}. Rondín perimetral completado SIN NOVEDAD en ${cliente}.`,
+    turno: `RELEVO DE TURNO ${hora} hrs (${empresa}) — Entrega conforme en ${cliente}. Asume servicio: ${operador}. Instalaciones seguras.`,
+    incidente: `ALERTA DE SEGURIDAD ${hora} hrs (${empresa}) — Sitio: ${cliente}. Reporta: ${operador}. Se detecta novedad en zona; unidad en verificación.`
+  };
+  return templates[type] || "";
+}
+
+function updateCounters() {
+  const len = mensajeEl.value.length;
+  const segs = Math.max(1, Math.ceil(len / 160));
+  contadorEl.textContent = `${len} caracteres`;
+  segmentosEl.textContent = `${segs} ${segs === 1 ? "segmento" : "segmentos"} SMS`;
+}
+
+// 4. DIRECTORIO RÁPIDO EN NOTA VISUAL Y MODAL
+function aplicarContacto(sitio) {
+  clienteEl.value = sitio.contacto
+    ? `${sitio.nombre_sitio} (${sitio.contacto})`
+    : sitio.nombre_sitio;
+  telefonoEl.value = sitio.telefono;
+  if (sitio.canal_preferido) {
+    canalEl.value = sitio.canal_preferido;
+    canalEl.dispatchEvent(new Event("change"));
+  }
+  dirModal.classList.remove("open");
+  statusEl.style.color = "#86efac";
+  statusEl.textContent = `Número cargado: ${sitio.nombre_sitio} (+${sitio.telefono})`;
+}
+
+function renderDirectorioVisual() {
+  quickList.innerHTML = sitiosCache
+    .slice(0, 6)
+    .map(
+      (s, idx) =>
+        `<button type="button" class="num-pill" data-idx="${idx}">
+          <strong>${escapeHtml(s.nombre_sitio)}</strong>: +${escapeHtml(s.telefono)}
+        </button>`
+    )
+    .join("");
+
+  modalDirList.innerHTML = sitiosCache
+    .map(
+      (s, idx) => `
+        <div class="dir-item">
+          <div class="dir-info">
+            <strong>${escapeHtml(s.nombre_sitio)} ${s.contacto ? "· " + escapeHtml(s.contacto) : ""}</strong>
+            <span>+${escapeHtml(s.telefono)} (${escapeHtml(s.canal_preferido || "WhatsApp")})</span>
+          </div>
+          <div class="dir-actions">
+            <a class="chip" href="tel:+${encodeURIComponent(s.telefono)}" style="text-decoration: none;">📞 Llamar</a>
+            <button type="button" class="chip" data-idx="${idx}" style="border-color: var(--accent); color: #86efac;">Usar</button>
+          </div>
+        </div>
+      `
+    )
+    .join("");
+}
+
+async function cargarDirectorio() {
+  const { data, error } = await db
+    .from("directorio_sitios")
+    .select("*")
+    .order("nombre_sitio", { ascending: true });
+
+  if (!error && data && data.length) {
+    sitiosCache = data;
+  } else {
+    sitiosCache = [
+      { nombre_sitio: "Emergencias", contacto: "Nacional", telefono: "emergency services", canal_preferido: "SMS" },
+      { nombre_sitio: "Central ELEMSEGPRIV", contacto: "Guardia", telefono: "525538114025", canal_preferido: "WhatsApp" }
+    ];
+  }
+  renderDirectorioVisual();
+}
+
+quickList.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-idx]");
+  if (!btn) return;
+  aplicarContacto(sitiosCache[Number(btn.dataset.idx)]);
+});
+
+modalDirList.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-idx]");
+  if (!btn) return;
+  aplicarContacto(sitiosCache[Number(btn.dataset.idx)]);
+});
+
+abrirModalDirBtn.addEventListener("click", () => dirModal.classList.add("open"));
+cerrarModalDirBtn.addEventListener("click", () => dirModal.classList.remove("open"));
+dirModal.addEventListener("click", (e) => {
+  if (e.target === dirModal) dirModal.classList.remove("open");
+});
+
+guardarSitioBtn.addEventListener("click", async () => {
+  const nombreSitio = clienteEl.value.trim();
+  const numeroMX = normalizarMX(telefonoEl.value);
+
+  if (!nombreSitio || !numeroMX) {
+    statusEl.style.color = "#ef4444";
+    statusEl.textContent = "Escribe el nombre del sitio y un teléfono +52 válido antes de guardar.";
+    return;
+  }
+
+  const { error } = await db.from("directorio_sitios").insert([
+    {
+      nombre_sitio: nombreSitio,
+      telefono: numeroMX,
+      canal_preferido: canalEl.value
+    }
+  ]);
+
+  if (error) {
+    statusEl.style.color = "#ef4444";
+    statusEl.textContent = "Error al guardar sitio: " + error.message;
+    return;
+  }
+
+  await cargarDirectorio();
+  statusEl.style.color = "#86efac";
+  statusEl.textContent = `Sitio "${nombreSitio}" agregado al directorio.`;
+});
+
+// 5. BITÁCORA EN TIEMPO REAL, FILTRO Y EXPORTAR CSV
+function renderFeed() {
+  const q = filtroInput.value.trim().toLowerCase();
+  const filtrados = q
+    ? mensajesCache.filter(
+        (m) =>
+          (m.cliente || "").toLowerCase().includes(q) ||
+          (m.telefono || "").includes(q) ||
+          (m.operador || "").toLowerCase().includes(q) ||
+          (m.texto || "").toLowerCase().includes(q)
+      )
+    : mensajesCache;
+
+  totalCount.textContent = filtrados.length;
+
+  if (!filtrados.length) {
+    feedEl.innerHTML = `<p style="color: var(--muted); font-size: 0.88rem;">Sin registros en la bitácora.</p>`;
+    return;
+  }
+
+  feedEl.innerHTML = filtrados
+    .map((m) => {
+      const destinoLabel = m.cliente
+        ? `${escapeHtml(m.cliente)} ${m.telefono && m.telefono !== "INTERNO" ? "(+" + escapeHtml(m.telefono) + ")" : ""}`
+        : m.telefono && m.telefono !== "INTERNO"
+        ? `+${escapeHtml(m.telefono)}`
+        : "Bitácora Interna";
+
+            let accionHtml = "";
+      if (m.canal === "WhatsApp" && m.telefono && m.telefono !== "INTERNO") {
+        const waUrl = `https://whatsapp.com{encodeURIComponent(m.telefono)}&text=${encodeURIComponent(m.texto)}`;
+        accionHtml = `<a class="resend" href="${waUrl}" target="_blank" rel="noopener">Abrir en WhatsApp ↗</a>`;
+      } else if (m.canal === "SMS" && m.telefono && m.telefono !== "INTERNO") {
+        const smsUrl = `sms:+${encodeURIComponent(m.telefono)}?body=${encodeURIComponent(m.texto)}`;
+        accionHtml = `<a class="resend" href="${smsUrl}">Abrir en SMS ↗</a>`;
+      } else {
+        accionHtml = `<span>Registro interno</span>`;
+      }
+
+      const isFlash = m.id === ultimoInsertadoId ? "flash" : "";
+
+      return `
+        <article class="msg ${m.canal === "Alerta" ? "alerta" : ""} ${isFlash}">
+          <div class="msg-head">
+            <span><strong>${escapeHtml(m.canal)}</strong> · ${destinoLabel}</span>
+            <span>${formatHora(m.created_at)}</span>
+          </div>
+          <div class="msg-body">${escapeHtml(m.texto)}</div>
+          <div class="msg-foot">
+            <span>Op: ${escapeHtml(m.operador || "Central")}</span>
+            ${accionHtml}
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+filtroInput.addEventListener("input", renderFeed);
+
+exportCsvBtn.addEventListener("click", () => {
+  if (!mensajesCache.length) {
+    alert("No hay registros para exportar.");
+    return;
+  }
+  const encabezados = ["ID", "Fecha_Hora", "Empresa", "Operador", "Sitio_Cliente", "Telefono", "Canal", "Mensaje"];
+  const filas = mensajesCache.map((m) => [
+    m.id,
+    new Date(m.created_at).toLocaleString("es-MX"),
+    m.empresa,
+    m.operador || "",
+    m.cliente || "",
+    m.telefono || "",
+    m.canal,
+    m.texto
+  ]);
+
+  const csvContenido =
+    "\uFEFF" +
+    [encabezados, ...filas]
+      .map((row) => row.map((v) => `"${String(v ?? "").replaceAll('"', '""')}"`).join(","))
+      .join("\n");
+
+  const blob = new Blob([csvContenido], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `bitacora_elemsegpriv_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+async function cargarMensajes() {
+  const { data, error } = await db
+    .from("mensajes_seguridad")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(100);
+
+  if (error) {
+    statusEl.style.color = "#ef4444";
+    statusEl.textContent = "Error Supabase: " + error.message;
+    return;
+  }
+
+  mensajesCache = data || [];
+  renderFeed();
+}
+
+function iniciarRealtime() {
+  db.channel("consola-elemsegpriv")
+    .on(
+      "postgres_changes",
+      { event: "*", schema: "public", table: "mensajes_seguridad" },
+      (payload) => {
+        if (payload.eventType === "INSERT") {
+          const existe = mensajesCache.some((item) => item.id === payload.new.id);
+          if (!existe) {
+            ultimoInsertadoId = payload.new.id;
+            mensajesCache.unshift(payload.new);
+            mensajesCache = mensajesCache.slice(0, 100);
+            renderFeed();
+            reproducirBeep(payload.new.canal === "Alerta");
+          }
+        } else if (payload.eventType === "DELETE") {
+          cargarMensajes();
+        }
+      }
+    )
+    .subscribe((status) => {
+      if (status === "SUBSCRIBED") {
+        rtBadge.textContent = "En vivo";
+        rtBadge.classList.remove("offline");
+      } else {
+        rtBadge.textContent = status;
+        rtBadge.classList.add("offline");
+      }
+    });
+}
+
+// 6. EVENTOS DEL FORMULARIO Y DESPACHO
+canalEl.addEventListener("change", () => {
+  if (canalEl.value === "WhatsApp") {
+    btnEnviar.textContent = "Guardar y abrir WhatsApp";
+    telefonoEl.required = true;
+  } else if (canalEl.value === "SMS") {
+    btnEnviar.textContent = "Guardar y abrir SMS";
+    telefonoEl.required = true;
+  } else {
+    btnEnviar.textContent = "Registrar en bitácora interna";
+    telefonoEl.required = false;
+  }
+});
+
+document.getElementById("templates").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-tpl]");
+  if (!btn) return;
+  const tpl = btn.dataset.tpl;
+  mensajeEl.value = buildTemplate(tpl);
+  if (["rondin", "turno", "incidente"].includes(tpl)) {
+    canalEl.value = "Alerta";
+    canalEl.dispatchEvent(new Event("change"));
+  }
+  updateCounters();
+});
+
+mensajeEl.addEventListener("input", updateCounters);
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const texto = mensajeEl.value.trim();
+  const numeroMX = normalizarMX(telefonoEl.value);
+
+  if (canalEl.value !== "Alerta" && !numeroMX) {
+    statusEl.style.color = "#ef4444";
+    statusEl.textContent = "Ingresa un número válido de México (10 dígitos o +52).";
+    return;
+  }
+  if (!texto) return;
+
+  btnEnviar.disabled = true;
+
+  const encoded = encodeURIComponent(texto);
+  if (canalEl.value === "WhatsApp") {
+    window.open(`https://whatsapp.com{numeroMX}&text=${encoded}`, "_blank", "noopener");
+  } else if (canalEl.value === "SMS") {
+    window.location.href = `sms:+${numeroMX}?body=${encoded}`;
+  }
+
+  const { error } = await db.from("mensajes_seguridad").insert([
+    {
+      empresa: empresaEl.value.trim(),
+      operador: operadorEl.value.trim() || "Central",
+      cliente: clienteEl.value.trim() || null,
+      telefono: numeroMX || "INTERNO",
+      canal: canalEl.value,
+      texto
+    }
+  ]);
+
+  btnEnviar.disabled = false;
+
+  if (error) {
+    statusEl.style.color = "#ef4444";
+    statusEl.textContent = "Error al guardar en Supabase: " + error.message;
+    return;
+  }
+
+  statusEl.style.color = "#86efac";
+  statusEl.textContent =
+    canalEl.value === "Alerta"
+      ? "Novedad registrada en la bitácora interna en tiempo real."
+      : `Registrado en Supabase y despachado por ${canalEl.value} a +${numeroMX}.`;
+
+  mensajeEl.value = "";
+  updateCounters();
+});
+
+limpiarBtn.addEventListener("click", async () => {
+  if (!confirm("¿Seguro que deseas borrar todo el historial de Supabase?")) return;
+  const { error } = await db.from("mensajes_seguridad").delete().neq("id", 0);
+  if (error) {
+    statusEl.style.color = "#ef4444";
+    statusEl.textContent = "Error al borrar: " + error.message;
+    return;
+  }
+  mensajesCache = [];
+  renderFeed();
+  statusEl.style.color = "#86efac";
+  statusEl.textContent = "Historial eliminado de Supabase.";
+});
+
+// INICIALIZAR CONSOLA
+mensajeEl.value = buildTemplate("promo");
+updateCounters();
+cargarDirectorio();
+cargarMensajes();
+iniciarRealtime();
+
+
+  </script>
+</body>
+</html>
+
+
